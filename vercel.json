@@ -1,0 +1,1 @@
+{ "redirects": [{ "source": "/:path*", "has": [{ "type": "host", "value": "pixeltoolapps.com" }], "destination": "https://www.pixeltoolapps.com/:path*", "permanent": true }] }

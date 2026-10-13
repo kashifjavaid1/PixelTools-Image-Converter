@@ -11,6 +11,7 @@ export interface ToolContent {
   tips: string[]; // helpful tips
   faq: [string, string][]; // tool-specific questions
   related: string[]; // slugs of related tools (internal links)
+  seeAlso?: { label: string; href: string }[]; // in-content contextual links (rendered as "See also")
 }
 
 export const CONTENT: Record<string, ToolContent> = {
@@ -75,6 +76,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
     ],
     related: ["compress-image-to-100kb", "image-resizer", "jpg-to-webp"],
+    seeAlso: [{"label": "Compress Image to 100KB", "href": "/tools/compress-image-to-100kb"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}, {"label": "JPG to WebP", "href": "/tools/jpg-to-webp"}],
   },
 
   "compress-image-to-50kb": {
@@ -139,6 +141,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
     ],
     related: ["compress-image-to-100kb", "image-resizer", "image-compressor"],
+    seeAlso: [{"label": "Compress Image to 100KB", "href": "/tools/compress-image-to-100kb"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}],
   },
 
   "compress-image-to-100kb": {
@@ -202,6 +205,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
     ],
     related: ["compress-image-to-50kb", "compress-image-to-200kb", "image-resizer"],
+    seeAlso: [{"label": "Compress Image to 50KB", "href": "/tools/compress-image-to-50kb"}, {"label": "Compress Image to 200KB", "href": "/tools/compress-image-to-200kb"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}],
   },
 
   "compress-image-to-200kb": {
@@ -265,6 +269,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
     ],
     related: ["compress-image-to-100kb", "image-compressor", "image-resizer"],
+    seeAlso: [{"label": "Compress Image to 100KB", "href": "/tools/compress-image-to-100kb"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}],
   },
 
   "image-resizer": {
@@ -328,6 +333,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
     ],
     related: ["image-compressor", "compress-image-to-100kb", "png-to-jpg"],
+    seeAlso: [{"label": "Image Compressor", "href": "/tools/image-compressor"}, {"label": "Compress Image to 100KB", "href": "/tools/compress-image-to-100kb"}, {"label": "PNG to JPG", "href": "/tools/png-to-jpg"}],
   },
 
   "jpg-to-png": {
@@ -381,8 +387,17 @@ export const CONTENT: Record<string, ToolContent> = {
         "Will the background become transparent?",
         "No. A JPG has no transparency, so the PNG keeps the same solid background. Removing a background needs a different kind of tool.",
       ],
+      [
+        "Should I use JPG to PNG for photos or for graphics?",
+        "Use PNG for graphics, logos, screenshots and images with sharp text or flat colours, where lossless quality matters. For photos, JPG or WebP usually gives a much smaller file with no visible difference.",
+      ],
+      [
+        "Can I convert a JPG with a white background to a transparent PNG?",
+        "No — converting does not remove the background. The white background stays white. You need a background-removal tool first, then save the result as PNG to keep transparency.",
+      ],
     ],
     related: ["png-to-jpg", "jpg-to-webp", "image-compressor"],
+    seeAlso: [{"label": "PNG to JPG", "href": "/tools/png-to-jpg"}, {"label": "JPG to WebP", "href": "/tools/jpg-to-webp"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}],
   },
 
   "png-to-jpg": {
@@ -435,8 +450,17 @@ export const CONTENT: Record<string, ToolContent> = {
         "Can I choose the JPG quality?",
         "Yes. Use the quality slider. Lower values make smaller files, and the preview shows how the result looks.",
       ],
+      [
+        "Can I convert a PNG with transparency to JPG without a white background?",
+        "No — JPG has no transparency channel, so transparent areas always become white. If you need to keep transparency, use PNG to WebP instead.",
+      ],
+      [
+        "Is PNG to JPG good for uploading photos to forms?",
+        "Yes — most forms, portals and job sites accept JPG and have small size limits. Convert to JPG, then use Compress Image to 50KB or 100KB if the file is still too large.",
+      ],
     ],
     related: ["jpg-to-png", "png-to-webp", "compress-image-to-100kb"],
+    seeAlso: [{"label": "JPG to PNG", "href": "/tools/jpg-to-png"}, {"label": "PNG to WebP", "href": "/tools/png-to-webp"}, {"label": "Compress Image to 100KB", "href": "/tools/compress-image-to-100kb"}],
   },
 
   "webp-to-jpg": {
@@ -491,8 +515,17 @@ export const CONTENT: Record<string, ToolContent> = {
         "Does it convert animated WebP?",
         "Only the first frame is converted into a still JPG.",
       ],
+      [
+        "Why does WhatsApp or my form not accept my WebP photo?",
+        "Many forms, chat apps and older sites only accept JPG or PNG. Converting to JPG fixes the upload without changing how the photo looks.",
+      ],
+      [
+        "Will converting WebP to JPG make the file smaller?",
+        "Usually it makes the file larger, because WebP compresses better than JPG. Convert for compatibility, not for size — if you need a smaller file, compress the JPG afterwards.",
+      ],
     ],
     related: ["webp-to-png", "jpg-to-pdf", "image-compressor"],
+    seeAlso: [{"label": "WebP to PNG", "href": "/tools/webp-to-png"}, {"label": "JPG to PDF", "href": "/tools/jpg-to-pdf"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}],
   },
 
   "webp-to-png": {
@@ -546,8 +579,17 @@ export const CONTENT: Record<string, ToolContent> = {
         "Does it convert animated WebP?",
         "Only the first frame is converted into a still PNG.",
       ],
+      [
+        "When should I choose WebP to PNG instead of WebP to JPG?",
+        "Choose PNG when you need transparency or lossless quality — for example logos, icons and graphics with sharp edges. Choose JPG when the image is a photo and you want the smallest compatible file.",
+      ],
+      [
+        "Can I convert a WebP screenshot to PNG without losing sharp text?",
+        "Yes — PNG is lossless, so text and sharp edges stay crisp. The file will be larger than the WebP, but the quality will not drop further.",
+      ],
     ],
     related: ["webp-to-jpg", "png-to-jpg", "image-resizer"],
+    seeAlso: [{"label": "WebP to JPG", "href": "/tools/webp-to-jpg"}, {"label": "PNG to JPG", "href": "/tools/png-to-jpg"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}],
   },
 
   "jpg-to-webp": {
@@ -601,8 +643,17 @@ export const CONTENT: Record<string, ToolContent> = {
         "Why does it say my browser can't create that format?",
         "Some browsers, especially older versions of Safari, cannot create WebP files. Try a current version of Chrome, Edge or Firefox.",
       ],
+      [
+        "How much smaller is WebP than JPG?",
+        "It depends on the photo, but WebP is typically 25–35% smaller than JPG at the same visual quality. The tool shows the new file size before you download, so you can compare.",
+      ],
+      [
+        "Should I replace all my JPGs with WebP on my website?",
+        "For web images, yes — WebP loads faster and most modern browsers support it. Keep a JPG backup for older software, and use PNG or WebP (not JPG) when you need transparency.",
+      ],
     ],
     related: ["png-to-webp", "webp-to-jpg", "image-compressor"],
+    seeAlso: [{"label": "PNG to WebP", "href": "/tools/png-to-webp"}, {"label": "WebP to JPG", "href": "/tools/webp-to-jpg"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}],
   },
 
   "png-to-webp": {
@@ -655,8 +706,17 @@ export const CONTENT: Record<string, ToolContent> = {
         "Why does it say my browser can't create that format?",
         "Some browsers, especially older versions of Safari, cannot create WebP files. Try a current version of Chrome, Edge or Firefox.",
       ],
+      [
+        "Will my transparent PNG stay transparent after converting to WebP?",
+        "Yes — WebP supports transparency, so transparent areas stay transparent. This is one of the main reasons to choose WebP over JPG.",
+      ],
+      [
+        "Is PNG to WebP better than PNG to JPG for website images?",
+        "Yes, in most cases. WebP keeps transparency like PNG but makes much smaller files, so pages load faster. Use JPG only when the site or app does not accept WebP.",
+      ],
     ],
     related: ["jpg-to-webp", "webp-to-png", "image-compressor"],
+    seeAlso: [{"label": "JPG to WebP", "href": "/tools/jpg-to-webp"}, {"label": "WebP to PNG", "href": "/tools/webp-to-png"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}],
   },
 
   "jpg-to-pdf": {
@@ -721,6 +781,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
     ],
     related: ["image-compressor", "image-resizer", "text-to-pdf"],
+    seeAlso: [{"label": "Image Compressor", "href": "/tools/image-compressor"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}, {"label": "Text to PDF", "href": "/tools/text-to-pdf"}],
   },
 
   "text-to-pdf": {
@@ -784,6 +845,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
     ],
     related: ["jpg-to-pdf", "image-compressor", "image-resizer"],
+    seeAlso: [{"label": "JPG to PDF", "href": "/tools/jpg-to-pdf"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}],
   },
 };
 

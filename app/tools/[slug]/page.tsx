@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ToolWorkspace from "@/components/ToolWorkspace";
-import ImagesToPdf from "@/components/ImagesToPdf";
+import dynamic from "next/dynamic";
+const ToolWorkspace = dynamic(() => import("@/components/ToolWorkspace"), { ssr: false });
+const ImagesToPdf = dynamic(() => import("@/components/ImagesToPdf"), { ssr: false });
 import ToolCard from "@/components/ToolCard";
 import JsonLd from "@/components/JsonLd";
 import { TOOLS, bySlug } from "@/lib/tools";
@@ -61,8 +62,40 @@ export default async function ToolPage({ params }: { params: Params }) {
     : "JPG, PNG and WebP are supported, up to 25 MB. Other formats work if your browser can open them.";
 
   // General questions. Tool-specific ones from lib/content.ts come first.
+  // Free + mobile answers are tool-specific so the FAQ section is not identical
+  // across every tool page (less boilerplate duplication for SEO).
+  const freeAnswer: Record<string, string> = {
+    "image-compressor": "Yes — compress as many images as you need, free, with no account, no sign-up and no watermark.",
+    "compress-image-to-50kb": "Yes — shrink as many photos as you need to 50KB or less, free, with no sign-up.",
+    "compress-image-to-100kb": "Yes — shrink as many photos as you need to 100KB or less, free, with no sign-up.",
+    "compress-image-to-200kb": "Yes — shrink as many photos as you need to 200KB or less, free, with no sign-up.",
+    "image-resizer": "Yes — resize as many images as you need to any size, free, with no account.",
+    "jpg-to-png": "Yes — convert as many JPG images to PNG as you need, free, with no account.",
+    "png-to-jpg": "Yes — convert as many PNG images to JPG as you need, free, with no account.",
+    "webp-to-jpg": "Yes — convert as many WebP images to JPG as you need, free, with no account.",
+    "webp-to-png": "Yes — convert as many WebP images to PNG as you need, free, with no account.",
+    "jpg-to-webp": "Yes — convert as many JPG images to WebP as you need, free, with no account.",
+    "png-to-webp": "Yes — convert as many PNG images to WebP as you need, free, with no account.",
+    "jpg-to-pdf": "Yes — combine as many images into PDFs as you need, free, with no account.",
+    "text-to-pdf": "Yes — create as many PDFs from text as you need, free, with no account.",
+  };
+  const mobileAnswer: Record<string, string> = {
+    "image-compressor": "Yes. It works in modern mobile browsers. On a phone, start with a photo under 25 MB — very large photos can be slow on older phones.",
+    "compress-image-to-50kb": "Yes. Open this page on your phone, pick a photo and download the under-50KB result. It is the fastest way to fix a form upload that keeps rejecting your photo.",
+    "compress-image-to-100kb": "Yes. It works in modern mobile browsers and is commonly used for profile and ID photos that must stay under 100KB.",
+    "compress-image-to-200kb": "Yes. It works in modern mobile browsers and is handy when a portal allows up to 200KB and you want to keep more detail.",
+    "image-resizer": "Yes. Set the exact width and height on your phone, preview the result and download it — no app install needed.",
+    "jpg-to-png": "Yes. Convert JPG to PNG on your phone in the browser. PNG files are larger, so download on Wi-Fi if you convert many images.",
+    "png-to-jpg": "Yes. Convert PNG to JPG on your phone to get a smaller file that is easier to share on WhatsApp and email.",
+    "webp-to-jpg": "Yes. This is one of the most common phone uses: a downloaded WebP photo that will not open or upload becomes a JPG that works everywhere.",
+    "webp-to-png": "Yes. Convert WebP to PNG on your phone when you need to keep transparency.",
+    "jpg-to-webp": "Yes. Convert JPG to WebP on your phone to get a smaller file for a website or a message.",
+    "png-to-webp": "Yes. Convert PNG to WebP on your phone to get a much smaller file that still keeps transparency.",
+    "jpg-to-pdf": "Yes. Pick up to 30 images on your phone, order them and download one PDF.",
+    "text-to-pdf": "Yes. Paste or type text on your phone, choose a layout and download the PDF.",
+  };
   const baseFaq: [string, string][] = [
-    ["Is this tool free?", "Yes. It is free to use and needs no account or registration."],
+    ["Is this tool free?", freeAnswer[t.slug] ?? "Yes. It is free to use and needs no account or registration."],
     ...(isTextTool
       ? []
       : ([
@@ -74,7 +107,7 @@ export default async function ToolPage({ params }: { params: Params }) {
         ] as [string, string][])),
     [
       "Can I use this tool on mobile?",
-      "Yes. It works in modern mobile browsers, though very large files may be slow on older phones.",
+      mobileAnswer[t.slug] ?? "Yes. It works in modern mobile browsers, though very large files may be slow on older phones.",
     ],
   ];
 
@@ -117,6 +150,16 @@ export default async function ToolPage({ params }: { params: Params }) {
           "@type": "Question",
           name: q,
           acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+      {
+        "@type": "HowTo",
+        name: `How to use ${t.name}`,
+        description,
+        step: steps.map((s, i) => ({
+          "@type": "HowToStep",
+          position: i + 1,
+          text: s,
         })),
       },
       {
@@ -203,6 +246,21 @@ export default async function ToolPage({ params }: { params: Params }) {
           ))}
         </div>
       </section>
+
+      {c?.seeAlso && c.seeAlso.length > 0 && (
+        <section className="mt-12">
+          <h2 className="text-2xl font-bold">See also</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-700">
+            {c.seeAlso.map((s) => (
+              <li key={s.href}>
+                <Link href={s.href} className="font-semibold text-brand hover:underline">
+                  {s.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="mt-12">

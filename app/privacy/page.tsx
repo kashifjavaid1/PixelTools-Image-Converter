@@ -50,9 +50,21 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-2xl font-bold text-slate-900">Cookies, analytics and advertising</h2>
           <p className="mt-3">
-            We do not require an account and we do not use cookies to identify you. If we add
-            analytics or advertising in the future, we will describe it on this page, including any
-            cookies used and how you can control them.
+            We use Google Analytics to understand which tools people use and how the site performs.
+            Google Analytics uses cookies to collect anonymous usage data, such as the pages visited,
+            approximate location (city or country level), device type and browser type. It does not
+            collect your images, files or file contents. Your files are processed locally in your
+            browser and are never sent to Google Analytics.
+          </p>
+          <p className="mt-3">
+            You can opt out of Google Analytics with the Google Analytics Opt-out Browser Add-on, or by
+            blocking third-party cookies in your browser settings. Blocking cookies does not stop the
+            tools from working.
+          </p>
+          <p className="mt-3">
+            We do not currently show third-party advertising on PixelTools. If we add advertising in the
+            future, we will update this page with the ad provider&apos;s name, the cookies it uses, what
+            data it collects and how you can control it, before or at the same time as the ads appear.
           </p>
         </section>
 
