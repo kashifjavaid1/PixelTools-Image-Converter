@@ -21,10 +21,10 @@ export const CONTACT_EMAIL =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL || "support@pixeltoolapps.com";
 
 // Shown on the Privacy and Terms pages. Change it only when those pages change.
-export const LAST_UPDATED = "October 13, 2026";
+export const LAST_UPDATED = "October 14, 2026";
 
 // Used for <lastmod> in the sitemap. Update it when page content really changes
 // (a fresh date on every build is ignored by Google and can hurt trust).
-export const CONTENT_UPDATED = "2026-10-13";
+export const CONTENT_UPDATED = "2026-10-14";
 
 export const abs = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;

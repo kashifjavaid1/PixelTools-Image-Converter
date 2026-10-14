@@ -74,6 +74,14 @@ export const CONTENT: Record<string, ToolContent> = {
         "Why does it say my browser can't create that format?",
         "Some browsers, especially older versions of Safari, cannot create WebP files. Try a current version of Chrome, Edge or Firefox, or compress a JPG instead.",
       ],
+      [
+        "How do I compress an image without losing quality?",
+        "Start around 80% quality and check the preview. For most photos, 70-80% looks the same as the original but is much smaller. If you need an exact file size, use a target-size tool like Compress Image to 50KB, 100KB or 200KB instead of guessing.",
+      ],
+      [
+        "What is pixel compress?",
+        "Pixel compress is a short name people use for making an image smaller — either by reducing pixels with the Image Resizer or by compressing the file with the Image Compressor. For the smallest file, resize first, then compress.",
+      ],
     ],
     related: ["compress-image-to-100kb", "image-resizer", "jpg-to-webp"],
     seeAlso: [{"label": "Compress Image to 100KB", "href": "/tools/compress-image-to-100kb"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}, {"label": "JPG to WebP", "href": "/tools/jpg-to-webp"}],
@@ -331,6 +339,14 @@ export const CONTENT: Record<string, ToolContent> = {
         "Does the resizer change the file format?",
         "No. A JPG stays a JPG and a WebP stays a WebP. Other images, such as PNG files, are saved as PNG. Use a converter if you want a different format.",
       ],
+      [
+        "How do I reduce pixels of an image (picture pixel reducer)?",
+        "This resizer is a picture pixel reducer: enter a smaller width and height, keep Lock aspect ratio ticked so the picture does not stretch, and download. Reducing pixels also makes the file size much smaller.",
+      ],
+      [
+        "Will reducing pixels make my photo blurry?",
+        "Making an image smaller usually looks fine. Making it much larger can look blurry. If you only need a smaller file — not smaller pixels — use the Image Compressor instead, which keeps the dimensions.",
+      ],
     ],
     related: ["image-compressor", "compress-image-to-100kb", "png-to-jpg"],
     seeAlso: [{"label": "Image Compressor", "href": "/tools/image-compressor"}, {"label": "Compress Image to 100KB", "href": "/tools/compress-image-to-100kb"}, {"label": "PNG to JPG", "href": "/tools/png-to-jpg"}],
@@ -394,6 +410,10 @@ export const CONTENT: Record<string, ToolContent> = {
       [
         "Can I convert a JPG with a white background to a transparent PNG?",
         "No — converting does not remove the background. The white background stays white. You need a background-removal tool first, then save the result as PNG to keep transparency.",
+      ],
+      [
+        "How do I convert JPG to PNG without losing quality?",
+        "Convert with this tool — it does not re-compress the image, so it does not lose more quality. Note: it cannot restore detail the JPG already lost. For best results, convert from the sharpest JPG you have, and do not convert the same file back and forth between JPG and PNG.",
       ],
     ],
     related: ["png-to-jpg", "jpg-to-webp", "image-compressor"],
@@ -522,6 +542,14 @@ export const CONTENT: Record<string, ToolContent> = {
       [
         "Will converting WebP to JPG make the file smaller?",
         "Usually it makes the file larger, because WebP compresses better than JPG. Convert for compatibility, not for size — if you need a smaller file, compress the JPG afterwards.",
+      ],
+      [
+        "How do I convert WebP para JPG (WebP to JPG in Spanish)?",
+        "Same tool — subir tu imagen WebP, esperar un momento y descargar el JPG. WebP para JPG means converting a WebP file to a JPG file so it opens in more apps and forms. This page does that in your browser, free and private.",
+      ],
+      [
+        "Can I convert WebP to JXL here?",
+        "Not yet. JXL (JPEG XL) is a newer format that most phones, editors and forms do not support yet, so converting to JXL would make the file harder to open. For compatibility today, convert WebP to JPG or WebP to PNG. See our guide on WebP to JXL for when JXL might make sense.",
       ],
     ],
     related: ["webp-to-png", "jpg-to-pdf", "image-compressor"],
@@ -722,7 +750,7 @@ export const CONTENT: Record<string, ToolContent> = {
   "jpg-to-pdf": {
     title: "JPG to PDF Converter: Free and Private",
     description:
-      "Convert JPG and PNG images to a PDF online. Combine several pictures into one file, set the order and page size. Free, private, no upload.",
+      "Convert JPG images to a PDF online. Combine several pictures into one file, set the order and page size. Free, private, no upload.",
     h1: "Free JPG to PDF Converter",
     intro: [
       "Turn one photo or a whole set of pictures into a single PDF. It is handy for scanned documents, receipts, certificates and photo albums that you need to send as one file.",
@@ -735,9 +763,9 @@ export const CONTENT: Record<string, ToolContent> = {
       "Click Download PDF to save your file.",
     ],
     why: [
-      "Combine many images into one PDF.",
+      "Combine many JPG images into one PDF.",
       "Choose the page order and page size.",
-      "Works with JPG, PNG and WebP pictures.",
+      "Works with JPG pictures. For PNG, use PNG to PDF.",
       "No account, no watermark, no upload.",
     ],
     guide: [
@@ -769,7 +797,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "Does it work with PNG images?",
-        "Yes. PNG and WebP pictures work too. Transparent areas are filled with white.",
+        "No — this tool takes JPG images only. For PNG images, use PNG to PDF. Transparent areas in JPG files do not exist, so there is nothing to fill.",
       ],
       [
         "Can I search or copy the text in my PDF?",
@@ -782,6 +810,139 @@ export const CONTENT: Record<string, ToolContent> = {
     ],
     related: ["image-compressor", "image-resizer", "text-to-pdf"],
     seeAlso: [{"label": "Image Compressor", "href": "/tools/image-compressor"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}, {"label": "Text to PDF", "href": "/tools/text-to-pdf"}],
+  },
+
+  "pixel-reducer": {
+    title: "Pixel Reducer: Reduce Pixels of an Image Online",
+    description:
+      "Reduce pixels of an image with a free pixel reducer. Make photos smaller in pixels and file size, in your browser. No upload, no sign-up.",
+    h1: "Free Pixel Reducer: Make Your Image Smaller in Pixels",
+    intro: [
+      "A picture pixel reducer makes an image smaller in pixels — for example, from 4000×3000 to 1000×750. Smaller pixels usually mean a much smaller file size too.",
+      "Your image stays on your device. Nothing is uploaded.",
+    ],
+    steps: [
+      "Upload your image by dropping it on the upload area or choosing a file.",
+      "Enter a smaller width and height, keeping Lock aspect ratio ticked so the picture does not stretch.",
+      "Check the preview and the new pixel size.",
+      "Download your resized image. If the file is still too big, run it through the Image Compressor.",
+    ],
+    why: [
+      "Smaller pixels for forms, websites and chat apps.",
+      "Much smaller file size without cropping.",
+      "Aspect ratio lock keeps your picture from stretching.",
+      "No account, no watermark, no upload.",
+    ],
+    guide: [
+      {
+        heading: "Pixels vs file size",
+        paragraphs: [
+          "Pixels are the width and height of the picture. File size is how much space it takes. Reducing pixels usually makes the file size much smaller too, because there is less picture to store.",
+          "If a website asks for exact dimensions, you need to reduce pixels. If it only asks for a file size, you may only need to compress — see How to Compress an Image Without Losing Quality.",
+        ],
+      },
+      {
+        heading: "How to avoid a stretched photo",
+        paragraphs: [
+          "Keep Lock aspect ratio ticked so the other value updates automatically. If you need an exact stretched size, untick the lock — but check the preview first, because stretching can look distorted.",
+        ],
+      },
+    ],
+    tips: [
+      "Making an image smaller usually looks fine. Making it much larger can make it look blurry.",
+      "Type only the width with Lock aspect ratio ticked, and the height follows automatically.",
+      "If the file is still too big after reducing pixels, run it through the Image Compressor.",
+      "Keep your original file in case you need a larger version later.",
+    ],
+    faq: [
+      [
+        "What is a picture pixel reducer?",
+        "A picture pixel reducer makes an image smaller in pixels — for example, from 4000×3000 to 1000×750. Smaller pixels usually mean a much smaller file size too.",
+      ],
+      [
+        "Will reducing pixels make my photo blurry?",
+        "Making an image smaller usually looks fine. Making it much larger can look blurry. If you only need a smaller file — not smaller pixels — use the Image Compressor instead.",
+      ],
+      [
+        "Is reducing pixels the same as cropping?",
+        "No. Reducing pixels shrinks the whole picture. Cropping cuts away part of the picture. This tool reduces pixels, it does not crop.",
+      ],
+      [
+        "Does the pixel reducer change the file format?",
+        "No. A JPG stays a JPG and a WebP stays a WebP. Other images, such as PNG files, are saved as PNG. Use a converter if you want a different format.",
+      ],
+    ],
+    related: ["image-resizer", "image-compressor", "compress-image-to-100kb"],
+    seeAlso: [{"label": "Image Resizer", "href": "/tools/image-resizer"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}, {"label": "Compress Image to 100KB", "href": "/tools/compress-image-to-100kb"}],
+  },
+
+  "png-to-pdf": {
+    title: "PNG to PDF Converter: Free and Private",
+    description:
+      "Convert PNG images to a PDF online. Combine several PNG pictures into one file, set the order and page size. Free, private, no upload.",
+    h1: "Free PNG to PDF Converter",
+    intro: [
+      "Turn one PNG photo or a whole set of PNG pictures into a single PDF. It is handy for scanned documents, receipts, certificates and screenshots that you need to send as one file.",
+      "The PDF is created in your browser, so your images are never uploaded.",
+    ],
+    steps: [
+      "Drop your PNG images onto the upload area, or click to choose them. You can add up to 30.",
+      "Use the arrow buttons to put the pages in the right order, or remove any you do not need.",
+      "Choose a page size: A4 with margins, or the same size as each image.",
+      "Click Download PDF to save your file.",
+    ],
+    why: [
+      "Combine many PNG images into one PDF.",
+      "Choose the page order and page size.",
+      "Works with PNG pictures. For JPG, use JPG to PDF.",
+      "No account, no watermark, no upload.",
+    ],
+    guide: [
+      {
+        heading: "How the PDF is made",
+        paragraphs: [
+          "Each image becomes one page. On A4 pages, the picture is centered and scaled to fit inside a 10 mm margin, and the page turns sideways automatically for wide images. With the same-size option, each page matches its image exactly, with no margin.",
+          "To keep the PDF a sensible size, each picture is limited to 3,000 pixels on its longest side and saved inside the PDF as a high-quality JPG. Transparent areas become white.",
+        ],
+      },
+      {
+        heading: "Keep the PDF small",
+        paragraphs: [
+          "The PDF is roughly as big as the pictures inside it. If you need a smaller PDF for an email or upload form, compress or resize the images first with the Image Compressor or Image Resizer, then combine them here.",
+          "The pages are pictures, not editable text. The tool does not read the text in your images, so you cannot select or search it in the PDF.",
+        ],
+      },
+    ],
+    tips: [
+      "Photograph documents in good light and straight from above for the cleanest pages.",
+      "Check the order of the list before you download, as it is the page order.",
+      "Compress large photos first if your PDF must stay under a size limit.",
+      "Choose the same-size option for posters or screenshots, and A4 for documents you will print.",
+    ],
+    faq: [
+      [
+        "Can I combine several PNG images into one PDF?",
+        "Yes. Add up to 30 PNG images, put them in order with the arrow buttons and download one PDF with one page per image.",
+      ],
+      [
+        "Does it work with JPG images?",
+        "No — this tool takes PNG images only. For JPG images, use JPG to PDF.",
+      ],
+      [
+        "What happens to transparent areas?",
+        "Transparent areas become white, because PDF pages are pictures with no transparency channel.",
+      ],
+      [
+        "Can I search or copy the text in my PDF?",
+        "No. Each page is a picture, so the text cannot be selected or searched. The tool does not do text recognition.",
+      ],
+      [
+        "Why is my PDF large?",
+        "The PDF contains your pictures at high quality. Compress or resize the images first to make it smaller.",
+      ],
+    ],
+    related: ["jpg-to-pdf", "image-compressor", "image-resizer"],
+    seeAlso: [{"label": "JPG to PDF", "href": "/tools/jpg-to-pdf"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}],
   },
 
   "text-to-pdf": {

@@ -45,6 +45,42 @@ export const GUIDES: Guide[] = [
     intro:
       "JPG, PNG and WebP all look similar, but they behave very differently. Choose the wrong one and your file is too big, blurry or will not upload.",
   },
+  {
+    slug: "how-to-convert-jpg-to-png-without-losing-quality",
+    title: "How to Convert JPG to PNG Without Losing Quality",
+    description:
+      "Convert JPG to PNG without losing quality. Learn what conversion keeps, what it cannot fix, and when PNG is the right choice.",
+    h1: "How to Convert JPG to PNG Without Losing Quality",
+    intro:
+      "Converting JPG to PNG does not restore lost detail — but it does stop further quality loss. This guide shows how to do it correctly.",
+  },
+  {
+    slug: "how-to-reduce-pixels-of-image-pixel-reducer",
+    title: "How to Reduce Pixels of an Image (Pixel Reducer)",
+    description:
+      "Reduce pixels of an image with a free pixel reducer. Make photos smaller in pixels and file size, without cropping or distortion.",
+    h1: "How to Reduce Pixels of an Image (Pixel Reducer)",
+    intro:
+      "A picture pixel reducer makes an image smaller in pixels — and usually much smaller in file size too. Learn how to do it without stretching.",
+  },
+  {
+    slug: "how-to-compress-image-without-losing-quality",
+    title: "How to Compress an Image Without Losing Quality",
+    description:
+      "Compress an image without losing visible quality. Learn the right quality setting, when to resize first, and when to stop.",
+    h1: "How to Compress an Image Without Losing Quality",
+    intro:
+      "Compress image is the most common search on this site — but most people compress too much. This guide shows how to keep quality while shrinking size.",
+  },
+  {
+    slug: "webp-to-jxl-what-is-jxl-should-you-use-it",
+    title: "WebP to JXL: What Is JXL and Should You Use It?",
+    description:
+      "WebP to JXL explained: what JPEG XL is, why most apps do not support it yet, and why WebP to JPG is still the safe choice today.",
+    h1: "WebP to JXL: What Is JXL and Should You Use It?",
+    intro:
+      "People search for WebP to JXL — but JXL is not yet supported by most apps. This guide explains when JXL matters and what to use instead today.",
+  },
 ];
 
 export const guideBySlug = (slug: string) => GUIDES.find((g) => g.slug === slug);

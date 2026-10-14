@@ -55,6 +55,13 @@ export const TOOLS: Tool[] = [
     meta: "Resize images to exact pixel dimensions or social media presets, right in your browser.",
     category: "Resize", mode: "resize", icon: "⤢",
   },
+  {
+    slug: "pixel-reducer", name: "Pixel Reducer",
+    desc: "Reduce pixels of an image — make photos smaller in pixels and file size.",
+    h1: "Pixel Reducer: Reduce Pixels of an Image Online",
+    meta: "Reduce pixels of an image with a free pixel reducer. Make photos smaller in pixels and file size, right in your browser.",
+    category: "Resize", mode: "resize", icon: "⤢",
+  },
   conv("jpg-to-png", "JPG to PNG", "JPG", "PNG", "image/jpeg", "image/png", "Convert JPG images to PNG format instantly."),
   conv("png-to-jpg", "PNG to JPG", "PNG", "JPG", "image/png", "image/jpeg", "Convert PNG images to JPG format quickly."),
   conv("webp-to-jpg", "WebP to JPG", "WebP", "JPG", "image/webp", "image/jpeg", "Turn WebP images into JPG files that open anywhere."),
@@ -67,6 +74,13 @@ export const TOOLS: Tool[] = [
     h1: "JPG to PDF Converter",
     meta: "Convert JPG and PNG images to a PDF in your browser. Free and private.",
     category: "Convert", mode: "images-to-pdf", from: "image/jpeg", to: PDF, icon: "⇄",
+  },
+  {
+    slug: "png-to-pdf", name: "PNG to PDF",
+    desc: "Combine one or more PNG images into a single PDF file.",
+    h1: "PNG to PDF Converter",
+    meta: "Convert PNG images to a PDF in your browser. Free and private.",
+    category: "Convert", mode: "images-to-pdf", from: "image/png", to: PDF, icon: "⇄",
   },
   conv("text-to-pdf", "Text to PDF", "Text", "PDF", "text/plain", PDF, "Convert plain text, code, or HTML files directly into PDF documents."),
 ];
