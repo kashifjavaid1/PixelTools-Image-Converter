@@ -106,6 +106,59 @@ function SingleDocFile({
 }
 
 export default function ToolIcon({ tool }: { tool: Tool }) {
+  // Passport Photo Maker — SVG ID card (emoji nahi, har device pe chalega)
+  if (tool.slug === "passport-photo-maker") {
+    return (
+      <div className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-md shadow-blue-500/25">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2.5" />
+          <circle cx="8.5" cy="10" r="2" fill="currentColor" stroke="none" />
+          <path d="M4.8 16.2c.8-2.1 2.1-3.2 3.7-3.2s2.9 1.1 3.7 3.2" />
+          <path d="M14 8h5" />
+          <path d="M14 11.5h5" />
+          <path d="M14 15h3.5" />
+        </svg>
+      </div>
+    );
+  }
+
+  // Pixel Reducer — gradient + white pixels grid
+  if (tool.slug === "pixel-reducer") {
+    return (
+      <div className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 shadow-md shadow-violet-500/25">
+        <span aria-hidden="true" className="grid grid-cols-3 gap-[3px]">
+          <span className="h-2 w-2 rounded-[3px] bg-white" />
+          <span className="h-2 w-2 rounded-[3px] bg-white/70" />
+          <span className="h-2 w-2 rounded-[3px] bg-white" />
+          <span className="h-2 w-2 rounded-[3px] bg-white/70" />
+          <span className="h-2 w-2 rounded-[3px] bg-white" />
+          <span className="h-2 w-2 rounded-[3px] bg-white/70" />
+          <span className="h-2 w-2 rounded-[3px] bg-white" />
+          <span className="h-2 w-2 rounded-[3px] bg-white/70" />
+          <span className="h-2 w-2 rounded-[3px] bg-white" />
+        </span>
+      </div>
+    );
+  }
+
+  // Compress to 50KB / 100KB / 200KB — gradient badge, white text
+  if (tool.slug.startsWith("compress-image-to-")) {
+    const kb = tool.targetKB || 0;
+    const styles =
+      kb === 50
+        ? "from-emerald-500 to-teal-600 shadow-emerald-500/25"
+        : kb === 100
+          ? "from-amber-500 to-orange-600 shadow-amber-500/25"
+          : "from-purple-500 to-pink-600 shadow-purple-500/25";
+    return (
+      <div className={`grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br ${styles} shadow-md`}>
+        <span className="text-[12px] font-extrabold leading-none tracking-tight text-white">
+          {kb}KB
+        </span>
+      </div>
+    );
+  }
+
   if (tool.category === "Convert" && tool.from && tool.to) {
     const getCleanExt = (mime?: string) => {
       if (!mime) return "FILE";
@@ -147,17 +200,19 @@ export default function ToolIcon({ tool }: { tool: Tool }) {
     );
   }
 
+  // Image Compressor — blue gradient
   if (tool.mode === "compress") {
     return (
-      <div className="grid h-12 w-12 place-items-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-400">
+      <div className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 text-white shadow-md shadow-blue-500/25">
         <Minimize2 className="h-6 w-6" />
       </div>
     );
   }
 
+  // Image Resizer — indigo gradient
   if (tool.slug === "image-resizer") {
     return (
-      <div className="grid h-12 w-12 place-items-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-400">
+      <div className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white shadow-md shadow-indigo-500/25">
         <Scaling className="h-6 w-6" />
       </div>
     );
