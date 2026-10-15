@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import dynamic from "next/dynamic";
 const ToolWorkspace = dynamic(() => import("@/components/ToolWorkspace"), { ssr: false });
 const ImagesToPdf = dynamic(() => import("@/components/ImagesToPdf"), { ssr: false });
+const PassportPhotoMaker = dynamic(() => import("@/components/PassportPhotoMaker"), { ssr: false });
 import ToolCard from "@/components/ToolCard";
 import JsonLd from "@/components/JsonLd";
 import { TOOLS, bySlug } from "@/lib/tools";
@@ -70,6 +71,7 @@ export default async function ToolPage({ params }: { params: Params }) {
     "compress-image-to-100kb": "Yes — shrink as many photos as you need to 100KB or less, free, with no sign-up.",
     "compress-image-to-200kb": "Yes — shrink as many photos as you need to 200KB or less, free, with no sign-up.",
     "image-resizer": "Yes — resize as many images as you need to any size, free, with no account.",
+    "passport-photo-maker": "Yes — make as many passport photos as you need, free, with no account, no sign-up and no watermark.",
     "jpg-to-png": "Yes — convert as many JPG images to PNG as you need, free, with no account.",
     "png-to-jpg": "Yes — convert as many PNG images to JPG as you need, free, with no account.",
     "webp-to-jpg": "Yes — convert as many WebP images to JPG as you need, free, with no account.",
@@ -85,6 +87,7 @@ export default async function ToolPage({ params }: { params: Params }) {
     "compress-image-to-100kb": "Yes. It works in modern mobile browsers and is commonly used for profile and ID photos that must stay under 100KB.",
     "compress-image-to-200kb": "Yes. It works in modern mobile browsers and is handy when a portal allows up to 200KB and you want to keep more detail.",
     "image-resizer": "Yes. Set the exact width and height on your phone, preview the result and download it — no app install needed.",
+    "passport-photo-maker": "Yes. Upload your photo on your phone, choose Pakistan Passport 35x45mm or US Visa 2x2 inch, crop it and download — no app install needed.",
     "jpg-to-png": "Yes. Convert JPG to PNG on your phone in the browser. PNG files are larger, so download on Wi-Fi if you convert many images.",
     "png-to-jpg": "Yes. Convert PNG to JPG on your phone to get a smaller file that is easier to share on WhatsApp and email.",
     "webp-to-jpg": "Yes. This is one of the most common phone uses: a downloaded WebP photo that will not open or upload becomes a JPG that works everywhere.",
@@ -193,7 +196,7 @@ export default async function ToolPage({ params }: { params: Params }) {
         {c ? c.intro.map((p) => <p key={p}>{p}</p>) : <p>{t.meta}</p>}
       </div>
 
-      {isPdfImages ? <ImagesToPdf tool={t} /> : <ToolWorkspace tool={t} />}
+      {isPdfImages ? <ImagesToPdf tool={t} /> : t.mode === "passport-photo" ? <PassportPhotoMaker /> : <ToolWorkspace tool={t} />}
 
       <section className="mt-16">
         <h2 className="text-2xl font-bold">How to use {t.name}</h2>

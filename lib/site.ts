@@ -11,10 +11,10 @@ export const SITE_URL = (
 export const SITE_NAME = "PixelTools";
 
 export const SITE_TITLE =
-  "PixelTools: Free Image Compressor, Resizer & Converter";
+  "PixelTools: Free Image Compressor, Resizer, Converter & Passport Photo Maker";
 
 export const SITE_DESCRIPTION =
-  "Compress images to 50KB or 100KB, resize photos and convert JPG, PNG, WebP and PDF online. Free, private tools that run in your browser with no upload.";
+  "Compress images to 50KB, resize, convert JPG/PNG/WebP/PDF and make passport photo online free (35x45mm, 2x2). Free, private, no upload.";
 
 // Support Email
 export const CONTACT_EMAIL =
@@ -25,6 +25,6 @@ export const LAST_UPDATED = "October 14, 2026";
 
 // Used for <lastmod> in the sitemap. Update it when page content really changes
 // (a fresh date on every build is ignored by Google and can hurt trust).
-export const CONTENT_UPDATED = "2026-10-14";
+export const CONTENT_UPDATED = "2026-10-15";
 
 export const abs = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;

@@ -1,6 +1,6 @@
 import type { OutType } from "./image";
 
-export type Category = "Compress" | "Resize" | "Convert";
+export type Category = "Compress" | "Resize" | "Convert" | "Photo";
 
 export interface Tool {
   slug: string;
@@ -9,7 +9,7 @@ export interface Tool {
   h1: string; 
   meta: string; 
   category: Category;
-  mode: "compress" | "resize" | "convert" | "images-to-pdf";
+  mode: "compress" | "resize" | "convert" | "images-to-pdf" | "passport-photo";
   from?: string;
   to?: OutType;
   targetKB?: number; 
@@ -61,6 +61,13 @@ export const TOOLS: Tool[] = [
     h1: "Pixel Reducer: Reduce Pixels of an Image Online",
     meta: "Reduce pixels of an image with a free pixel reducer. Make photos smaller in pixels and file size, right in your browser.",
     category: "Resize", mode: "resize", icon: "⤢",
+  },
+  {
+    slug: "passport-photo-maker", name: "Passport Photo Maker",
+    desc: "Make passport, visa and ID photos online free — exact size, white background, no login.",
+    h1: "Passport Photo Maker Online Free (Pakistan)",
+    meta: "Make passport photo online free in Pakistan. Crop to exact 35x45mm, 2x2 inch and other sizes, white background, download instantly. No login, no upload.",
+    category: "Photo", mode: "passport-photo", icon: "🪪",
   },
   conv("jpg-to-png", "JPG to PNG", "JPG", "PNG", "image/jpeg", "image/png", "Convert JPG images to PNG format instantly."),
   conv("png-to-jpg", "PNG to JPG", "PNG", "JPG", "image/png", "image/jpeg", "Convert PNG images to JPG format quickly."),

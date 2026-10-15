@@ -81,6 +81,42 @@ export const GUIDES: Guide[] = [
     intro:
       "People search for WebP to JXL — but JXL is not yet supported by most apps. This guide explains when JXL matters and what to use instead today.",
   },
+  {
+    slug: "passport-photo-size-pakistan",
+    title: "Passport Photo Size in Pakistan: 35x45mm, Inches, Pixels & Cm",
+    description:
+      "Passport photo size in Pakistan is 35x45mm (1.38x1.77 inches, 413x531 pixels, 3.5x4.5 cm). Learn exact size + how to make it online free.",
+    h1: "Passport Photo Size in Pakistan",
+    intro:
+      "Pakistan passport photo size is 35x45mm. This guide shows the exact size in inches, pixels and cm, plus how to make it online free in seconds.",
+  },
+  {
+    slug: "cnic-photo-size-pakistan",
+    title: "CNIC Photo Size in Pakistan: 35x45mm Guide",
+    description:
+      "CNIC photo size in Pakistan is 35x45mm. Learn exact dimensions in inches, pixels and cm, and how to make a CNIC photo online free.",
+    h1: "CNIC Photo Size in Pakistan",
+    intro:
+      "CNIC forms ask for a 35x45mm photo. This guide shows the exact CNIC photo size and how to make one online free without login.",
+  },
+  {
+    slug: "us-visa-photo-size",
+    title: "US Visa Photo Size: 2x2 Inch (51x51mm) Guide",
+    description:
+      "US visa photo size is 2x2 inch (51x51mm, 600x600 pixels). Learn exact size, background rules, and how to make a 2x2 photo online free.",
+    h1: "US Visa Photo Size: 2x2 Inch",
+    intro:
+      "US visa needs a 2x2 inch square photo. This guide shows the exact size in mm, cm and pixels, plus how to make it online free.",
+  },
+  {
+    slug: "passport-photo-online",
+    title: "Passport Photo Online Free: Make Passport Size Photo at Home",
+    description:
+      "Make passport photo online free without login. Create passport size photo online — 35x45mm, 2x2 inch — on mobile, in seconds.",
+    h1: "Passport Photo Online Free",
+    intro:
+      "Make a passport photo online free at home — no studio, no app. Upload your photo, choose 35x45mm or 2x2 inch, and download the JPG.",
+  },
 ];
 
 export const guideBySlug = (slug: string) => GUIDES.find((g) => g.slug === slug);
