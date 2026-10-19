@@ -66,21 +66,44 @@ export default function GuidePage() {
     ],
   };
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
+    <div className="mx-auto max-w-4xl px-4 py-12">
       <JsonLd data={schema} />
-      <nav aria-label="Breadcrumb" className="mb-4 text-sm text-slate-500">
-        <Link href="/" className="hover:text-brand">Home</Link> /{" "}
-        <Link href="/tools" className="hover:text-brand">All Tools</Link> / Guide
+      <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-slate-500">
+        <Link href="/" className="rounded-full bg-slate-100 px-3 py-1 hover:text-brand">Home</Link>
+        <span>/</span>
+        <Link href="/tools" className="rounded-full bg-slate-100 px-3 py-1 hover:text-brand">All Tools</Link>
+        <span>/</span>
+        <span className="rounded-full bg-slate-100 px-3 py-1">Guide</span>
       </nav>
-      <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
-        How to Resize a Photo for Passport &amp; Job Applications
-      </h1>
-      <p className="mt-4 text-lg text-slate-600">
-        Passport and job forms often ask for an exact photo size. This guide shows how to get the
-        dimensions and file size right — and avoid the mistakes that get photos rejected.
-      </p>
 
-      <section className="mt-10">
+      <header className="rounded-3xl bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 p-8 text-white shadow-xl sm:p-10">
+        <span className="inline-block rounded-full bg-white/20 px-4 py-1 text-sm font-semibold">
+          Free Guide
+        </span>
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">
+          How to Resize a Photo for Passport &amp; Job Applications
+        </h1>
+        <p className="mt-4 max-w-2xl text-lg text-white/90">
+          Passport and job forms often ask for an exact photo size. This guide shows how to get the
+          dimensions and file size right — and avoid the mistakes that get photos rejected.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            href="/tools/image-resizer"
+            className="inline-block rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50"
+          >
+            Resize Photo Now →
+          </Link>
+          <Link
+            href="/tools/compress-image-to-50kb"
+            className="inline-block rounded-xl border-2 border-white/60 px-6 py-3 font-semibold text-white hover:bg-white/10"
+          >
+            Compress to 50KB
+          </Link>
+        </div>
+      </header>
+
+      <section className="mt-10 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
         <h2 className="text-2xl font-bold">First: read the requirement, not just the size</h2>
         <p className="mt-3 leading-relaxed text-slate-700">
           Most rejections are not about the photo itself, but about not matching the requirement. A
@@ -100,25 +123,30 @@ export default function GuidePage() {
 
       <section className="mt-10">
         <h2 className="text-2xl font-bold">Step-by-step: resize your photo</h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 text-slate-700">
-          {STEPS.map((s) => (
-            <li key={s}>{s}</li>
+        <div className="mt-5 space-y-4">
+          {STEPS.map((s, i) => (
+            <div key={s} className="flex items-start gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-lg font-bold text-white">
+                {i + 1}
+              </span>
+              <p className="leading-relaxed text-slate-700">{s}</p>
+            </div>
           ))}
-        </ol>
+        </div>
       </section>
 
-      <section className="mt-10">
+      <section className="mt-10 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
         <h2 className="text-2xl font-bold">Dimensions vs file size — do not confuse them</h2>
         <p className="mt-3 leading-relaxed text-slate-700">
           A photo can be the right dimensions but still too large in KB, or the right file size but
           the wrong dimensions. They are two separate controls. Resize for dimensions first. Then,
           if the file is over the limit, compress it. For example, resize to the exact pixels the
           form wants, then use{" "}
-          <Link href="/tools/compress-image-to-50kb" className="font-semibold text-brand hover:underline">
+          <Link href="/tools/compress-image-to-50kb" className="font-semibold text-brand">
             Compress Image to 50KB
           </Link>{" "}
           or{" "}
-          <Link href="/tools/compress-image-to-100kb" className="font-semibold text-brand hover:underline">
+          <Link href="/tools/compress-image-to-100kb" className="font-semibold text-brand">
             100KB
           </Link>{" "}
           to hit the size limit without changing the dimensions more than necessary.
@@ -127,21 +155,23 @@ export default function GuidePage() {
 
       <section className="mt-10">
         <h2 className="text-2xl font-bold">Common mistakes that get photos rejected</h2>
-        <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-700">
-          <li>Using a screenshot or a cropped WhatsApp photo instead of the original — the quality is already too low.</li>
-          <li>Stretching the photo to fit a ratio instead of resizing with the correct proportions.</li>
-          <li>A busy or dark background when the form asks for white or light.</li>
-          <li>Shadows, glare from glasses, or a tilted head.</li>
-          <li>Uploading a PNG when the form only accepts JPG.</li>
-          <li>Compressing a blurry photo and hoping it becomes sharp — it will not.</li>
-        </ul>
+        <div className="mt-5 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+          <ul className="list-disc space-y-2 pl-5 text-slate-700">
+            <li>Using a screenshot or a cropped WhatsApp photo instead of the original — the quality is already too low.</li>
+            <li>Stretching the photo to fit a ratio instead of resizing with the correct proportions.</li>
+            <li>A busy or dark background when the form asks for white or light.</li>
+            <li>Shadows, glare from glasses, or a tilted head.</li>
+            <li>Uploading a PNG when the form only accepts JPG.</li>
+            <li>Compressing a blurry photo and hoping it becomes sharp — it will not.</li>
+          </ul>
+        </div>
       </section>
 
       <section className="mt-10">
         <h2 className="text-2xl font-bold">Frequently asked questions</h2>
-        <div className="mt-4 divide-y divide-slate-200 rounded-2xl bg-white ring-1 ring-slate-200">
+        <div className="mt-4 divide-y divide-slate-200 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
           {FAQ.map(([q, a]) => (
-            <details key={q} className="group p-4">
+            <details key={q} className="group p-5">
               <summary className="cursor-pointer font-medium">{q}</summary>
               <p className="mt-2 text-slate-600">{a}</p>
             </details>
@@ -149,24 +179,24 @@ export default function GuidePage() {
         </div>
       </section>
 
-      <section className="mt-12 rounded-2xl bg-brand-soft p-6">
-        <h2 className="text-xl font-bold">Resize your photo now</h2>
-        <p className="mt-2 text-slate-700">
+      <section className="mt-12 rounded-3xl bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 p-8 text-white shadow-xl sm:p-10">
+        <h2 className="text-2xl font-bold">Resize your photo now</h2>
+        <p className="mt-2 text-white/90">
           Set the exact width and height in your browser. No upload, no sign-up, free.
         </p>
         <Link
           href="/tools/image-resizer"
-          className="mt-4 inline-block rounded-xl bg-brand px-6 py-3 font-semibold text-white"
+          className="mt-5 inline-block rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50"
         >
           Open Image Resizer →
         </Link>
-        <p className="mt-3 text-sm text-slate-600">
+        <p className="mt-4 text-sm text-white/90">
           File still too large? Compress it to{" "}
-          <Link href="/tools/compress-image-to-50kb" className="font-semibold text-brand hover:underline">
+          <Link href="/tools/compress-image-to-50kb" className="font-semibold text-white">
             50KB
           </Link>{" "}
           or{" "}
-          <Link href="/tools/compress-image-to-100kb" className="font-semibold text-brand hover:underline">
+          <Link href="/tools/compress-image-to-100kb" className="font-semibold text-white">
             100KB
           </Link>
           .

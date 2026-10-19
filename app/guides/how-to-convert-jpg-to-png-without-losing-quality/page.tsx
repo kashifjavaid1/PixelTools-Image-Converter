@@ -66,21 +66,45 @@ export default function GuidePage() {
     ],
   };
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
+    <div className="mx-auto max-w-4xl px-4 py-12">
       <JsonLd data={schema} />
-      <nav aria-label="Breadcrumb" className="mb-4 text-sm text-slate-500">
-        <Link href="/" className="hover:text-brand">Home</Link> /{" "}
-        <Link href="/tools" className="hover:text-brand">All Tools</Link> / Guide
+      <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-slate-500">
+        <Link href="/" className="rounded-full bg-slate-100 px-3 py-1 hover:text-brand">Home</Link>
+        <span>/</span>
+        <Link href="/tools" className="rounded-full bg-slate-100 px-3 py-1 hover:text-brand">All Tools</Link>
+        <span>/</span>
+        <span className="rounded-full bg-slate-100 px-3 py-1">Guide</span>
       </nav>
-      <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
-        How to Convert JPG to PNG Without Losing Quality
-      </h1>
-      <p className="mt-4 text-lg text-slate-600">
-        People search for “convert JPG to PNG without losing quality” because they want a PNG that looks
-        exactly like their JPG — no blur, no new artefacts. The good news: converting JPG to PNG does not
-        lose more quality. The honest limit: it cannot restore detail the JPG already lost.
-      </p>
-      <section className="mt-10">
+
+      <header className="rounded-3xl bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 p-8 text-white shadow-xl sm:p-10">
+        <span className="inline-block rounded-full bg-white/20 px-4 py-1 text-sm font-semibold">
+          Free Guide
+        </span>
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">
+          How to Convert JPG to PNG Without Losing Quality
+        </h1>
+        <p className="mt-4 max-w-2xl text-lg text-white/90">
+          People search for “convert JPG to PNG without losing quality” because they want a PNG that looks
+          exactly like their JPG — no blur, no new artefacts. The good news: converting JPG to PNG does not
+          lose more quality. The honest limit: it cannot restore detail the JPG already lost.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            href="/tools/jpg-to-png"
+            className="inline-block rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50"
+          >
+            Convert JPG to PNG Now →
+          </Link>
+          <Link
+            href="/tools/jpg-to-webp"
+            className="inline-block rounded-xl border-2 border-white/60 px-6 py-3 font-semibold text-white hover:bg-white/10"
+          >
+            JPG to WebP
+          </Link>
+        </div>
+      </header>
+
+      <section className="mt-10 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
         <h2 className="text-2xl font-bold">What “without losing quality” really means</h2>
         <p className="mt-3 leading-relaxed text-slate-700">
           JPG is lossy: when a photo is first saved as JPG, some detail is thrown away to make the file
@@ -92,61 +116,75 @@ export default function GuidePage() {
           and PNG — each JPG save loses a little more. Convert once, then edit the PNG if you need to.
         </p>
       </section>
+
       <section className="mt-10">
         <h2 className="text-2xl font-bold">Step-by-step: JPG to PNG</h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 text-slate-700">
-          {STEPS.map((s) => (
-            <li key={s}>{s}</li>
+        <div className="mt-5 space-y-4">
+          {STEPS.map((s, i) => (
+            <div key={s} className="flex items-start gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-lg font-bold text-white">
+                {i + 1}
+              </span>
+              <p className="leading-relaxed text-slate-700">{s}</p>
+            </div>
           ))}
-        </ol>
-        <p className="mt-4 leading-relaxed text-slate-700">
+        </div>
+        <p className="mt-5 leading-relaxed text-slate-700">
           If the PNG is too large to upload, that is normal — PNG files are often larger than JPG files for
           photos. If you need a smaller file, use{" "}
-          <Link href="/tools/image-compressor" className="font-semibold text-brand hover:underline">
+          <Link href="/tools/image-compressor" className="font-semibold text-brand">
             Image Compressor
           </Link>{" "}
           or{" "}
-          <Link href="/tools/jpg-to-webp" className="font-semibold text-brand hover:underline">
+          <Link href="/tools/jpg-to-webp" className="font-semibold text-brand">
             JPG to WebP
           </Link>{" "}
           instead. Only use PNG when you need lossless quality or sharp edges.
         </p>
       </section>
+
       <section className="mt-10">
         <h2 className="text-2xl font-bold">When PNG is the right choice</h2>
-        <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-700">
-          <li>Logos, icons, diagrams and screenshots with sharp text or flat colours.</li>
-          <li>Images you will edit further — PNG will not lose more quality when saved again.</li>
-          <li>Images that need transparency — but only if the original already had it. Converting a JPG does not create transparency.</li>
-          <li>Do not use PNG just to make a photo smaller. For photos, JPG or WebP is smaller with no visible difference.</li>
-        </ul>
+        <div className="mt-5 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+          <ul className="list-disc space-y-2 pl-5 text-slate-700">
+            <li>Logos, icons, diagrams and screenshots with sharp text or flat colours.</li>
+            <li>Images you will edit further — PNG will not lose more quality when saved again.</li>
+            <li>Images that need transparency — but only if the original already had it. Converting a JPG does not create transparency.</li>
+            <li>Do not use PNG just to make a photo smaller. For photos, JPG or WebP is smaller with no visible difference.</li>
+          </ul>
+        </div>
       </section>
+
       <section className="mt-10">
         <h2 className="text-2xl font-bold">Frequently asked questions</h2>
-        <div className="mt-4 divide-y divide-slate-200 rounded-2xl bg-white ring-1 ring-slate-200">
+        <div className="mt-4 divide-y divide-slate-200 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
           {FAQ.map(([q, a]) => (
-            <details key={q} className="group p-4">
+            <details key={q} className="group p-5">
               <summary className="cursor-pointer font-medium">{q}</summary>
               <p className="mt-2 text-slate-600">{a}</p>
             </details>
           ))}
         </div>
       </section>
-      <section className="mt-12 rounded-2xl bg-brand-soft p-6">
-        <h2 className="text-xl font-bold">Convert JPG to PNG now</h2>
-        <p className="mt-2 text-slate-700">
+
+      <section className="mt-12 rounded-3xl bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 p-8 text-white shadow-xl sm:p-10">
+        <h2 className="text-2xl font-bold">Convert JPG to PNG now</h2>
+        <p className="mt-2 text-white/90">
           Free, in your browser, no upload and no sign-up. Your photo never leaves your device.
         </p>
-        <Link href="/tools/jpg-to-png" className="mt-4 inline-block rounded-xl bg-brand px-6 py-3 font-semibold text-white">
+        <Link
+          href="/tools/jpg-to-png"
+          className="mt-5 inline-block rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50"
+        >
           JPG to PNG Converter →
         </Link>
-        <p className="mt-3 text-sm text-slate-600">
+        <p className="mt-4 text-sm text-white/90">
           Need a smaller file instead? Try{" "}
-          <Link href="/tools/image-compressor" className="font-semibold text-brand hover:underline">
+          <Link href="/tools/image-compressor" className="font-semibold text-white">
             Image Compressor
           </Link>{" "}
           or{" "}
-          <Link href="/tools/jpg-to-webp" className="font-semibold text-brand hover:underline">
+          <Link href="/tools/jpg-to-webp" className="font-semibold text-white">
             JPG to WebP
           </Link>
           .

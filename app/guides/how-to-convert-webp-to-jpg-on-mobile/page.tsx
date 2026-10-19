@@ -66,21 +66,44 @@ export default function GuidePage() {
     ],
   };
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12">
+    <div className="mx-auto max-w-4xl px-4 py-12">
       <JsonLd data={schema} />
-      <nav aria-label="Breadcrumb" className="mb-4 text-sm text-slate-500">
-        <Link href="/" className="hover:text-brand">Home</Link> /{" "}
-        <Link href="/tools" className="hover:text-brand">All Tools</Link> / Guide
+      <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-slate-500">
+        <Link href="/" className="rounded-full bg-slate-100 px-3 py-1 hover:text-brand">Home</Link>
+        <span>/</span>
+        <Link href="/tools" className="rounded-full bg-slate-100 px-3 py-1 hover:text-brand">All Tools</Link>
+        <span>/</span>
+        <span className="rounded-full bg-slate-100 px-3 py-1">Guide</span>
       </nav>
-      <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
-        How to Convert WebP to JPG on Mobile
-      </h1>
-      <p className="mt-4 text-lg text-slate-600">
-        Downloaded a WebP photo that will not open or upload? Convert it to JPG on your phone, right
-        in the browser — no app install, no account, and your photo never leaves your device.
-      </p>
 
-      <section className="mt-10">
+      <header className="rounded-3xl bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 p-8 text-white shadow-xl sm:p-10">
+        <span className="inline-block rounded-full bg-white/20 px-4 py-1 text-sm font-semibold">
+          Free Guide
+        </span>
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">
+          How to Convert WebP to JPG on Mobile
+        </h1>
+        <p className="mt-4 max-w-2xl text-lg text-white/90">
+          Downloaded a WebP photo that will not open or upload? Convert it to JPG on your phone, right
+          in the browser — no app install, no account, and your photo never leaves your device.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            href="/tools/webp-to-jpg"
+            className="inline-block rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50"
+          >
+            Convert WebP to JPG Now →
+          </Link>
+          <Link
+            href="/tools/webp-to-png"
+            className="inline-block rounded-xl border-2 border-white/60 px-6 py-3 font-semibold text-white hover:bg-white/10"
+          >
+            WebP to PNG
+          </Link>
+        </div>
+      </header>
+
+      <section className="mt-10 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
         <h2 className="text-2xl font-bold">Why WebP photos cause problems on phones</h2>
         <p className="mt-3 leading-relaxed text-slate-700">
           WebP is a modern format that makes smaller files, so many websites now serve pictures as
@@ -98,26 +121,31 @@ export default function GuidePage() {
 
       <section className="mt-10">
         <h2 className="text-2xl font-bold">Step-by-step: WebP to JPG on your phone</h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 text-slate-700">
-          {STEPS.map((s) => (
-            <li key={s}>{s}</li>
+        <div className="mt-5 space-y-4">
+          {STEPS.map((s, i) => (
+            <div key={s} className="flex items-start gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-lg font-bold text-white">
+                {i + 1}
+              </span>
+              <p className="leading-relaxed text-slate-700">{s}</p>
+            </div>
           ))}
-        </ol>
-        <p className="mt-4 leading-relaxed text-slate-700">
+        </div>
+        <p className="mt-5 leading-relaxed text-slate-700">
           Tip: if the WebP photo is in your Downloads folder and you cannot find it, open Files or
           Downloads from the picker instead of the gallery. On iPhone, check Recents in Photos, then
           Files if it is not there.
         </p>
       </section>
 
-      <section className="mt-10">
+      <section className="mt-10 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
         <h2 className="text-2xl font-bold">When to choose JPG and when to choose PNG</h2>
         <p className="mt-3 leading-relaxed text-slate-700">
           For most photos, JPG is the right choice: it works almost everywhere and makes a reasonably
           small file. Choose PNG only if you need transparency or lossless quality — for example a
           logo, an icon or a screenshot with sharp text. If your WebP has transparency and you
           convert to JPG, the transparent areas become white. In that case use{" "}
-          <Link href="/tools/webp-to-png" className="font-semibold text-brand hover:underline">
+          <Link href="/tools/webp-to-png" className="font-semibold text-brand">
             WebP to PNG
           </Link>{" "}
           instead, which keeps transparency.
@@ -126,11 +154,11 @@ export default function GuidePage() {
           Converting WebP to JPG usually makes the file larger, because WebP compresses better than
           JPG. Convert for compatibility, not for size. If the JPG is still too large for a form,
           compress it afterwards with{" "}
-          <Link href="/tools/compress-image-to-100kb" className="font-semibold text-brand hover:underline">
+          <Link href="/tools/compress-image-to-100kb" className="font-semibold text-brand">
             Compress Image to 100KB
           </Link>{" "}
           or{" "}
-          <Link href="/tools/compress-image-to-50kb" className="font-semibold text-brand hover:underline">
+          <Link href="/tools/compress-image-to-50kb" className="font-semibold text-brand">
             50KB
           </Link>
           .
@@ -139,19 +167,21 @@ export default function GuidePage() {
 
       <section className="mt-10">
         <h2 className="text-2xl font-bold">Tips for mobile conversion</h2>
-        <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-700">
-          <li>Use Wi-Fi if you convert many photos — JPG files are usually larger than the original WebP.</li>
-          <li>Keep the original WebP until the JPG has uploaded successfully, in case you need it again.</li>
-          <li>If a form still rejects the file, check whether it wants a size limit too, not just JPG.</li>
-          <li>On older phones, convert one photo at a time. Very large images can be slow.</li>
-        </ul>
+        <div className="mt-5 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+          <ul className="list-disc space-y-2 pl-5 text-slate-700">
+            <li>Use Wi-Fi if you convert many photos — JPG files are usually larger than the original WebP.</li>
+            <li>Keep the original WebP until the JPG has uploaded successfully, in case you need it again.</li>
+            <li>If a form still rejects the file, check whether it wants a size limit too, not just JPG.</li>
+            <li>On older phones, convert one photo at a time. Very large images can be slow.</li>
+          </ul>
+        </div>
       </section>
 
       <section className="mt-10">
         <h2 className="text-2xl font-bold">Frequently asked questions</h2>
-        <div className="mt-4 divide-y divide-slate-200 rounded-2xl bg-white ring-1 ring-slate-200">
+        <div className="mt-4 divide-y divide-slate-200 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
           {FAQ.map(([q, a]) => (
-            <details key={q} className="group p-4">
+            <details key={q} className="group p-5">
               <summary className="cursor-pointer font-medium">{q}</summary>
               <p className="mt-2 text-slate-600">{a}</p>
             </details>
@@ -159,20 +189,20 @@ export default function GuidePage() {
         </div>
       </section>
 
-      <section className="mt-12 rounded-2xl bg-brand-soft p-6">
-        <h2 className="text-xl font-bold">Convert your WebP to JPG now</h2>
-        <p className="mt-2 text-slate-700">
+      <section className="mt-12 rounded-3xl bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 p-8 text-white shadow-xl sm:p-10">
+        <h2 className="text-2xl font-bold">Convert your WebP to JPG now</h2>
+        <p className="mt-2 text-white/90">
           Free, in your mobile browser, no app install. Your photo never leaves your phone.
         </p>
         <Link
           href="/tools/webp-to-jpg"
-          className="mt-4 inline-block rounded-xl bg-brand px-6 py-3 font-semibold text-white"
+          className="mt-5 inline-block rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50"
         >
           Convert WebP to JPG →
         </Link>
-        <p className="mt-3 text-sm text-slate-600">
+        <p className="mt-4 text-sm text-white/90">
           Need transparency? Use{" "}
-          <Link href="/tools/webp-to-png" className="font-semibold text-brand hover:underline">
+          <Link href="/tools/webp-to-png" className="font-semibold text-white">
             WebP to PNG
           </Link>{" "}
           instead.
