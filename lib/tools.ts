@@ -23,9 +23,9 @@ const conv = (
   from: string, to: OutType, desc: string
 ): Tool => ({
   slug, name, desc,
-  h1: `${name}: Convert ${fromN} to ${toN} Online`,
+  h1: fromN === "Text" ? `${name}: Convert Text Files to ${toN} Online` : `${name}: Convert ${fromN} to ${toN} Online`,
   category: "Convert", mode: "convert", from, to, icon: "⇄",
-  meta: `Convert ${fromN} images to ${toN} in your browser. Free, private, and nothing is uploaded.`,
+  meta: fromN === "Text" ? `Convert text, code or HTML files to ${toN} in your browser. Free, private, and nothing is uploaded.` : `Convert ${fromN} images to ${toN} in your browser. Free, private, and nothing is uploaded.`,
 });
 
 const toSize = (kb: number): Tool => ({
