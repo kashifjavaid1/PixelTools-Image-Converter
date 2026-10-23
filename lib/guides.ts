@@ -92,9 +92,9 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "cnic-photo-size-pakistan",
-    title: "CNIC Photo Size in Pakistan: 35x45mm Guide",
+    title: "CNIC Size in Inches & CNIC Photo Size in Pakistan: 35x45mm Guide",
     description:
-      "CNIC photo size in Pakistan is 35x45mm. Learn exact dimensions in inches, pixels and cm, and how to make a CNIC photo online free.",
+      "CNIC size in inches: card 3.370 x 2.125 in; CNIC photo size 35x45mm. All dimensions in inches, mm, cm and pixels — plus a free CNIC photo maker tool.",
     h1: "CNIC Photo Size in Pakistan",
     intro:
       "CNIC forms ask for a 35x45mm photo. This guide shows the exact CNIC photo size and how to make one online free without login.",
@@ -121,7 +121,7 @@ export const GUIDES: Guide[] = [
     slug: "cnic-photocopy-online",
     title: "CNIC Photocopy Online: Front & Back on One A4 Page (Free)",
     description:
-      "Make a CNIC photocopy online free — front and back on one A4 page at true size, with an optional purpose watermark and print-ready PDF.",
+      "Make a CNIC photocopy online free — front and back on one A4 page at true size (85.6x54mm), optional purpose watermark, print-ready PDF. No login, no upload.",
     h1: "CNIC Photocopy Online — Front & Back on One A4 Page",
     intro:
       "Banks and offices ask for a CNIC photocopy again and again. Make one at home in a minute: front and back on one A4 page, at true size, free.",
