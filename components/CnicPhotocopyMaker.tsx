@@ -71,6 +71,38 @@ export default function CnicPhotocopyMaker() {
     if (side === "back" && backInput.current) backInput.current.value = "";
   }
 
+  function rotateSide(side: Side) {
+    const img = imgs[side];
+    if (!img) return;
+    const c = document.createElement("canvas");
+    c.width = img.height;
+    c.height = img.width;
+    const cx = c.getContext("2d")!;
+    cx.translate(c.width / 2, c.height / 2);
+    cx.rotate(Math.PI / 2);
+    cx.drawImage(img, -img.width / 2, -img.height / 2);
+    c.toBlob(
+      (b) => {
+        if (!b) return;
+        const url = URL.createObjectURL(b);
+        const ni = new Image();
+        ni.onload = () => setImgs((st) => ({ ...st, [side]: ni }));
+        ni.src = url;
+        setSrcs((st) => {
+          if (st[side]) URL.revokeObjectURL(st[side]);
+          return { ...st, [side]: url };
+        });
+        setSheetUrl((o) => {
+          if (o) URL.revokeObjectURL(o);
+          return "";
+        });
+        setSheetSize(0);
+      },
+      "image/jpeg",
+      0.95
+    );
+  }
+
   function drawCard(ctx: CanvasRenderingContext2D, img: HTMLImageElement, x: number, y: number) {
     ctx.save();
     ctx.beginPath();
@@ -228,6 +260,14 @@ export default function CnicPhotocopyMaker() {
               >
                 Remove
               </button>
+              <button
+                type="button"
+                onClick={() => rotateSide(side)}
+                aria-label={`Rotate CNIC ${side} photo 90 degrees`}
+                className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50 active:scale-95"
+              >
+                Rotate ↻
+              </button>
             </div>
           </div>
         ) : (
@@ -331,6 +371,17 @@ export default function CnicPhotocopyMaker() {
             className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-7 py-3.5 font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700 active:scale-95"
           >
             Download JPG
+          </a>
+        )}
+        {sheetUrl && (
+          <a
+            href="https://wa.me/?text=Make%20your%20CNIC%20photocopy%20(front%20%26%20back)%20on%20one%20A4%20page%20%E2%80%94%20free%2C%20no%20sign-up%3A%20https%3A%2F%2Fwww.pixeltoolapps.com%2Ftools%2Fcnic-photocopy-maker"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Share this CNIC photocopy tool on WhatsApp"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:brightness-95 active:scale-95"
+          >
+            Share on WhatsApp
           </a>
         )}
         <button
