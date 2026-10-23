@@ -96,9 +96,9 @@ export default function Header() {
               <Link
                 key={href}
                 href={href}
-                className={`rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${
+                className={`rounded-full border border-transparent px-4 py-2 text-xs font-semibold transition-all duration-200 ${
                   isActive
-                    ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 shadow-sm shadow-cyan-500/10"
+                    ? "bg-cyan-500/10 text-cyan-400 border-cyan-500/30 shadow-sm shadow-cyan-500/10"
                     : "text-slate-400 hover:text-white hover:bg-slate-900"
                 }`}
               >
