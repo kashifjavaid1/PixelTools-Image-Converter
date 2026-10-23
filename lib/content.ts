@@ -1048,6 +1048,86 @@ export const CONTENT: Record<string, ToolContent> = {
     seeAlso: [{label: "Image Resizer", href: "/tools/image-resizer"}, {label: "Image Compressor", href: "/tools/image-compressor"}, {label: "Compress Image to 100KB", href: "/tools/compress-image-to-100kb"}],
   },
 
+  "cnic-photocopy-maker": {
+    title: "CNIC Photocopy Maker Online Free — Front & Back on One A4 Page",
+    description:
+      "Make a CNIC photocopy online free: front and back on one A4 page at true size (85.6x54mm), optional purpose watermark, print-ready PDF. No login, no upload — your CNIC never leaves your device.",
+    h1: "CNIC Photocopy Maker: Front & Back on One A4 Page",
+    intro: [
+      "Banks, mobile shops, employers and offices in Pakistan ask for a CNIC photocopy again and again. This tool makes one for you at home: add a photo of the front and back of your CNIC, and it places both on a single A4 page at the true card size — ready to print.",
+      "Add an optional purpose watermark, like 'For Bank Account Only', so your copy cannot be misused for anything else. Everything runs in your browser — your CNIC photo is never uploaded to any server.",
+    ],
+    steps: [
+      "Photograph the front of your CNIC straight, in bright light, with the card filling the frame. Add it in the CNIC Front box.",
+      "Do the same for the back side and add it in the CNIC Back box.",
+      "Optionally type a watermark, for example 'For Bank Account Only'.",
+      "Click Make A4 Sheet, check the preview, then download the JPG — or download the PDF for an exact-size print.",
+      "Print at 100% (Actual Size) on A4 paper. Do not choose 'Fit to page', or the card size will change.",
+    ],
+    why: [
+      "Front and back on ONE A4 page, at the true CNIC size of 85.6 x 54 mm — not stretched, not guessed.",
+      "Optional purpose watermark protects your copy from misuse.",
+      "PDF download keeps the exact size for printing; JPG works everywhere too.",
+      "Fully private: your CNIC is processed in your browser and never uploaded. No login, no watermark of ours, no cost.",
+    ],
+    guide: [
+      {
+        heading: "What size is a CNIC photocopy?",
+        paragraphs: [
+          "A CNIC copy should be the same size as the card itself: 85.6 mm wide x 53.98 mm high (3.370 x 2.125 inches) — the standard ID card size, the same as a bank card. This tool places your front and back photos at exactly that size on an A4 page (210 x 297 mm).",
+          "Size only stays true if you print correctly: choose A4 paper and 100% scale (Actual Size) in the print dialog. The PDF download is made in exact millimetres, so it is the safest choice for printing. If a shop prints for you, tell them: A4, actual size, no fit-to-page.",
+        ],
+      },
+      {
+        heading: "Why a watermark on a CNIC copy?",
+        paragraphs: [
+          "A CNIC copy carries your name, photo, CNIC number and family details. Handing a plain copy to every office means it can be reused for things you never agreed to. Writing the purpose across the copy — 'For Bank Account Only', 'For SIM Verification' — is the standard safety habit banks themselves recommend.",
+          "The watermark here is printed lightly across each card, so the copy stays readable for its one job and useless for anything else. Leave it empty only when the office refuses watermarked copies.",
+        ],
+      },
+      {
+        heading: "Colour or black and white copy?",
+        paragraphs: [
+          "This tool keeps your photos in colour. Colour copies show the card's hologram and photo more clearly, and many banks prefer them for account opening and KYC. If an office asks for a black and white copy, print the colour sheet in grayscale from your printer settings.",
+        ],
+      },
+    ],
+    tips: [
+      "Photograph the card straight from above, not at an angle — a tilted photo makes a crooked copy.",
+      "Use bright, even light and avoid flash glare on the card's shiny surface.",
+      "Fill the frame with the card, but keep all four edges inside the photo.",
+      "Check the preview before printing: name, number and photo should be easy to read.",
+    ],
+    faq: [
+      [
+        "How can I make a CNIC photocopy online?",
+        "Add a photo of the front and back of your CNIC on this page, click Make A4 Sheet, and download the JPG or PDF. Print it on A4 at 100% (Actual Size) and your front-and-back copy is ready — no scanner and no photocopy shop needed.",
+      ],
+      [
+        "Is the photocopy the exact size of a real CNIC?",
+        "Yes. Each side is placed at 85.6 x 53.98 mm, the true CNIC card size. The PDF is built in exact millimetres. When printing the JPG, choose 100% / Actual Size so your printer does not scale it.",
+      ],
+      [
+        "Can I put CNIC front and back on one page?",
+        "Yes — that is exactly what this tool does. Front and back appear on a single A4 page, one below the other, each at true size.",
+      ],
+      [
+        "Is my CNIC photo uploaded or saved anywhere?",
+        "No. The tool works entirely inside your browser. Your photos are never uploaded to us or stored anywhere — close the tab and they are gone.",
+      ],
+      [
+        "Why should I add a watermark to my CNIC copy?",
+        "A purpose watermark like 'For Bank Account Only' stops the copy being used for a different purpose. It is printed lightly across the card so the copy remains readable for the one job you made it for.",
+      ],
+      [
+        "What if I only have the front side photo?",
+        "You can still make the sheet with one side only — add the photo you have and click Make A4 Sheet. Most banks and offices ask for both sides, so add the back whenever you can.",
+      ],
+    ],
+    related: ["passport-photo-maker", "jpg-to-pdf", "image-compressor"],
+    seeAlso: [{"label": "Passport Photo Maker", "href": "/tools/passport-photo-maker"}, {"label": "JPG to PDF", "href": "/tools/jpg-to-pdf"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}],
+  },
+
   "png-to-pdf": {
     title: "PNG to PDF Converter: Free and Private",
     description:

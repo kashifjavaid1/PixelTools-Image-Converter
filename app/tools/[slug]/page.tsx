@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 const ToolWorkspace = dynamic(() => import("@/components/ToolWorkspace"), { ssr: false });
 const ImagesToPdf = dynamic(() => import("@/components/ImagesToPdf"), { ssr: false });
 const PassportPhotoMaker = dynamic(() => import("@/components/PassportPhotoMaker"), { ssr: false });
+const CnicPhotocopyMaker = dynamic(() => import("@/components/CnicPhotocopyMaker"), { ssr: false });
 import ToolCard from "@/components/ToolCard";
 import JsonLd from "@/components/JsonLd";
 import { TOOLS, bySlug } from "@/lib/tools";
@@ -196,7 +197,7 @@ export default async function ToolPage({ params }: { params: Params }) {
         {c ? c.intro.map((p) => <p key={p}>{p}</p>) : <p>{t.meta}</p>}
       </div>
 
-      {isPdfImages ? <ImagesToPdf tool={t} /> : t.mode === "passport-photo" ? <PassportPhotoMaker /> : <ToolWorkspace tool={t} />}
+      {isPdfImages ? <ImagesToPdf tool={t} /> : t.mode === "passport-photo" ? <PassportPhotoMaker /> : t.mode === "cnic-photocopy" ? <CnicPhotocopyMaker /> : <ToolWorkspace tool={t} />}
 
       <section className="mt-16">
         <h2 className="text-2xl font-bold">How to use {t.name}</h2>

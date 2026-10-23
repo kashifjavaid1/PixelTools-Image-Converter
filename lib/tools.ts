@@ -9,7 +9,7 @@ export interface Tool {
   h1: string; 
   meta: string; 
   category: Category;
-  mode: "compress" | "resize" | "convert" | "images-to-pdf" | "passport-photo";
+  mode: "compress" | "resize" | "convert" | "images-to-pdf" | "passport-photo" | "cnic-photocopy";
   from?: string;
   to?: OutType;
   targetKB?: number; 
@@ -68,6 +68,13 @@ export const TOOLS: Tool[] = [
     h1: "Passport Photo Maker Online Free (Pakistan)",
     meta: "Make passport photo online free in Pakistan. Crop to exact 35x45mm, 2x2 inch and other sizes, download instantly. No login, no upload.",
     category: "Photo", mode: "passport-photo", icon: "🪪",
+  },
+  {
+    slug: "cnic-photocopy-maker", name: "CNIC Photocopy Maker",
+    desc: "Put CNIC front and back on one A4 page at true size. Optional watermark, PDF download.",
+    h1: "CNIC Photocopy Maker: Front & Back on One A4 Page",
+    meta: "Make a CNIC photocopy online free — front and back on one A4 page at true size (85.6x54mm), optional watermark, print-ready PDF. No login, no upload.",
+    category: "Photo", mode: "cnic-photocopy", icon: "🪪",
   },
   conv("jpg-to-png", "JPG to PNG", "JPG", "PNG", "image/jpeg", "image/png", "Convert JPG images to PNG format instantly."),
   conv("png-to-jpg", "PNG to JPG", "PNG", "JPG", "image/png", "image/jpeg", "Convert PNG images to JPG format quickly."),
