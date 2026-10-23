@@ -13,8 +13,9 @@ const NAV = [
   ["Image Resizer", "/tools/image-resizer"],
   ["JPG to PNG", "/tools/jpg-to-png"],
   ["JPG to PDF", "/tools/jpg-to-pdf"],
+  ["Guides", "/guides"],
 ];
-const MOBILE_NAV = [["Home", "/"], ...TOOLS.map((t) => [t.name, `/tools/${t.slug}`])];
+const MOBILE_NAV = [["Home", "/"], ["Guides", "/guides"], ...TOOLS.map((t) => [t.name, `/tools/${t.slug}`])];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
