@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL } from "@/lib/site";
 
+const PassportPhotoMaker = dynamic(() => import("@/components/PassportPhotoMaker"), { ssr: false });
+
 export const metadata: Metadata = {
-  title: "CNIC Photo Size in Pakistan: 35x45mm Guide",
+  title: "CNIC Size in Inches & CNIC Photo Size in Pakistan: 35x45mm Guide",
   description:
-    "CNIC photo size in Pakistan is 35x45mm. Learn exact dimensions in inches, pixels and cm, and how to make a CNIC photo online free.",
+    "CNIC size in inches is 3.370 x 2.125 inches for the card. CNIC photo size in Pakistan is 35x45mm. See exact card and photo dimensions in inches, mm, cm and pixels, and make a CNIC photo online free.",
   alternates: { canonical: "/guides/cnic-photo-size-pakistan" },
 };
 
 const FAQ: [string, string][] = [
+  [
+    "What is CNIC size in inches?",
+    "The CNIC card itself is 3.370 x 2.125 inches (85.60 x 53.98 mm) — the standard ID-1 size, the same size as a bank debit or credit card. This is the size of the plastic card. The photo printed on it and asked on CNIC forms is a separate size: 35 x 45mm.",
+  ],
   [
     "What is CNIC photo size in Pakistan?",
     "CNIC forms commonly ask for a 35mm x 45mm photo (about 1.38 x 1.77 inches, about 3.5 x 4.5 cm, about 413 x 531 pixels at 300 DPI). Always check the exact CNIC form instructions, because requirements can change.",
@@ -29,7 +36,15 @@ const FAQ: [string, string][] = [
   ],
   [
     "Can I make a CNIC photo online free?",
-    "Yes. Open the Passport Photo Maker, choose 35x45mm size, preview the crop, and download the JPG — no login, no watermark, and your photo never leaves your device.",
+    "Yes. Use the free tool on this page (or open the Passport Photo Maker), choose the Pakistan CNIC 35x45mm size, preview the crop, and download the JPG — no login, no watermark, and your photo never leaves your device.",
+  ],
+  [
+    "What is CNIC size in cm and mm?",
+    "The CNIC card is 8.56 x 5.40 cm, which is 85.60 x 53.98 mm. At 300 DPI print quality that is 1011 x 638 pixels, and at 600 DPI it is 2022 x 1276 pixels.",
+  ],
+  [
+    "Is a Smart CNIC the same size as the old NIC card?",
+    "Yes. The old NIC, the Smart CNIC and the NICOP all use the same standard card size: 85.60 x 53.98 mm (3.370 x 2.125 inches). Only the chip and printed features differ, not the card dimensions.",
   ],
 ];
 
@@ -91,6 +106,10 @@ export default function GuidePage() {
           CNIC forms ask for a 35x45mm photo. This guide shows the exact CNIC photo size in inches,
           pixels and cm, plus how to make a CNIC photo online free without login.
         </p>
+        <p className="mt-3 max-w-2xl text-lg text-white/90">
+          Looking for the size of the CNIC card itself? It is 3.370 x 2.125 inches — the full card
+          size table is right below the photo sizes.
+        </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href="/tools/passport-photo-maker"
@@ -139,6 +158,19 @@ export default function GuidePage() {
       </section>
 
       <section className="mt-10">
+        <h2 className="text-2xl font-bold">Make your CNIC photo here — free tool</h2>
+        <p className="mt-3 leading-relaxed text-slate-700">
+          No need to go anywhere else: the free CNIC photo maker is right here on this page. Drop
+          your photo, choose the <strong>Pakistan CNIC 35x45mm</strong> size, adjust the crop so
+          your face is centred, and download the JPG. Everything runs in your browser — your photo
+          is never uploaded.
+        </p>
+        <div className="mt-5">
+          <PassportPhotoMaker />
+        </div>
+      </section>
+
+      <section className="mt-10">
         <h2 className="text-2xl font-bold">Step-by-step: make a CNIC photo online</h2>
         <div className="mt-5 space-y-4">
           {STEPS.map((s, i) => (
@@ -155,6 +187,65 @@ export default function GuidePage() {
           straight, eyes open, mouth closed, and the camera at eye level about 1 metre away. Do not
           use filters or beauty mode. This tool crops and sizes your photo, but it does not fix a
           blurry photo or remove a busy background.
+        </p>
+      </section>
+
+      <section className="mt-10 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+        <h2 className="text-2xl font-bold">CNIC card size in inches, mm, cm and pixels</h2>
+        <p className="mt-3 leading-relaxed text-slate-700">
+          The CNIC card itself — the plastic card — is <strong>3.370 x 2.125 inches</strong>. That
+          is the standard ID-1 card size used all over the world, exactly the same size as a bank
+          debit or credit card. The old NIC, the Smart CNIC and the NICOP all share this same size.
+        </p>
+        <div className="mt-5 overflow-x-auto">
+          <table className="w-full min-w-[520px] border-collapse text-left text-sm sm:text-base">
+            <thead>
+              <tr className="border-b-2 border-slate-200">
+                <th className="py-3 pr-4 font-semibold text-slate-900">Unit</th>
+                <th className="py-3 pr-4 font-semibold text-slate-900">Width</th>
+                <th className="py-3 font-semibold text-slate-900">Height</th>
+              </tr>
+            </thead>
+            <tbody className="text-slate-700">
+              <tr className="border-b border-slate-100">
+                <td className="py-3 pr-4 font-medium">Inches</td>
+                <td className="py-3 pr-4">3.370 in</td>
+                <td className="py-3">2.125 in</td>
+              </tr>
+              <tr className="border-b border-slate-100">
+                <td className="py-3 pr-4 font-medium">Millimetres</td>
+                <td className="py-3 pr-4">85.60 mm</td>
+                <td className="py-3">53.98 mm</td>
+              </tr>
+              <tr className="border-b border-slate-100">
+                <td className="py-3 pr-4 font-medium">Centimetres</td>
+                <td className="py-3 pr-4">8.56 cm</td>
+                <td className="py-3">5.40 cm</td>
+              </tr>
+              <tr className="border-b border-slate-100">
+                <td className="py-3 pr-4 font-medium">Pixels at 72 DPI (screen)</td>
+                <td className="py-3 pr-4">243 px</td>
+                <td className="py-3">153 px</td>
+              </tr>
+              <tr className="border-b border-slate-100">
+                <td className="py-3 pr-4 font-medium">Pixels at 300 DPI (print)</td>
+                <td className="py-3 pr-4">1011 px</td>
+                <td className="py-3">638 px</td>
+              </tr>
+              <tr>
+                <td className="py-3 pr-4 font-medium">Pixels at 600 DPI (sharp print)</td>
+                <td className="py-3 pr-4">2022 px</td>
+                <td className="py-3">1276 px</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 leading-relaxed text-slate-700">
+          The card corners are rounded, with a corner radius of about 3.18 mm. If you print a CNIC
+          copy or design at home, always print at <strong>100% (Actual Size)</strong> — if the
+          printer scales it even a little, the copy will not match the real card size and banks can
+          reject it. And remember: this card size is different from the photo size above. Forms ask
+          for the 35x45mm <em>photo</em>; the 3.370 x 2.125 inch size is the card itself.
         </p>
       </section>
 
