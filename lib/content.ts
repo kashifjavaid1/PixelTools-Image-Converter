@@ -90,11 +90,12 @@ export const CONTENT: Record<string, ToolContent> = {
   "compress-image-to-50kb": {
     title: "Compress Image to 50KB Online (Free)",
     description:
-      "Compress a photo to 50 KB or less in seconds. Works with JPG, PNG and WebP, runs in your browser, no upload and no sign-up. Free and private.",
+      "Compress a photo to 50 KB or less in seconds. Works with JPG, PNG and WebP, runs in your browser, no upload and no sign-up. Free and private. Commonly needed for NADRA Pak-Identity, PPSC, FBISE, NTS and FPSC application photos.",
     h1: "Compress Image to 50KB Online",
     intro: [
       "Many application forms, exam portals and upload pages only accept a photo or document scan under 50 KB. This tool shrinks your image to 50 KB or less, right in your browser.",
       "You do not need to guess a quality setting. The tool searches for the highest quality that still fits under the limit. Your image is never uploaded.",
+      "In Pakistan, this 50 KB limit most often comes from online application portals — NADRA Pak-Identity, PPSC, FBISE, NTS, FPSC, and board and university admission forms. If the form rejected your photo for being too large, this is the tool that brings it under the limit.",
     ],
     steps: [
       "Drop your JPG, PNG or WebP image onto the upload area, or click to choose a file.",
@@ -123,6 +124,13 @@ export const CONTENT: Record<string, ToolContent> = {
           "Always check what the website asks for. Some portals want JPG only, and this tool always saves a JPG. If your image has a transparent background, the transparent area becomes white.",
         ],
       },
+      {
+        heading: "The 50 KB limit on Pakistan application portals",
+        paragraphs: [
+          "Most Pakistan job and exam portals set a maximum photo size, and 50 KB is one of the most common limits. PPSC and FPSC job applications, NTS tests, FBISE and board forms, and NADRA Pak-Identity uploads all ask for a small JPG photo. The exact limit and dimensions can change with each advertisement, so always read the form instructions first, then compress your photo here to match.",
+          "Portals usually ask for two files: your photo and your signature scan. Both have size limits. Compress each one separately with this tool, and keep the original scans saved — if a form asks for a different size later, you can make a new copy without scanning again.",
+        ],
+      },
     ],
     tips: [
       "If your file is already under 50 KB, you do not need to compress it.",
@@ -146,6 +154,18 @@ export const CONTENT: Record<string, ToolContent> = {
       [
         "What format is the result?",
         "Always JPG, because JPG lets us choose the exact quality needed to reach the size. Transparent areas turn white.",
+      ],
+      [
+        "How do I resize an image into 50KB?",
+        "You do not need a separate resizer. Drop the image into this tool and it automatically reduces the file to 50 KB or less — first by adjusting quality, and only by shrinking pixels if that is not enough. Download the JPG when the green message shows it is under the limit.",
+      ],
+      [
+        "How can I make my photo size less than 50KB for an application form?",
+        "Upload your photo here, wait while the tool finds the best quality under 50 KB, check the preview, and click Download Image. The downloaded JPG is the file you upload to the form.",
+      ],
+      [
+        "Can I use this for NADRA, PPSC, FBISE, NTS or FPSC photo upload?",
+        "Yes — this tool is made for exactly that. These portals commonly ask for a JPG photo under a set size such as 50 KB. Check the exact limit in your form or advertisement, compress your photo to that size here, and upload the result. Your photo is processed in your browser and never uploaded to us.",
       ],
     ],
     related: ["compress-image-to-100kb", "image-resizer", "image-compressor"],
