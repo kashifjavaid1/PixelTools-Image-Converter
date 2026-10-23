@@ -9,7 +9,7 @@ const CnicPhotocopyMaker = dynamic(() => import("@/components/CnicPhotocopyMaker
 export const metadata: Metadata = {
   title: "CNIC Photocopy Online: Front & Back on One A4 Page (Free)",
   description:
-    "Make a CNIC photocopy online free — front and back on one A4 page at true size (85.6x54mm), with an optional purpose watermark and print-ready PDF. No login, no upload.",
+    "Make a CNIC photocopy online free — front and back on one A4 page at true size (85.6x54mm), optional purpose watermark, print-ready PDF. No login, no upload.",
   alternates: { canonical: "/guides/cnic-photocopy-online" },
 };
 
