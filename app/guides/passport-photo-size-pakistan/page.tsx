@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL } from "@/lib/site";
+
+const PassportPhotoMaker = dynamic(() => import("@/components/PassportPhotoMaker"), { ssr: false });
 
 export const metadata: Metadata = {
   title: "Passport Photo Size in Pakistan: 35x45mm, Inches, Pixels & Cm",
@@ -30,6 +33,14 @@ const FAQ: [string, string][] = [
   [
     "Is Pakistan passport photo size the same as CNIC photo size?",
     "CNIC forms commonly ask for the same 35x45mm size, but always check the exact CNIC form instructions. See our CNIC photo size guide for details.",
+  ],
+  [
+    "What is the passport photo size for online application in Pakistan?",
+    "The online passport application portal commonly asks for a digital photo of 350 x 467 pixels. Portal requirements can change, so always check the size shown on the portal before you apply. The tool on this page has a Pakistan Online Application 350x467 px size — choose it, make your photo, and download the JPG.",
+  ],
+  [
+    "Can I print my passport photos at home or at a studio?",
+    "Yes. Make your photo with the tool on this page, then use the Print Sheet (4x6) button to download a 4x6 inch sheet with copies of your photo. Print it on photo paper at 100% size (Actual Size) at home or at any photo studio, and cut out the copies you need.",
   ],
 ];
 
@@ -152,6 +163,20 @@ export default function GuidePage() {
       </section>
 
       <section className="mt-10">
+        <h2 className="text-2xl font-bold">Make your passport photo here — free tool</h2>
+        <p className="mt-3 leading-relaxed text-slate-700">
+          The free passport photo maker is right here on this page. Drop your photo, choose{" "}
+          <strong>Pakistan Passport 35x45mm</strong> (or the Pakistan Online Application 350x467 px
+          size for online forms), adjust the crop so your face is centred, and download the JPG.
+          You can also download a 4x6 inch print sheet with copies of your photo. Everything runs
+          in your browser — your photo is never uploaded.
+        </p>
+        <div className="mt-5">
+          <PassportPhotoMaker />
+        </div>
+      </section>
+
+      <section className="mt-10">
         <h2 className="text-2xl font-bold">Step-by-step: make a 35x45mm photo online</h2>
         <div className="mt-5 space-y-4">
           {STEPS.map((s, i) => (
@@ -168,6 +193,50 @@ export default function GuidePage() {
           straight, eyes open, mouth closed, and the camera at eye level about 1 metre away. This tool
           crops and sizes your photo, but it does not remove a busy background — a plain white wall
           gives a white background.
+        </p>
+      </section>
+
+      <section className="mt-10 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+        <h2 className="text-2xl font-bold">Passport photo size in pixels — full table</h2>
+        <p className="mt-3 leading-relaxed text-slate-700">
+          Forms and portals often ask for the photo in pixels instead of millimetres. Use this
+          table — 300 DPI is the standard for printing, 600 DPI is extra sharp.
+        </p>
+        <div className="mt-5 overflow-x-auto">
+          <table className="w-full min-w-[560px] border-collapse text-left text-sm sm:text-base">
+            <thead>
+              <tr className="border-b-2 border-slate-200">
+                <th className="py-3 pr-4 font-semibold text-slate-900">Document</th>
+                <th className="py-3 pr-4 font-semibold text-slate-900">Size</th>
+                <th className="py-3 pr-4 font-semibold text-slate-900">Pixels at 300 DPI</th>
+                <th className="py-3 font-semibold text-slate-900">Pixels at 600 DPI</th>
+              </tr>
+            </thead>
+            <tbody className="text-slate-700">
+              <tr className="border-b border-slate-100">
+                <td className="py-3 pr-4 font-medium">Pakistan Passport / CNIC</td>
+                <td className="py-3 pr-4">35 x 45 mm (1.38 x 1.77 in)</td>
+                <td className="py-3 pr-4">413 x 531 px</td>
+                <td className="py-3">827 x 1063 px</td>
+              </tr>
+              <tr className="border-b border-slate-100">
+                <td className="py-3 pr-4 font-medium">US Visa</td>
+                <td className="py-3 pr-4">51 x 51 mm (2 x 2 in)</td>
+                <td className="py-3 pr-4">600 x 600 px</td>
+                <td className="py-3">1200 x 1200 px</td>
+              </tr>
+              <tr>
+                <td className="py-3 pr-4 font-medium">Pakistan Online Application</td>
+                <td className="py-3 pr-4">Digital upload</td>
+                <td className="py-3 pr-4">350 x 467 px</td>
+                <td className="py-3">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 leading-relaxed text-slate-700">
+          The online application size (350 x 467 px) is what the portal commonly asks for today —
+          always check the portal before applying, because requirements can change.
         </p>
       </section>
 
