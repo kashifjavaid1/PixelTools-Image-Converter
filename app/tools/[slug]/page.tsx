@@ -81,6 +81,9 @@ export default async function ToolPage({ params }: { params: Params }) {
     "png-to-webp": "Yes — convert as many PNG images to WebP as you need, free, with no account.",
     "jpg-to-pdf": "Yes — combine as many images into PDFs as you need, free, with no account.",
     "text-to-pdf": "Yes — create as many PDFs from text as you need, free, with no account.",
+    "pixel-reducer": "Yes — reduce the pixels of as many images as you need, free, with no account.",
+    "png-to-pdf": "Yes — combine as many PNG images into PDFs as you need, free, with no account.",
+    "cnic-photocopy-maker": "Yes — make as many CNIC photocopies as you need, free, with no account, no sign-up and no watermark.",
   };
   const mobileAnswer: Record<string, string> = {
     "image-compressor": "Yes. It works in modern mobile browsers. On a phone, start with a photo under 25 MB — very large photos can be slow on older phones.",
@@ -97,6 +100,9 @@ export default async function ToolPage({ params }: { params: Params }) {
     "png-to-webp": "Yes. Convert PNG to WebP on your phone to get a much smaller file that still keeps transparency.",
     "jpg-to-pdf": "Yes. Pick up to 30 images on your phone, order them and download one PDF.",
     "text-to-pdf": "Yes. Paste or type text on your phone, choose a layout and download the PDF.",
+    "pixel-reducer": "Yes. Reduce an image's pixels on your phone — set the exact width or percentage and download, no app install needed.",
+    "png-to-pdf": "Yes. Pick PNG images on your phone, order them and download one PDF.",
+    "cnic-photocopy-maker": "Yes. Photograph your CNIC front and back on your phone and make the A4 sheet right here — no scanner and no app install needed.",
   };
   const baseFaq: [string, string][] = [
     ["Is this tool free?", freeAnswer[t.slug] ?? "Yes. It is free to use and needs no account or registration."],
