@@ -9,7 +9,7 @@ const PassportPhotoMaker = dynamic(() => import("@/components/PassportPhotoMaker
 export const metadata: Metadata = {
   title: "CNIC Size in Inches & CNIC Photo Size in Pakistan: 35x45mm Guide",
   description:
-    "CNIC size in inches is 3.370 x 2.125 inches for the card. CNIC photo size in Pakistan is 35x45mm. See exact card and photo dimensions in inches, mm, cm and pixels, and make a CNIC photo online free.",
+    "CNIC size in inches: card 3.370 x 2.125 in; CNIC photo size 35x45mm. All dimensions in inches, mm, cm and pixels — plus a free CNIC photo maker tool.",
   alternates: { canonical: "/guides/cnic-photo-size-pakistan" },
 };
 
