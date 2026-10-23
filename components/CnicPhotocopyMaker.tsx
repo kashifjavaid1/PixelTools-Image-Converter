@@ -27,6 +27,8 @@ export default function CnicPhotocopyMaker() {
   const [sheetSize, setSheetSize] = useState(0);
   const [err, setErr] = useState("");
   const [pdfBusy, setPdfBusy] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const previewWanted = useRef(false);
   const frontInput = useRef<HTMLInputElement>(null);
   const backInput = useRef<HTMLInputElement>(null);
 
@@ -39,12 +41,52 @@ export default function CnicPhotocopyMaker() {
     setErr("");
     const url = URL.createObjectURL(f);
     const im = new Image();
-    im.onload = () => setImgs((s) => ({ ...s, [side]: im }));
+    im.onload = () => {
+      // Card photos from phones / WhatsApp often arrive sideways (portrait frame,
+      // card lying across it). If the photo is taller than it is wide, bake a
+      // 90-degree rotation in automatically so the card lands upright.
+      if (im.height > im.width) {
+        const c = document.createElement("canvas");
+        c.width = im.height;
+        c.height = im.width;
+        const cx = c.getContext("2d")!;
+        cx.fillStyle = "#ffffff";
+        cx.fillRect(0, 0, c.width, c.height);
+        cx.translate(c.width / 2, c.height / 2);
+        cx.rotate(Math.PI / 2);
+        cx.drawImage(im, -im.width / 2, -im.height / 2);
+        c.toBlob(
+          (b) => {
+            if (!b) {
+              setImgs((st) => ({ ...st, [side]: im }));
+              return;
+            }
+            const nurl = URL.createObjectURL(b);
+            const ni = new Image();
+            ni.onload = () => setImgs((st) => ({ ...st, [side]: ni }));
+            ni.src = nurl;
+            setSrcs((st) => {
+              if (st[side]) URL.revokeObjectURL(st[side]);
+              URL.revokeObjectURL(url);
+              return { ...st, [side]: nurl };
+            });
+          },
+          "image/jpeg",
+          0.95
+        );
+      } else {
+        setImgs((st) => ({ ...st, [side]: im }));
+        setSrcs((st) => {
+          if (st[side]) URL.revokeObjectURL(st[side]);
+          return { ...st, [side]: url };
+        });
+      }
+    };
+    im.onerror = () => {
+      URL.revokeObjectURL(url);
+      setErr("That image could not be read. Please try another photo of your CNIC.");
+    };
     im.src = url;
-    setSrcs((s) => {
-      if (s[side]) URL.revokeObjectURL(s[side]);
-      return { ...s, [side]: url };
-    });
     setNames((s) => ({ ...s, [side]: f.name }));
     setFileSizes((s) => ({ ...s, [side]: f.size }));
     setSheetUrl((o) => {
@@ -173,6 +215,10 @@ export default function CnicPhotocopyMaker() {
           return URL.createObjectURL(b);
         });
         setSheetSize(b.size);
+        if (previewWanted.current) {
+          previewWanted.current = false;
+          setPreviewOpen(true);
+        }
       },
       "image/jpeg",
       0.92
@@ -363,6 +409,19 @@ export default function CnicPhotocopyMaker() {
         >
           Make A4 Sheet
         </button>
+        <button
+          type="button"
+          onClick={() => {
+            if (!presentImages().length)
+              return setErr("Please add at least one photo — the front of your CNIC.");
+            previewWanted.current = true;
+            makeSheet();
+          }}
+          aria-label="Preview the A4 sheet before downloading"
+          className="rounded-xl border border-slate-300 bg-white px-6 py-3.5 font-bold text-slate-700 shadow-sm transition hover:bg-slate-50 active:scale-95"
+        >
+          Preview
+        </button>
         {sheetUrl && (
           <a
             href={sheetUrl}
@@ -373,18 +432,7 @@ export default function CnicPhotocopyMaker() {
             Download JPG
           </a>
         )}
-        {sheetUrl && (
-          <a
-            href="https://wa.me/?text=Make%20your%20CNIC%20photocopy%20(front%20%26%20back)%20on%20one%20A4%20page%20%E2%80%94%20free%2C%20no%20sign-up%3A%20https%3A%2F%2Fwww.pixeltoolapps.com%2Ftools%2Fcnic-photocopy-maker"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Share this CNIC photocopy tool on WhatsApp"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:brightness-95 active:scale-95"
-          >
-            Share on WhatsApp
-          </a>
-        )}
-        <button
+                <button
           type="button"
           onClick={downloadPdf}
           disabled={pdfBusy}
@@ -404,10 +452,45 @@ export default function CnicPhotocopyMaker() {
       </div>
 
       <p className="mt-4 text-xs text-slate-500">
-        Tip: Photograph each side straight, in bright light, with the card filling the frame. Your
-        CNIC photos are processed in your browser and never uploaded — close the tab and they are
-        gone.
+        Tip: Sideways photos are straightened automatically. Photograph each side in bright light,
+        with the card filling the frame. Your CNIC photos are processed in your browser and never
+        uploaded — close the tab and they are gone.
       </p>
+
+      {previewOpen && sheetUrl && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="A4 sheet preview"
+          onClick={() => setPreviewOpen(false)}
+        >
+          <div
+            className="max-h-full overflow-auto rounded-2xl bg-white p-4 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-3 flex items-center justify-between gap-4">
+              <p className="text-sm font-bold text-slate-800">
+                A4 Preview — print at 100% (Actual Size)
+              </p>
+              <button
+                type="button"
+                onClick={() => setPreviewOpen(false)}
+                aria-label="Close preview"
+                className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50 active:scale-95"
+              >
+                ✕ Close
+              </button>
+            </div>
+            
+            <img
+              src={sheetUrl}
+              alt="Preview of the A4 CNIC photocopy sheet"
+              className="mx-auto max-h-[75vh] w-auto rounded-lg ring-1 ring-slate-200"
+            />
+          </div>
+        </div>
+      )}
     </section>
   );
 }
