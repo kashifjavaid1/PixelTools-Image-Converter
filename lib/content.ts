@@ -90,7 +90,7 @@ export const CONTENT: Record<string, ToolContent> = {
   "compress-image-to-50kb": {
     title: "Compress Image to 50KB Online (Free)",
     description:
-      "Compress a photo to 50 KB or less in seconds. Works with JPG, PNG and WebP, runs in your browser, no upload and no sign-up. Free and private. Commonly needed for NADRA Pak-Identity, PPSC, FBISE, NTS and FPSC application photos.",
+      "Compress a photo to 50KB or less online, free — for NADRA Pak-Identity, PPSC, FBISE, NTS and FPSC application photos. JPG, PNG, WebP. No upload, no sign-up.",
     h1: "Compress Image to 50KB Online",
     intro: [
       "Many application forms, exam portals and upload pages only accept a photo or document scan under 50 KB. This tool shrinks your image to 50 KB or less, right in your browser.",
@@ -911,7 +911,7 @@ export const CONTENT: Record<string, ToolContent> = {
   "passport-photo-maker": {
     title: "Passport Photo Maker Online Free (Pakistan)",
     description:
-      "Passport photo maker online free without login. Create passport size photo online — 35x45mm, 2x2 inch, exact pixels for print and online forms. Crop & download instantly, no upload.",
+      "Passport photo maker online free, no login: 35x45mm and 2x2 inch sizes, exact pixels, print sheet included. Crop and download — no upload, fully private.",
     h1: "Free Passport Photo Maker: Make Passport Size Photo Online",
     intro: [
       "Need a passport photo online? This passport photo maker online free lets you create passport size photo online free — for Pakistan passport, CNIC, US visa and other documents. Upload your photo, choose your size, and download a print-ready JPG in seconds.",
@@ -926,7 +926,7 @@ export const CONTENT: Record<string, ToolContent> = {
     ],
     why: [
       "Common sizes: Pakistan Passport 35x45mm, Pakistan CNIC 35x45mm, US Visa 2x2 inch (51x51mm).",
-      "White background ready — take your photo in front of a plain white wall for best results.",
+      "Works best with a plain background — take your photo in front of a plain white wall for a clean, official look.",
       "Passport photo maker online free without login — no account, no watermark, no upload, your photo stays on your device.",
       "Works on mobile and computer — create a passport photo in mobile without any app.",
       "Print sheet included: download a 4x6 inch sheet with copies of your photo, ready to print at any photo studio.",
@@ -1051,7 +1051,7 @@ export const CONTENT: Record<string, ToolContent> = {
   "cnic-photocopy-maker": {
     title: "CNIC Photocopy Maker Online Free — Front & Back on One A4 Page",
     description:
-      "Make a CNIC photocopy online free: front and back on one A4 page at true size (85.6x54mm), optional purpose watermark, print-ready PDF. No login, no upload — your CNIC never leaves your device.",
+      "Make a CNIC photocopy online free: front and back on one A4 page at true size (85.6x54mm), optional watermark, print-ready PDF. No login, no upload.",
     h1: "CNIC Photocopy Maker: Front & Back on One A4 Page",
     intro: [
       "Banks, mobile shops, employers and offices in Pakistan ask for a CNIC photocopy again and again. This tool makes one for you at home: add a photo of the front and back of your CNIC, and it places both on a single A4 page at the true card size — ready to print.",
