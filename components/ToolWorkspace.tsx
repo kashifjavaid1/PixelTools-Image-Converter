@@ -98,6 +98,13 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
   const [previewOpen, setPreviewOpen] = useState(false);
   // Result details for the "compress to X KB" tools.
   const [info, setInfo] = useState<{ w: number; h: number; reached: boolean } | null>(null);
+  const [customKB, setCustomKB] = useState("");
+  const customKBNum = parseInt(customKB, 10);
+  const effKB = tool.targetKB
+    ? Number.isFinite(customKBNum) && customKBNum >= 5 && customKBNum <= 5000
+      ? customKBNum
+      : tool.targetKB
+    : undefined;
 
   const input = useRef<HTMLInputElement>(null);
 
@@ -942,9 +949,9 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
     const t = setTimeout(async () => {
       try {
         let blob: Blob;
-        if (tool.targetKB) {
+        if (tool.targetKB && effKB) {
           // 1 KB = 1000 bytes here, so the file is under the limit by either definition.
-          const r = await renderToTarget(file, tool.targetKB * 1000);
+          const r = await renderToTarget(file, effKB * 1000);
           blob = r.blob;
           if (!dead) setInfo({ w: r.width, h: r.height, reached: r.reached });
         } else {
@@ -974,7 +981,7 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
       dead = true;
       clearTimeout(t);
     };
-  }, [file, q, size, type, lossy, tool.mode, tool.targetKB]);
+  }, [file, q, size, type, lossy, tool.mode, tool.targetKB, effKB]);
 
   const setW = (w: number) =>
     setSize({ w, h: lock ? Math.round((w * dim.h) / dim.w) : size.h });
@@ -1079,8 +1086,8 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
   const message =
     tool.targetKB && info && out
       ? info.reached
-        ? `Done. Your image is ${fmt(out.blob.size)}, under ${tool.targetKB} KB.`
-        : `This image could not be reduced to ${tool.targetKB} KB. This is the smallest version we could make.`
+        ? `Done. Your image is ${fmt(out.blob.size)}, under ${effKB} KB.`
+        : `This image could not be reduced to ${effKB} KB. This is the smallest version we could make.`
       : red > 0
       ? `Reduced by ${red}%`
       : red < 0
@@ -1129,11 +1136,28 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
       {tool.targetKB && (
         <div className="mb-8 rounded-2xl bg-slate-50 p-5 ring-1 ring-inset ring-slate-200/60">
           <p className="text-sm font-bold text-slate-800">
-            Target: {tool.targetKB} KB or less
+            Target: {effKB} KB or less
           </p>
           <p className="mt-1 text-xs text-slate-500">
-            We pick the highest JPG quality that fits under {tool.targetKB} KB. If the picture is
+            We pick the highest JPG quality that fits under {effKB} KB. If the picture is
             very large, it is also made a little smaller.
+          </p>
+          <label className="mt-4 block text-xs font-bold uppercase tracking-wider text-slate-600">
+            Or enter your own size (KB)
+            <input
+              type="number"
+              min={5}
+              max={5000}
+              value={customKB}
+              placeholder={`e.g. 20, 40, 150, 300 — or keep ${tool.targetKB}`}
+              aria-label="Custom target size in KB"
+              onChange={(e) => setCustomKB(e.target.value)}
+              className={`${inputClass} mt-1.5`}
+            />
+          </label>
+          <p className="mt-2 text-xs text-slate-500">
+            Every portal has its own limit. Type any size and the tool re-compresses to it
+            automatically.
           </p>
         </div>
       )}

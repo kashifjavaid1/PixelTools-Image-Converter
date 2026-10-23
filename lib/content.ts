@@ -167,6 +167,10 @@ export const CONTENT: Record<string, ToolContent> = {
         "Can I use this for NADRA, PPSC, FBISE, NTS or FPSC photo upload?",
         "Yes — this tool is made for exactly that. These portals commonly ask for a JPG photo under a set size such as 50 KB. Check the exact limit in your form or advertisement, compress your photo to that size here, and upload the result. Your photo is processed in your browser and never uploaded to us.",
       ],
+      [
+        "Can I compress an image to a different size, like 20KB, 40KB, 150KB or 300KB?",
+        "Yes. Type your own size in the 'Or enter your own size (KB)' box on this page and the tool re-compresses your image to that exact limit. Portals and forms use many different limits — you are not stuck with only 50KB.",
+      ],
     ],
     related: ["compress-image-to-100kb", "image-resizer", "image-compressor"],
     seeAlso: [{"label": "Compress Image to 100KB", "href": "/tools/compress-image-to-100kb"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}],
@@ -231,6 +235,10 @@ export const CONTENT: Record<string, ToolContent> = {
         "Does it change the width and height?",
         "Only if needed. The tool lowers the quality first and makes the picture a little smaller only when quality alone cannot reach 100 KB.",
       ],
+      [
+        "Can I compress an image to a different size, like 20KB, 40KB, 150KB or 300KB?",
+        "Yes. Type your own size in the 'Or enter your own size (KB)' box on this page and the tool re-compresses your image to that exact limit. Portals and forms use many different limits — you are not stuck with only 100KB.",
+      ],
     ],
     related: ["compress-image-to-50kb", "compress-image-to-200kb", "image-resizer"],
     seeAlso: [{"label": "Compress Image to 50KB", "href": "/tools/compress-image-to-50kb"}, {"label": "Compress Image to 200KB", "href": "/tools/compress-image-to-200kb"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}],
@@ -294,6 +302,10 @@ export const CONTENT: Record<string, ToolContent> = {
       [
         "How is this different from the Image Compressor?",
         "The Image Compressor lets you choose the quality yourself. This tool aims for a specific file size and picks the quality for you.",
+      ],
+      [
+        "Can I compress an image to a different size, like 20KB, 40KB, 150KB or 300KB?",
+        "Yes. Type your own size in the 'Or enter your own size (KB)' box on this page and the tool re-compresses your image to that exact limit. Portals and forms use many different limits — you are not stuck with only 200KB.",
       ],
     ],
     related: ["compress-image-to-100kb", "image-compressor", "image-resizer"],
