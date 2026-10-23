@@ -917,6 +917,7 @@ export const CONTENT: Record<string, ToolContent> = {
       "White background ready — take your photo in front of a plain white wall for best results.",
       "Passport photo maker online free without login — no account, no watermark, no upload, your photo stays on your device.",
       "Works on mobile and computer — create a passport photo in mobile without any app.",
+      "Print sheet included: download a 4x6 inch sheet with copies of your photo, ready to print at any photo studio.",
     ],
     guide: [
       {

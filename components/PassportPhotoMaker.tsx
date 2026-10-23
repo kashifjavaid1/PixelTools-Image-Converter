@@ -6,6 +6,7 @@ import { fmt } from "@/lib/image";
 const SIZES = [
   { id: "pk-passport", label: "Pakistan Passport 35x45mm", w: 413, h: 531 },
   { id: "pk-cnic", label: "Pakistan CNIC 35x45mm", w: 413, h: 531 },
+  { id: "pk-online", label: "Pakistan Online Application 350x467 px", w: 350, h: 467 },
   { id: "us-visa", label: "US Visa 2x2 inch (51x51mm)", w: 600, h: 600 },
   { id: "custom", label: "Custom 35x45mm", w: 413, h: 531 },
 ] as const;
@@ -17,6 +18,7 @@ export default function PassportPhotoMaker() {
   const [dim, setDim] = useState({ w: 0, h: 0 });
   const [sizeIdx, setSizeIdx] = useState(0);
   const [outUrl, setOutUrl] = useState("");
+  const [sheetUrl, setSheetUrl] = useState("");
   const [outSize, setOutSize] = useState(0);
   const [err, setErr] = useState("");
   const [drag, setDrag] = useState(false);
@@ -37,6 +39,10 @@ export default function PassportPhotoMaker() {
     });
     setOutSize(0);
     setPreviewOpen(false);
+    setSheetUrl((o) => {
+      if (o) URL.revokeObjectURL(o);
+      return "";
+    });
     setSrc((old) => {
       if (old) URL.revokeObjectURL(old);
       return URL.createObjectURL(f);
@@ -61,6 +67,10 @@ export default function PassportPhotoMaker() {
       return "";
     });
     setOutUrl((o) => {
+      if (o) URL.revokeObjectURL(o);
+      return "";
+    });
+    setSheetUrl((o) => {
       if (o) URL.revokeObjectURL(o);
       return "";
     });
@@ -90,6 +100,54 @@ export default function PassportPhotoMaker() {
         return URL.createObjectURL(b);
       });
       setOutSize(b.size);
+      setSheetUrl((o) => {
+        if (o) URL.revokeObjectURL(o);
+        return "";
+      });
+    }, "image/jpeg", 0.92);
+  }
+
+
+  function makeSheet() {
+    if (!img) return;
+    const SHEET_W = 1800; // 6 inch at 300 DPI
+    const SHEET_H = 1200; // 4 inch at 300 DPI
+    const canvas = document.createElement("canvas");
+    canvas.width = SHEET_W;
+    canvas.height = SHEET_H;
+    const ctx = canvas.getContext("2d")!;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, SHEET_W, SHEET_H);
+    const cols = Math.max(1, Math.floor(SHEET_W / size.w));
+    const rows = Math.max(1, Math.floor(SHEET_H / size.h));
+    const gapX = (SHEET_W - cols * size.w) / (cols + 1);
+    const gapY = (SHEET_H - rows * size.h) / (rows + 1);
+    // Same cover crop as the single photo, drawn inside each cell.
+    const scale = Math.max(size.w / img.width, size.h / img.height);
+    const dw = img.width * scale;
+    const dh = img.height * scale;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const cx = gapX + c * (size.w + gapX);
+        const cy = gapY + r * (size.h + gapY);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(cx, cy, size.w, size.h);
+        ctx.clip();
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(cx, cy, size.w, size.h);
+        ctx.drawImage(img, cx + (size.w - dw) / 2, cy + (size.h - dh) / 2, dw, dh);
+        ctx.restore();
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.strokeRect(cx, cy, size.w, size.h);
+      }
+    }
+    canvas.toBlob((b) => {
+      if (!b) return;
+      setSheetUrl((o) => {
+        if (o) URL.revokeObjectURL(o);
+        return URL.createObjectURL(b);
+      });
     }, "image/jpeg", 0.92);
   }
 
@@ -349,6 +407,26 @@ export default function PassportPhotoMaker() {
           >
             🔍 Preview Quality
           </button>
+        )}
+        {outUrl && (
+          <button
+            type="button"
+            onClick={makeSheet}
+            aria-label="Create a printable 4x6 inch sheet of this photo"
+            className="rounded-xl border border-slate-300 bg-white px-6 py-3.5 font-bold text-slate-700 shadow-sm transition hover:bg-slate-50 active:scale-95"
+          >
+            🖨 Print Sheet (4×6)
+          </button>
+        )}
+        {sheetUrl && (
+          <a
+            href={sheetUrl}
+            download="passport-photo-print-sheet-4x6.jpg"
+            aria-label="Download print sheet"
+            className="inline-flex items-center gap-2 rounded-xl bg-brand px-7 py-3.5 font-bold text-white shadow-lg shadow-brand/20 transition hover:bg-brand-dark active:scale-95"
+          >
+            Download Print Sheet
+          </a>
         )}
         <button
           type="button"
