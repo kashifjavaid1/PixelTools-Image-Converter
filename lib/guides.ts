@@ -117,6 +117,15 @@ export const GUIDES: Guide[] = [
     intro:
       "Make a passport photo online free at home — no studio, no app. Upload your photo, choose 35x45mm or 2x2 inch, and download the JPG.",
   },
+  {
+    slug: "cnic-photocopy-online",
+    title: "CNIC Photocopy Online: Front & Back on One A4 Page (Free)",
+    description:
+      "Make a CNIC photocopy online free — front and back on one A4 page at true size, with an optional purpose watermark and print-ready PDF.",
+    h1: "CNIC Photocopy Online — Front & Back on One A4 Page",
+    intro:
+      "Banks and offices ask for a CNIC photocopy again and again. Make one at home in a minute: front and back on one A4 page, at true size, free.",
+  },
 ];
 
 export const guideBySlug = (slug: string) => GUIDES.find((g) => g.slug === slug);
