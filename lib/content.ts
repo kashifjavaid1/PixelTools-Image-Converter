@@ -899,7 +899,7 @@ export const CONTENT: Record<string, ToolContent> = {
   "passport-photo-maker": {
     title: "Passport Photo Maker Online Free (Pakistan)",
     description:
-      "Passport photo maker online free without login. Create passport size photo online — 35x45mm, 2x2 inch, white background. Crop & download instantly, no upload.",
+      "Passport photo maker online free without login. Create passport size photo online — 35x45mm, 2x2 inch, exact pixels for print and online forms. Crop & download instantly, no upload.",
     h1: "Free Passport Photo Maker: Make Passport Size Photo Online",
     intro: [
       "Need a passport photo online? This passport photo maker online free lets you create passport size photo online free — for Pakistan passport, CNIC, US visa and other documents. Upload your photo, choose your size, and download a print-ready JPG in seconds.",
@@ -952,6 +952,13 @@ export const CONTENT: Record<string, ToolContent> = {
         paragraphs: [
           "Stand in front of a plain white wall in bright, even daylight. Keep your face straight, eyes open, mouth closed, and do not wear sunglasses or a hat (unless for religious reasons). Keep the camera at eye level, about 1 metre away.",
           "This tool crops and sizes your photo, but it cannot fix a blurry, dark, or tilted photo. Take a clear, sharp photo first for the best result. It also does not remove a busy background — a plain white wall gives a white background.",
+        ],
+      },
+      {
+        heading: "Passport photo size in pixels — full table (300 and 600 DPI)",
+        paragraphs: [
+          "If a form or portal asks for passport photo size in pixels, use these numbers. Pakistan passport and CNIC photos are 35x45mm: that is 413 x 531 pixels at 300 DPI, or 827 x 1063 pixels at 600 DPI for extra-sharp printing. US visa photos are 2x2 inch: 600 x 600 pixels at 300 DPI, or 1200 x 1200 pixels at 600 DPI.",
+          "For online passport applications in Pakistan, the application portal commonly asks for a digital photo of 350 x 467 pixels. Portal requirements can change, so always check the exact size on the portal before you apply. And if your finished photo file is too large for an upload limit, compress it with Compress Image to 100KB or Compress Image to 50KB after making it here.",
         ],
       },
     ],
@@ -1018,6 +1025,10 @@ export const CONTENT: Record<string, ToolContent> = {
       [
         "Can I download the passport photo for free?",
         "Yes. This is a passport photo maker online free download tool — download the JPG instantly, with no login and no watermark.",
+      ],
+      [
+        "What is the passport photo size in pixels for printing?",
+        "For printing, use 300 DPI or higher: 35x45mm is 413 x 531 pixels at 300 DPI and 827 x 1063 pixels at 600 DPI. US visa 2x2 inch is 600 x 600 pixels at 300 DPI and 1200 x 1200 pixels at 600 DPI. This tool saves the standard 300 DPI sizes, which print sharply at the real photo size.",
       ],
     ],
     related: ["image-resizer", "image-compressor", "compress-image-to-100kb"],

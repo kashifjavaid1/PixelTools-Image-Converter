@@ -64,9 +64,9 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: "passport-photo-maker", name: "Passport Photo Maker",
-    desc: "Make passport, visa and ID photos online free — exact size, white background, no login.",
+    desc: "Make passport, visa and ID photos online free — exact size (35x45mm, 2x2 inch), no login, no upload.",
     h1: "Passport Photo Maker Online Free (Pakistan)",
-    meta: "Make passport photo online free in Pakistan. Crop to exact 35x45mm, 2x2 inch and other sizes, white background, download instantly. No login, no upload.",
+    meta: "Make passport photo online free in Pakistan. Crop to exact 35x45mm, 2x2 inch and other sizes, download instantly. No login, no upload.",
     category: "Photo", mode: "passport-photo", icon: "🪪",
   },
   conv("jpg-to-png", "JPG to PNG", "JPG", "PNG", "image/jpeg", "image/png", "Convert JPG images to PNG format instantly."),
