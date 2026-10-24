@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Download, Eraser, Image as ImageIcon, RotateCcw, Upload } from "lucide-react";
+import { Download, Eraser, Image as ImageIcon, Loader2, RotateCcw, Upload } from "lucide-react";
 import { validate, fmt } from "@/lib/image";
 
 /* The background remover library is loaded at runtime from a CDN (only when a
@@ -97,14 +97,14 @@ export default function BackgroundRemover() {
     setBusy(true);
     setError(null);
     setStatus("Loading the background remover — the first time downloads the AI model (about 40 MB), so it can take a little while. Your photo itself is never uploaded.");
-    setProg(4);
+    setProg(8);
     setSecs(0);
     if (timerRef.current) window.clearInterval(timerRef.current);
     let ticks = 0;
     timerRef.current = window.setInterval(() => {
       ticks += 1;
       setSecs(Math.floor(ticks / 4));
-      setProg(Math.min(92, 4 + ticks * 0.55));
+      setProg(Math.min(92, 8 + ticks * 0.8));
     }, 250);
     let mod: BgRemovalModule;
     try {
@@ -279,7 +279,7 @@ export default function BackgroundRemover() {
               <div className="h-2 w-full overflow-hidden rounded-full bg-slate-700">
                 <div className="h-full rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-400 transition-all duration-300" style={{ width: `${prog}%` }} />
               </div>
-              <p className="mt-1 text-center text-[11px] text-slate-400">Working… {secs}s — please wait, do not close the page. The first removal can take about a minute.</p>
+              <p className="mt-1 text-center text-[11px] text-slate-400">Working… {prog}% · {secs}s — please wait, do not close the page. The first removal can take about a minute.</p>
             </div>
           )}
           {error && <p className="rounded-xl bg-red-500/10 px-3 py-2 text-center text-xs font-semibold text-red-300 ring-1 ring-red-500/30">{error}</p>}
@@ -302,7 +302,7 @@ export default function BackgroundRemover() {
             disabled={!fileName || busy || removed}
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-fuchsia-500 to-purple-600 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-fuchsia-500/25 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            <Eraser className="h-4 w-4" /> {busy ? "Removing…" : removed ? "Background removed ✓" : "Remove Background"}
+            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Eraser className="h-4 w-4" />} {busy ? "Removing…" : removed ? "Background removed ✓" : "Remove Background"}
           </button>
 
           {removed && (

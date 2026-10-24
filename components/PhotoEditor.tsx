@@ -8,6 +8,7 @@ import {
   FlipHorizontal2,
   Image as ImageIcon,
   LayoutTemplate,
+  Loader2,
   Palette,
   RotateCcw,
   RotateCw,
@@ -576,14 +577,14 @@ export default function PhotoEditor() {
     const file = fileObjRef.current;
     if (!file || bgBusy) return;
     setBgBusy("Loading the background remover — the first time downloads the AI model (about 40 MB), so it can take a little while…");
-    setBgProg(4);
+    setBgProg(8);
     setBgSecs(0);
     if (bgTimerRef.current) window.clearInterval(bgTimerRef.current);
     let ticks = 0;
     bgTimerRef.current = window.setInterval(() => {
       ticks += 1;
       setBgSecs(Math.floor(ticks / 4));
-      setBgProg(Math.min(92, 4 + ticks * 0.55));
+      setBgProg(Math.min(92, 8 + ticks * 0.8));
     }, 250);
     let mod: BgRemovalModule;
     try {
@@ -1003,7 +1004,7 @@ export default function PhotoEditor() {
                 disabled={!!bgBusy}
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-fuchsia-500 to-purple-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-fuchsia-500/25 transition hover:brightness-110 disabled:opacity-60"
               >
-                <Eraser className="h-4 w-4" /> Remove photo background
+                {bgProg !== null ? <Loader2 className="h-4 w-4 animate-spin" /> : <Eraser className="h-4 w-4" />} Remove photo background
               </button>
             )}
             {isCutout && (
@@ -1017,7 +1018,7 @@ export default function PhotoEditor() {
                 <div className="h-2 w-full overflow-hidden rounded-full bg-slate-700">
                   <div className="h-full rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-400 transition-all duration-300" style={{ width: `${bgProg}%` }} />
                 </div>
-                <p className="mt-1 text-[11px] text-slate-400">Working… {bgSecs}s — please wait. The first removal can take about a minute.</p>
+                <p className="mt-1 text-[11px] text-slate-400">Working… {bgProg}% · {bgSecs}s — please wait. The first removal can take about a minute.</p>
               </div>
             )}
             {hasPhoto && (
@@ -1065,7 +1066,7 @@ export default function PhotoEditor() {
                 disabled={!!bgBusy}
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-fuchsia-500 to-purple-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-fuchsia-500/25 transition hover:brightness-110 disabled:opacity-60"
               >
-                <Eraser className="h-4 w-4" /> Remove photo background
+                {bgProg !== null ? <Loader2 className="h-4 w-4 animate-spin" /> : <Eraser className="h-4 w-4" />} Remove photo background
               </button>
             )}
             {isCutout && (
@@ -1079,7 +1080,7 @@ export default function PhotoEditor() {
                 <div className="h-2 w-full overflow-hidden rounded-full bg-slate-700">
                   <div className="h-full rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-400 transition-all duration-300" style={{ width: `${bgProg}%` }} />
                 </div>
-                <p className="mt-1 text-[11px] text-slate-400">Working… {bgSecs}s — please wait. The first removal can take about a minute.</p>
+                <p className="mt-1 text-[11px] text-slate-400">Working… {bgProg}% · {bgSecs}s — please wait. The first removal can take about a minute.</p>
               </div>
             )}
             <div className="flex flex-wrap gap-2">
