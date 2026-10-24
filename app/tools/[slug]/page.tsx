@@ -6,6 +6,7 @@ const ToolWorkspace = dynamic(() => import("@/components/ToolWorkspace"), { ssr:
 const ImagesToPdf = dynamic(() => import("@/components/ImagesToPdf"), { ssr: false });
 const PassportPhotoMaker = dynamic(() => import("@/components/PassportPhotoMaker"), { ssr: false });
 const CnicPhotocopyMaker = dynamic(() => import("@/components/CnicPhotocopyMaker"), { ssr: false });
+const PhotoEditor = dynamic(() => import("@/components/PhotoEditor"), { ssr: false });
 import ToolCard from "@/components/ToolCard";
 import JsonLd from "@/components/JsonLd";
 import { TOOLS, bySlug } from "@/lib/tools";
@@ -84,6 +85,7 @@ export default async function ToolPage({ params }: { params: Params }) {
     "pixel-reducer": "Yes — reduce the pixels of as many images as you need, free, with no account.",
     "png-to-pdf": "Yes — combine as many PNG images into PDFs as you need, free, with no account.",
     "cnic-photocopy-maker": "Yes — make as many CNIC photocopies as you need, free, with no account, no sign-up and no watermark.",
+    "wish-card-maker": "Yes — make as many cards as you need, free, with no account, no sign-up and no watermark.",
   };
   const mobileAnswer: Record<string, string> = {
     "image-compressor": "Yes. It works in modern mobile browsers. On a phone, start with a photo under 25 MB — very large photos can be slow on older phones.",
@@ -103,6 +105,7 @@ export default async function ToolPage({ params }: { params: Params }) {
     "pixel-reducer": "Yes. Reduce an image's pixels on your phone — set the exact width or percentage and download, no app install needed.",
     "png-to-pdf": "Yes. Pick PNG images on your phone, order them and download one PDF.",
     "cnic-photocopy-maker": "Yes. Photograph your CNIC front and back on your phone and make the A4 sheet right here — no scanner and no app install needed.",
+    "wish-card-maker": "Yes. Design the card on your phone — add a photo, write the wish and download the HD card, ready to send on WhatsApp. No app install needed.",
   };
   const baseFaq: [string, string][] = [
     ["Is this tool free?", freeAnswer[t.slug] ?? "Yes. It is free to use and needs no account or registration."],
@@ -203,7 +206,7 @@ export default async function ToolPage({ params }: { params: Params }) {
         {c ? c.intro.map((p) => <p key={p}>{p}</p>) : <p>{t.meta}</p>}
       </div>
 
-      {isPdfImages ? <ImagesToPdf tool={t} /> : t.mode === "passport-photo" ? <PassportPhotoMaker /> : t.mode === "cnic-photocopy" ? <CnicPhotocopyMaker /> : <ToolWorkspace tool={t} />}
+      {isPdfImages ? <ImagesToPdf tool={t} /> : t.mode === "passport-photo" ? <PassportPhotoMaker /> : t.mode === "cnic-photocopy" ? <CnicPhotocopyMaker /> : t.mode === "wish-card-maker" ? <PhotoEditor /> : <ToolWorkspace tool={t} />}
 
       <section className="mt-16">
         <h2 className="text-2xl font-bold">How to use {t.name}</h2>
@@ -292,3 +295,4 @@ export default async function ToolPage({ params }: { params: Params }) {
     </div>
   );
 }
+

@@ -9,7 +9,7 @@ export interface Tool {
   h1: string; 
   meta: string; 
   category: Category;
-  mode: "compress" | "resize" | "convert" | "images-to-pdf" | "passport-photo" | "cnic-photocopy";
+  mode: "compress" | "resize" | "convert" | "images-to-pdf" | "passport-photo" | "cnic-photocopy" | "wish-card-maker";
   from?: string;
   to?: OutType;
   targetKB?: number; 
@@ -75,6 +75,13 @@ export const TOOLS: Tool[] = [
     h1: "CNIC Photocopy Maker: Front & Back on One A4 Page",
     meta: "Make a CNIC photocopy online free — front and back on one A4 page at true size (85.6x54mm), optional watermark, print-ready PDF. No login, no upload.",
     category: "Photo", mode: "cnic-photocopy", icon: "🪪",
+  },
+  {
+    slug: "wish-card-maker", name: "Wish Card Maker",
+    desc: "Create birthday and anniversary cards with a name and photo — ready templates, backgrounds and text, free with no watermark.",
+    h1: "Wish Card Maker: Birthday & Anniversary Cards with Name and Photo",
+    meta: "Make birthday and anniversary cards with a name and photo online. Ready templates, background remover, filters and text. Free, no watermark, no sign-up.",
+    category: "Photo", mode: "wish-card-maker", icon: "🎉",
   },
   conv("jpg-to-png", "JPG to PNG", "JPG", "PNG", "image/jpeg", "image/png", "Convert JPG images to PNG format instantly."),
   conv("png-to-jpg", "PNG to JPG", "PNG", "JPG", "image/png", "image/jpeg", "Convert PNG images to JPG format quickly."),

@@ -1260,6 +1260,83 @@ export const CONTENT: Record<string, ToolContent> = {
     related: ["jpg-to-pdf", "image-compressor", "image-resizer"],
     seeAlso: [{"label": "JPG to PDF", "href": "/tools/jpg-to-pdf"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}],
   },
+  "wish-card-maker": {
+    title: "Birthday & Anniversary Card Maker with Name and Photo",
+    description:
+      "Make birthday and anniversary cards with a name and photo. Ready templates, background remover, filters and text. Free, no watermark, no sign-up.",
+    h1: "Wish Card Maker: Birthday & Anniversary Cards with Name and Photo",
+    intro: [
+      "A wish means more when it carries a name and a face. This free card maker lets you turn any photo into a beautiful birthday or anniversary card in under a minute — pick a ready template, add the photo, write the name and message, and download a high-quality card that is ready to share.",
+      "Everything runs inside your browser. Your photo is never uploaded to a server, there is no sign-up, and the finished card has no watermark.",
+    ],
+    steps: [
+      "Choose a template (Birthday or Anniversary) and a card size — Square, Portrait or Story.",
+      "Add your photo, then crop it as a full card, a rounded frame or a circle, and drag it into place.",
+      "Design the background: remove the photo background in one click, then pick a colour, a gradient, a ready design or your own photo.",
+      "Beautify the photo with a filter and the brightness, contrast and colour sliders.",
+      "Write the name and your message, choose a font and text style, then download the card as PNG or JPG.",
+    ],
+    why: [
+      "Personal: a card with the person's own photo and name feels made for them — because it is.",
+      "Ready templates: no design skills needed; the layout, colours and fonts are already matched.",
+      "Private by design: photos stay on your device; nothing is uploaded or stored.",
+      "Free with no watermark and no account — make as many cards as you like.",
+      "Made for sharing: sizes for WhatsApp, Instagram posts and stories are built in.",
+    ],
+    guide: [
+      {
+        heading: "Making a birthday card with a name and photo",
+        paragraphs: [
+          "Start with a clear photo where the face is well lit and not too small in the frame — it is the heart of the card. Pick a birthday template, drop the photo in, and choose the frame shape: the circle frame suits a single smiling face, while the rounded frame works well for group photos and family pictures.",
+          "Then write the name exactly as the person likes it, and keep the message short and warm. One or two honest lines beat a long copied poem. If you are making the card for a child, the bright confetti design with a bold font is a good match; for a parent or a colleague, the golden bokeh design with the elegant serif font feels more grown-up.",
+        ],
+      },
+      {
+        heading: "Removing and replacing a photo background",
+        paragraphs: [
+          "A busy background can spoil an otherwise lovely photo. The Remove photo background button separates the person from the background right inside your browser — the first time you use it, a small model downloads once, and after that it works on the device itself. Your photo is not sent anywhere for this; the processing happens locally.",
+          "Once the background is removed you can place the person on any colour, gradient or ready design, or keep it transparent and download a PNG. Automatic removal works best on photos where the person stands out clearly from what is behind them; very detailed edges such as loose hair may not come out perfectly, and for those photos the blurred-photo background is a forgiving and attractive alternative.",
+        ],
+      },
+      {
+        heading: "Choosing the right card size",
+        paragraphs: [
+          "Square (1:1) is the safe all-rounder for WhatsApp and Facebook posts. Portrait (4:5) fills more of the phone screen in Instagram and Facebook feeds, so it gets noticed more. Story (9:16) is made for WhatsApp Status and Instagram Stories, where it is shown full-screen for a day — a birthday story card with the person's photo is a small surprise that people remember.",
+          "Download PNG when you want the sharpest result, especially for cards with a transparent background. Choose JPG when you need a smaller file that sends quickly on a slow connection.",
+        ],
+      },
+    ],
+    tips: [
+      "Use a photo where the face is large and in focus — small, distant faces look lost on a card.",
+      "Match the text colour to the background: light text on dark designs, dark text on pastel ones. Turn on the text outline when the photo behind the words is busy.",
+      "For a cleaner card, write less: a name, one warm line, and your name at the end is enough.",
+      "Make the card a day early and post it in the morning — birthday wishes sent first are the ones that get replies.",
+    ],
+    faq: [
+      [
+        "Does the card maker add a watermark?",
+        "No. Cards you download here never carry a watermark or a logo — the design you make is the design you get, in full HD quality.",
+      ],
+      [
+        "Can I remove the background of my photo?",
+        "Yes. Open the Background section and click Remove photo background. The person is separated from the background on your own device, then you can place them on a colour, a gradient, a ready design or another photo. The first use downloads a small model once.",
+      ],
+      [
+        "Which card size should I choose for WhatsApp?",
+        "For a WhatsApp message or Facebook post, Square (1:1) or Portrait (4:5) both work well. For a WhatsApp Status, choose Story (9:16) so the card fills the whole screen.",
+      ],
+      [
+        "Can I put my own photo as the card background?",
+        "Yes. In the Background section choose My photo and pick any picture — a place you visited together, a pattern, or an old group photo — then place the main photo on top of it.",
+      ],
+      [
+        "Can I make cards for occasions other than birthdays and anniversaries?",
+        "Yes. Choose the Blank Elegant template (or any template) and write your own title and message — thank-you cards, congratulations, good-morning wishes and simple quotes all work the same way.",
+      ],
+    ],
+    related: ["passport-photo-maker", "image-resizer", "image-compressor"],
+    seeAlso: [{ label: "CNIC Photocopy Maker", href: "/tools/cnic-photocopy-maker" }, { label: "Passport Photo Maker", href: "/tools/passport-photo-maker" }],
+  },
 };
 
 export const HOME_FAQ: [string, string][] = [

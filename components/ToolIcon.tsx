@@ -1,6 +1,6 @@
 import React from "react";
 import { Tool } from "@/lib/tools";
-import { Minimize2, Scaling, ArrowRightLeft, FileCode, FileText } from "lucide-react";
+import { Minimize2, Scaling, ArrowRightLeft, FileCode, FileText, Cake } from "lucide-react";
 
 const EXT_CONFIG: Record<string, { bg: string; shadow: string; label: string; type: "mountains" | "dots" | "webp" | "svg" | "pdf" | "word" | "generic" }> = {
   PNG: { bg: "#8B5CF6", shadow: "#7C3AED", label: "PNG", type: "dots" },
@@ -118,6 +118,15 @@ export default function ToolIcon({ tool }: { tool: Tool }) {
           <path d="M14 11.5h5" />
           <path d="M14 15h3.5" />
         </svg>
+      </div>
+    );
+  }
+
+  // Wish Card Maker — pink-to-purple gradient + cake
+  if (tool.slug === "wish-card-maker") {
+    return (
+      <div className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-pink-500 to-purple-600 text-white shadow-md shadow-pink-500/25">
+        <Cake className="h-6 w-6" />
       </div>
     );
   }
