@@ -196,6 +196,8 @@ export const CONTENT: Record<string, ToolContent> = {
       "More detail kept than at 50 KB, so photos and documents stay clearer.",
       "No account, no watermark, no upload.",
       "Works in modern browsers on phone and computer.",
+      "Meets the classic 100 KB upload limit.",
+      "Keeps faces and text as clear as the limit allows.",
     ],
     guide: [
       {
@@ -209,6 +211,13 @@ export const CONTENT: Record<string, ToolContent> = {
         heading: "Need a different limit?",
         paragraphs: [
           "If the upload page asks for a smaller file, use Compress Image to 50KB. If you can allow a bit more, Compress Image to 200KB keeps more quality. For full control over the quality yourself, use the Image Compressor.",
+        ],
+      },
+      {
+        heading: "The 100 KB limit shows up everywhere",
+        paragraphs: [
+          "University admissions, scholarship forms, exam registrations and job portals commonly cap photo uploads around 100 KB. If your photo is only slightly over, this tool reaches the limit with barely any visible change. Aim a touch under — about 95 KB — so a strict portal never rejects you on a rounding difference.",
+          "If the portal still refuses a file that is under the limit, the problem is usually the dimensions, not the size: many forms also require an exact pixel size. Resize the photo with the Image Resizer as well, and it will normally go through.",
         ],
       },
     ],
@@ -239,6 +248,10 @@ export const CONTENT: Record<string, ToolContent> = {
         "Can I compress an image to a different size, like 20KB, 40KB, 150KB or 300KB?",
         "Yes. Type your own size in the 'Or enter your own size (KB)' box on this page and the tool re-compresses your image to that exact limit. Portals and forms use many different limits — you are not stuck with only 100KB.",
       ],
+      [
+        "My photo is under 100 KB but the portal still rejects it — why?",
+        "Most likely the pixel dimensions. Many portals require an exact size (a set width and height) in addition to the KB limit. Resize to the required dimensions first, then compress to under 100 KB.",
+      ],
     ],
     related: ["compress-image-to-50kb", "compress-image-to-200kb", "image-resizer"],
     seeAlso: [{"label": "Compress Image to 50KB", "href": "/tools/compress-image-to-50kb"}, {"label": "Compress Image to 200KB", "href": "/tools/compress-image-to-200kb"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}],
@@ -264,6 +277,8 @@ export const CONTENT: Record<string, ToolContent> = {
       "Good for document scans and detailed pictures.",
       "No account, no watermark, no upload.",
       "Works on phone and computer.",
+      "Matches the limit many portals actually set.",
+      "Keeps the highest quality that still fits the limit.",
     ],
     guide: [
       {
@@ -277,6 +292,13 @@ export const CONTENT: Record<string, ToolContent> = {
         heading: "Other ways to make a file smaller",
         paragraphs: [
           "Reducing the width and height in pixels is the most effective way to shrink a big photo. Use the Image Resizer for that. For a smaller limit, try Compress Image to 100KB or Compress Image to 50KB.",
+        ],
+      },
+      {
+        heading: "When a portal asks for 200 KB",
+        paragraphs: [
+          "Two hundred kilobytes is a common ceiling for photo and document uploads on job, admission and exam portals — large enough for a readable scan, small enough for their storage. If your file is close to the line, aim a little under, around 185–195 KB, because some systems count file size slightly differently and reject files that look exactly at the limit.",
+          "For scanned documents, the larger target is the better one: text stays readable. If even 200 KB makes your scan hard to read, the portal usually allows the document in parts — check its instructions before squeezing further.",
         ],
       },
     ],
@@ -306,6 +328,10 @@ export const CONTENT: Record<string, ToolContent> = {
       [
         "Can I compress an image to a different size, like 20KB, 40KB, 150KB or 300KB?",
         "Yes. Type your own size in the 'Or enter your own size (KB)' box on this page and the tool re-compresses your image to that exact limit. Portals and forms use many different limits — you are not stuck with only 200KB.",
+      ],
+      [
+        "Should I aim for exactly 200 KB or a bit less?",
+        "A bit less — around 190 KB — is safer. A few portals round differently or count extra data, and a file exactly at the limit is occasionally rejected.",
       ],
     ],
     related: ["compress-image-to-100kb", "image-compressor", "image-resizer"],
@@ -401,6 +427,8 @@ export const CONTENT: Record<string, ToolContent> = {
       "PNG keeps every pixel exactly as it is, with no further quality loss.",
       "A good choice for logos, icons, screenshots and editing.",
       "No account, no watermark.",
+      "A lossless copy for editing and reuse.",
+      "The sharp format for screenshots, logos and text.",
     ],
     guide: [
       {
@@ -414,6 +442,13 @@ export const CONTENT: Record<string, ToolContent> = {
         heading: "What converting does not do",
         paragraphs: [
           "Converting a JPG to PNG does not add back detail the JPG already lost, and it does not create a transparent background. The picture will look the same, in a format that does not lose more quality when saved again.",
+        ],
+      },
+      {
+        heading: "When a JPG should become a PNG",
+        paragraphs: [
+          "Converting to PNG does not restore detail the JPG already lost — nothing can. What it does is stop any further loss: from the PNG onwards, every edit and save keeps the pixels exactly as they are, which matters if you will crop, annotate or reuse the image several times.",
+          "PNG is also the better home for anything with sharp edges — screenshots, diagrams, logos and text — where JPG tends to add a faint fuzz. Expect a larger file; that is the price of keeping every pixel.",
         ],
       },
     ],
@@ -447,6 +482,10 @@ export const CONTENT: Record<string, ToolContent> = {
         "How do I convert JPG to PNG without losing quality?",
         "Convert with this tool — it does not re-compress the image, so it does not lose more quality. Note: it cannot restore detail the JPG already lost. For best results, convert from the sharpest JPG you have, and do not convert the same file back and forth between JPG and PNG.",
       ],
+      [
+        "Does converting JPG to PNG improve the quality?",
+        "No — and any tool that promises that is misleading you. The conversion preserves the quality exactly as it is and prevents further loss in future edits, but it cannot bring back detail the JPG discarded.",
+      ],
     ],
     related: ["png-to-jpg", "jpg-to-webp", "image-compressor"],
     seeAlso: [{"label": "PNG to JPG", "href": "/tools/png-to-jpg"}, {"label": "JPG to WebP", "href": "/tools/jpg-to-webp"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}],
@@ -469,6 +508,8 @@ export const CONTENT: Record<string, ToolContent> = {
       "JPG files are usually much smaller than PNG files, especially for photos.",
       "Accepted almost everywhere: forms, email and social media.",
       "No account, no watermark.",
+      "Much smaller files for email, forms and sharing.",
+      "Photos look the same at normal viewing sizes.",
     ],
     guide: [
       {
@@ -481,6 +522,13 @@ export const CONTENT: Record<string, ToolContent> = {
         heading: "What happens to transparency",
         paragraphs: [
           "JPG cannot store transparency. Transparent parts of your PNG are filled with white. If you need the transparent version later, keep your original PNG.",
+        ],
+      },
+      {
+        heading: "What happens to transparent parts",
+        paragraphs: [
+          "JPG has no transparency. If your PNG has a transparent background — common with logos and stickers — those areas are filled with white in the JPG. For a logo that will sit on a coloured background, keep the PNG instead; for a photo, there is nothing to lose.",
+          "The size saving can be dramatic on photos and screenshots with many colours, because JPG discards detail the eye barely notices. Graphics with flat colours and sharp text edges are the opposite case: PNG keeps them crisp and often smaller, so check both if size matters.",
         ],
       },
     ],
@@ -510,6 +558,10 @@ export const CONTENT: Record<string, ToolContent> = {
         "Is PNG to JPG good for uploading photos to forms?",
         "Yes — most forms, portals and job sites accept JPG and have small size limits. Convert to JPG, then use Compress Image to 50KB or 100KB if the file is still too large.",
       ],
+      [
+        "Will my logo's transparent background turn white?",
+        "Yes — JPG cannot store transparency, so transparent pixels become white. If you need the transparency, keep the file as PNG or convert it to WebP instead.",
+      ],
     ],
     related: ["jpg-to-png", "png-to-webp", "compress-image-to-100kb"],
     seeAlso: [{"label": "JPG to PNG", "href": "/tools/jpg-to-png"}, {"label": "PNG to WebP", "href": "/tools/png-to-webp"}, {"label": "Compress Image to 100KB", "href": "/tools/compress-image-to-100kb"}],
@@ -533,6 +585,8 @@ export const CONTENT: Record<string, ToolContent> = {
       "JPG opens in practically every app, device and website form.",
       "Control the quality and file size with one slider.",
       "No account, no watermark, no upload.",
+      "JPG opens everywhere — every phone, app and portal.",
+      "The fix when a WebP will not open or upload.",
     ],
     guide: [
       {
@@ -546,6 +600,13 @@ export const CONTENT: Record<string, ToolContent> = {
         paragraphs: [
           "JPG has no transparency, so transparent areas in a WebP image become white. If you need to keep transparency, use WebP to PNG instead.",
           "If your WebP is animated, only the first frame is converted.",
+        ],
+      },
+      {
+        heading: "Sharing WebP photos with everyone",
+        paragraphs: [
+          "Most photos saved from the web today are WebP, which is efficient but still trips up older phones, some office software and a few upload forms. JPG is the universal fallback: nothing modern refuses it.",
+          "If your WebP has a transparent background, note that JPG fills transparency with white. For plain photos there is no visible difference — just a file that works everywhere.",
         ],
       },
     ],
@@ -583,6 +644,10 @@ export const CONTENT: Record<string, ToolContent> = {
         "Can I convert WebP to JXL here?",
         "Not yet. JXL (JPEG XL) is a newer format that most phones, editors and forms do not support yet, so converting to JXL would make the file harder to open. For compatibility today, convert WebP to JPG or WebP to PNG. See our guide on WebP to JXL for when JXL might make sense.",
       ],
+      [
+        "Why do photos I save from the internet come as WebP?",
+        "Websites serve WebP because it is smaller at the same quality, so pages load faster. Your browser saves what the site served — converting to JPG here gives you the universally compatible copy.",
+      ],
     ],
     related: ["webp-to-png", "jpg-to-pdf", "image-compressor"],
     seeAlso: [{"label": "WebP to PNG", "href": "/tools/webp-to-png"}, {"label": "JPG to PDF", "href": "/tools/jpg-to-pdf"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}],
@@ -606,6 +671,8 @@ export const CONTENT: Record<string, ToolContent> = {
       "Keeps transparent backgrounds.",
       "PNG works in almost every editor and app.",
       "No account, no watermark, no upload.",
+      "Made for the modern web: most images saved from browsers today arrive as WebP.",
+      "No software to install and no upload — the conversion happens on your device.",
     ],
     guide: [
       {
@@ -618,6 +685,13 @@ export const CONTENT: Record<string, ToolContent> = {
         heading: "Good to know",
         paragraphs: [
           "If your WebP is animated, only the first frame is converted. Converting to PNG does not restore detail lost if the WebP was saved with lossy compression.",
+        ],
+      },
+      {
+        heading: "Where PNG works and WebP does not",
+        paragraphs: [
+          "Plenty of everyday software still refuses WebP: older versions of Word and Office, some printers and photo kiosks, certain exam and job portals, and a long tail of apps that were never updated. PNG is accepted practically everywhere, which makes this conversion the safe fix when a file will not open or an upload form rejects your picture.",
+          "Designers also prefer PNG as a working format: it is lossless, so you can edit, save and re-open the file many times without the quality slowly degrading the way repeated JPG saves do.",
         ],
       },
     ],
@@ -647,6 +721,10 @@ export const CONTENT: Record<string, ToolContent> = {
         "Can I convert a WebP screenshot to PNG without losing sharp text?",
         "Yes — PNG is lossless, so text and sharp edges stay crisp. The file will be larger than the WebP, but the quality will not drop further.",
       ],
+      [
+        "A portal only accepts PNG but my download is WebP — what do I do?",
+        "Convert it here and upload the PNG. The conversion keeps the image identical, including any transparency, so the portal gets exactly the picture you intended.",
+      ],
     ],
     related: ["webp-to-jpg", "png-to-jpg", "image-resizer"],
     seeAlso: [{"label": "WebP to JPG", "href": "/tools/webp-to-jpg"}, {"label": "PNG to JPG", "href": "/tools/png-to-jpg"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}],
@@ -669,6 +747,8 @@ export const CONTENT: Record<string, ToolContent> = {
       "Smaller files that load faster on websites.",
       "Good quality for photos.",
       "Supported by all modern browsers.",
+      "Slimmer photos for websites and blogs.",
+      "Keeps photo quality at a smaller size.",
     ],
     guide: [
       {
@@ -682,6 +762,13 @@ export const CONTENT: Record<string, ToolContent> = {
         paragraphs: [
           "All current browsers show WebP, but a few older apps and upload forms still only accept JPG. Keep your JPG as a backup, and use WebP to JPG whenever you need to go back.",
           "Creating a WebP file needs a browser that can export WebP. Current Chrome, Edge and Firefox can. If your browser cannot, the tool shows a message instead of a broken file.",
+        ],
+      },
+      {
+        heading: "Converting photos for a faster website",
+        paragraphs: [
+          "Product photos, blog images and gallery pictures are usually the heaviest part of a page. Converting them to WebP commonly trims a fifth to a third of the file size at the same dimensions and near-identical quality, which is real speed on mobile connections.",
+          "Always keep your original JPGs as the master copies. If you ever need the photo for print, or for a tool that does not accept WebP, the original is still there.",
         ],
       },
     ],
@@ -711,6 +798,10 @@ export const CONTENT: Record<string, ToolContent> = {
         "Should I replace all my JPGs with WebP on my website?",
         "For web images, yes — WebP loads faster and most modern browsers support it. Keep a JPG backup for older software, and use PNG or WebP (not JPG) when you need transparency.",
       ],
+      [
+        "Do all browsers show WebP images now?",
+        "Yes — Chrome, Edge, Firefox, Safari and Opera all display WebP today. Only very old browsers from many years ago cannot.",
+      ],
     ],
     related: ["png-to-webp", "webp-to-jpg", "image-compressor"],
     seeAlso: [{"label": "PNG to WebP", "href": "/tools/png-to-webp"}, {"label": "WebP to JPG", "href": "/tools/webp-to-jpg"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}],
@@ -733,6 +824,8 @@ export const CONTENT: Record<string, ToolContent> = {
       "WebP files are often much smaller than PNG files.",
       "Faster page loading for your website.",
       "WebP can keep transparency, so logos and icons can stay transparent.",
+      "Smaller files that still keep transparency.",
+      "Faster-loading pages for your website or blog.",
     ],
     guide: [
       {
@@ -745,6 +838,13 @@ export const CONTENT: Record<string, ToolContent> = {
         heading: "Things to check",
         paragraphs: [
           "This tool saves a lossy WebP using the quality slider. Look at the preview, especially around text and sharp edges, before you download. Creating WebP needs a browser that can export it, such as current Chrome, Edge or Firefox.",
+        ],
+      },
+      {
+        heading: "Why websites switched to WebP",
+        paragraphs: [
+          "WebP was built for the web: at the same visual quality it is commonly a quarter to a third smaller than PNG, which means pages load faster and visitors on slow connections wait less. Every modern browser, and website builders such as WordPress, support it today.",
+          "Keep the PNG when the file is going to print, into a workflow that must stay lossless end to end, or to a portal that only lists PNG. For anything displayed on a screen, WebP is usually the better delivery format.",
         ],
       },
     ],
@@ -774,6 +874,10 @@ export const CONTENT: Record<string, ToolContent> = {
         "Is PNG to WebP better than PNG to JPG for website images?",
         "Yes, in most cases. WebP keeps transparency like PNG but makes much smaller files, so pages load faster. Use JPG only when the site or app does not accept WebP.",
       ],
+      [
+        "Will the WebP work on my WordPress site?",
+        "Yes — WordPress has supported WebP uploads since version 5.8, and all modern browsers display it. If a very old theme shows a blank anywhere, use the PNG for that one spot.",
+      ],
     ],
     related: ["jpg-to-webp", "webp-to-png", "image-compressor"],
     seeAlso: [{"label": "JPG to WebP", "href": "/tools/jpg-to-webp"}, {"label": "WebP to PNG", "href": "/tools/webp-to-png"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}],
@@ -799,6 +903,8 @@ export const CONTENT: Record<string, ToolContent> = {
       "Choose the page order and page size.",
       "Works with JPG pictures. For PNG, use PNG to PDF.",
       "No account, no watermark, no upload.",
+      "One tidy file instead of many loose photos.",
+      "Easy to email, print and upload to portals.",
     ],
     guide: [
       {
@@ -813,6 +919,13 @@ export const CONTENT: Record<string, ToolContent> = {
         paragraphs: [
           "The PDF is roughly as big as the pictures inside it. If you need a smaller PDF for an email or upload form, compress or resize the images first with the Image Compressor or Image Resizer, then combine them here.",
           "The pages are pictures, not editable text. The tool does not read the text in your images, so you cannot select or search it in the PDF.",
+        ],
+      },
+      {
+        heading: "Making a clean document from photos",
+        paragraphs: [
+          "Each JPG becomes a page of the PDF, in the order you add them, so a set of phone photos of a form, assignment or document turns into one file you can email or upload. Photograph pages straight-on in good light and crop away the table edge first — the PDF will look like a scan.",
+          "If the finished PDF is too large for a portal limit, compress the JPGs first with the Image Compressor, then build the PDF again. The pages will be a little softer, but the file much smaller.",
         ],
       },
     ],
@@ -839,6 +952,10 @@ export const CONTENT: Record<string, ToolContent> = {
         "Why is my PDF large?",
         "The PDF contains your pictures at high quality. Compress or resize the images first to make it smaller.",
       ],
+      [
+        "Should I compress the photos before making the PDF?",
+        "Only if the PDF needs to meet a size limit. For normal email and printing, keep the photos as they are so the pages stay sharp.",
+      ],
     ],
     related: ["image-compressor", "image-resizer", "text-to-pdf"],
     seeAlso: [{"label": "Image Compressor", "href": "/tools/image-compressor"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}, {"label": "Text to PDF", "href": "/tools/text-to-pdf"}],
@@ -864,6 +981,8 @@ export const CONTENT: Record<string, ToolContent> = {
       "Much smaller file size without cropping.",
       "Aspect ratio lock keeps your picture from stretching.",
       "No account, no watermark, no upload.",
+      "Smaller dimensions for profile pictures, thumbnails and web use.",
+      "A lighter file as a side effect — without touching quality settings.",
     ],
     guide: [
       {
@@ -877,6 +996,13 @@ export const CONTENT: Record<string, ToolContent> = {
         heading: "How to avoid a stretched photo",
         paragraphs: [
           "Keep Lock aspect ratio ticked so the other value updates automatically. If you need an exact stretched size, untick the lock — but check the preview first, because stretching can look distorted.",
+        ],
+      },
+      {
+        heading: "Pixels are not the same as file size",
+        paragraphs: [
+          "Pixel size is the width and height of the image — how many dots it is made of. File size (KB) is how much space those dots take to store, which also depends on the format and compression. Reducing pixels shrinks the dimensions and, as a side effect, the file — but it is the dimensions you are really choosing.",
+          "Reduce pixels when a site asks for an exact size, like 600×600 for a profile photo. Use the Image Compressor instead when the dimensions are right but the KB is too big — compressing keeps every pixel and only squeezes the storage.",
         ],
       },
     ],
@@ -902,6 +1028,10 @@ export const CONTENT: Record<string, ToolContent> = {
       [
         "Does the pixel reducer change the file format?",
         "No. A JPG stays a JPG and a WebP stays a WebP. Other images, such as PNG files, are saved as PNG. Use a converter if you want a different format.",
+      ],
+      [
+        "Is reducing pixels the same as compressing?",
+        "No. Reducing pixels makes the image smaller in width and height. Compressing keeps the same dimensions and only makes the file lighter. Portals often require one or the other — check which limit you are hitting.",
       ],
     ],
     related: ["image-resizer", "image-compressor", "compress-image-to-100kb"],
@@ -1148,6 +1278,8 @@ export const CONTENT: Record<string, ToolContent> = {
       "Choose the page order and page size.",
       "Works with PNG pictures. For JPG, use JPG to PDF.",
       "No account, no watermark, no upload.",
+      "Screenshots and scans stay sharp inside the PDF.",
+      "One file for many images — easier to send and store.",
     ],
     guide: [
       {
@@ -1162,6 +1294,13 @@ export const CONTENT: Record<string, ToolContent> = {
         paragraphs: [
           "The PDF is roughly as big as the pictures inside it. If you need a smaller PDF for an email or upload form, compress or resize the images first with the Image Compressor or Image Resizer, then combine them here.",
           "The pages are pictures, not editable text. The tool does not read the text in your images, so you cannot select or search it in the PDF.",
+        ],
+      },
+      {
+        heading: "From screenshots and scans to one shareable file",
+        paragraphs: [
+          "PNG is the format screenshots and many scanners produce, because it keeps text and edges perfectly sharp. Putting those PNGs into a PDF keeps them sharp and bundles them into a single file that is easy to email, upload or print.",
+          "This is a practical way to send receipts, certificates and multi-page documents: save or scan each page as PNG, add them in order, and download one PDF instead of a pile of separate images.",
         ],
       },
     ],
@@ -1192,6 +1331,10 @@ export const CONTENT: Record<string, ToolContent> = {
         "Why is my PDF large?",
         "The PDF contains your pictures at high quality. Compress or resize the images first to make it smaller.",
       ],
+      [
+        "Why use PNG instead of JPG for documents?",
+        "PNG keeps text edges crisp, while JPG can add fuzzy marks around letters. For photos the difference is invisible, but for documents and screenshots PNG — and therefore a PNG-based PDF — reads much cleaner.",
+      ],
     ],
     related: ["jpg-to-pdf", "image-compressor", "image-resizer"],
     seeAlso: [{"label": "JPG to PDF", "href": "/tools/jpg-to-pdf"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}],
@@ -1217,6 +1360,8 @@ export const CONTENT: Record<string, ToolContent> = {
       "Works with plain text, code and HTML files.",
       "PDFs open on any phone, tablet or computer.",
       "No account, no watermark.",
+      "Turns typed text into a document you can send anywhere.",
+      "Tidy and formal — better than a photo of handwriting for applications.",
     ],
     guide: [
       {
@@ -1230,6 +1375,13 @@ export const CONTENT: Record<string, ToolContent> = {
         paragraphs: [
           "The tool draws your page and places it into the PDF as pictures. The result looks the same everywhere, but the text in the PDF cannot be selected, copied or searched. If you need selectable text, print the page to PDF from your browser or word processor instead.",
           "Markdown files are accepted, but they are shown as plain text rather than converted into headings and lists. Very long documents can take a little longer to create.",
+        ],
+      },
+      {
+        heading: "Everyday documents people make this way",
+        paragraphs: [
+          "The most common uses are short formal documents: a job application, a leave letter, a permission request, or notes that need to look tidy. Type or paste the text, give it a clear heading, and download a PDF that prints the same on every computer.",
+          "Write the document the way you would on paper — the date at the top, your name and details at the end — and read it once before downloading. A PDF is not as easy to edit as plain text, so the extra minute is worth it.",
         ],
       },
     ],
@@ -1255,6 +1407,10 @@ export const CONTENT: Record<string, ToolContent> = {
       [
         "Is my text uploaded to a server?",
         "No. The PDF is created in your browser and your text is not sent to us.",
+      ],
+      [
+        "Can I use this for a job application letter?",
+        "Yes — that is one of its main uses. Type the application, check names and dates carefully, then download the PDF and attach it to your email or print it for submission.",
       ],
     ],
     related: ["jpg-to-pdf", "image-compressor", "image-resizer"],

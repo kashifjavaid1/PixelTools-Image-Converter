@@ -62,9 +62,27 @@ export default function PrivacyPage() {
             tools from working.
           </p>
           <p className="mt-3">
-            We do not currently show third-party advertising on PixelTools. If we add advertising in the
-            future, we will update this page with the ad provider&apos;s name, the cookies it uses, what
-            data it collects and how you can control it, before or at the same time as the ads appear.
+            PixelTools is free to use, and we show advertising provided by Google AdSense to support the
+            site. Third-party vendors, including Google, use cookies to serve ads based on your prior
+            visits to this website and other websites. Google&apos;s use of advertising cookies enables
+            it and its partners to serve ads to you based on your visits to this site and/or other sites
+            on the internet.
+          </p>
+          <p className="mt-3">
+            You can opt out of personalised advertising by visiting{" "}
+            <a href="https://www.google.com/settings/ads" className="font-semibold text-brand hover:underline" target="_blank" rel="noopener noreferrer">
+              Google Ads Settings
+            </a>
+            , or opt out of some third-party vendors&apos; use of cookies at{" "}
+            <a href="https://www.aboutads.info/choices/" className="font-semibold text-brand hover:underline" target="_blank" rel="noopener noreferrer">
+              aboutads.info
+            </a>
+            . You can read how Google uses data from sites that use its services in{" "}
+            <a href="https://policies.google.com/technologies/partner-sites" className="font-semibold text-brand hover:underline" target="_blank" rel="noopener noreferrer">
+              Google&apos;s Privacy &amp; Terms
+            </a>
+            . Advertising cookies do not give advertisers access to your images or files — your files are
+            still processed only in your browser, as described above.
           </p>
         </section>
 
