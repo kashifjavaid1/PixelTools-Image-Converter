@@ -8,12 +8,11 @@ import { validate, fmt } from "@/lib/image";
    visitor clicks the button), so it is not part of the site's bundle. The URL
    is kept in a plain string constant so the build does not try to bundle it. */
 const BG_REMOVAL_URL: string =
-  "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1/+esm";
-const BG_RESOURCES_URL: string =
-  "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1/dist/";
+  "https://esm.sh/@imgly/background-removal@1.7.0";
 
 interface BgRemovalModule {
-  removeBackground: (source: File, config?: Record<string, unknown>) => Promise<Blob>;
+  removeBackground?: (source: File, config?: Record<string, unknown>) => Promise<Blob>;
+  default?: (source: File, config?: Record<string, unknown>) => Promise<Blob>;
 }
 
 type BgChoice = "transparent" | "color" | "gradient" | "photo" | "blur";
@@ -94,19 +93,41 @@ export default function BackgroundRemover() {
     if (!file || busy) return;
     setBusy(true);
     setError(null);
-    setStatus("Removing the background… The first time, a small AI model downloads once — this can take a little while. Your photo itself is never uploaded.");
+    setStatus("Loading the background remover — the first time downloads the AI model (about 40 MB), so it can take a little while. Your photo itself is never uploaded.");
+    let mod: BgRemovalModule;
     try {
-      const mod = (await import(/* webpackIgnore: true */ BG_REMOVAL_URL)) as BgRemovalModule;
-      const out = await mod.removeBackground(file, {
-        publicPath: BG_RESOURCES_URL,
+      mod = (await import(/* webpackIgnore: true */ BG_REMOVAL_URL)) as BgRemovalModule;
+    } catch {
+      setBusy(false);
+      setStatus(null);
+      setError("The background remover could not be loaded. Check your internet connection and try again.");
+      return;
+    }
+    const removeFn = mod.removeBackground ?? mod.default;
+    if (!removeFn) {
+      setBusy(false);
+      setStatus(null);
+      setError("The background remover could not be loaded. Please try again.");
+      return;
+    }
+    try {
+      const out = await removeFn(file, {
+        model: "isnet_quint8",
         output: { format: "image/png", quality: 1 },
+        progress: (key: string, current: number, total: number) => {
+          if (total > 0 && key.indexOf("fetch") === 0) {
+            setStatus(`Downloading the AI model… ${Math.round((current / total) * 100)}%`);
+          } else if (key.indexOf("compute") === 0) {
+            setStatus("Removing the background…");
+          }
+        },
       });
       cutRef.current = await loadImage(URL.createObjectURL(out));
       setRemoved(true);
       setStatus("Background removed. Now choose what goes behind the person — or keep it transparent.");
     } catch {
       setStatus(null);
-      setError("Background removal could not finish. Check your internet connection and try again.");
+      setError("Background removal did not finish. Please try again — a photo where the person stands out clearly from the background works best.");
     } finally {
       setBusy(false);
     }

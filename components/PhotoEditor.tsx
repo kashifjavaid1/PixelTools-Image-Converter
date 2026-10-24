@@ -9,8 +9,8 @@ import {
   Image as ImageIcon,
   LayoutTemplate,
   Palette,
+  RotateCcw,
   RotateCw,
-
   Sparkles,
   Type,
   Upload,
@@ -22,12 +22,11 @@ import { validate } from "@/lib/image";
    clicks the button), so it is not part of the site's bundle. The URL is kept
    in a plain string constant so the build does not try to bundle it. */
 const BG_REMOVAL_URL: string =
-  "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1/+esm";
-const BG_RESOURCES_URL: string =
-  "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1/dist/";
+  "https://esm.sh/@imgly/background-removal@1.7.0";
 
 interface BgRemovalModule {
-  removeBackground: (source: File, config?: Record<string, unknown>) => Promise<Blob>;
+  removeBackground?: (source: File, config?: Record<string, unknown>) => Promise<Blob>;
+  default?: (source: File, config?: Record<string, unknown>) => Promise<Blob>;
 }
 
 /* ------------------------------------------------------------------ types */
@@ -76,6 +75,12 @@ const DESIGNS: { id: string; label: string }[] = [
   { id: "sparkles", label: "Sparkle Night" },
   { id: "hearts", label: "Romantic Hearts" },
   { id: "waves", label: "Ocean Waves" },
+  { id: "floral", label: "Floral Frame" },
+  { id: "roses", label: "Rose Blush" },
+  { id: "balloons", label: "Balloons" },
+  { id: "morning", label: "Morning Sun" },
+  { id: "night", label: "Moon & Stars" },
+  { id: "rain", label: "Grey Rain" },
 ];
 
 const SOLID_COLORS = [
@@ -129,6 +134,54 @@ const TEMPLATES: Template[] = [
     ratio: "square", bgType: "gradient", bgValue: "royal", frame: "circle",
     font: "playfair", titleColor: "#ffffff",
     title: "Happy Anniversary", message: "Cheers to the years behind you — and the best still to come.",
+  },
+  {
+    id: "good-morning", name: "Good Morning Sunshine", occasion: "Good Morning",
+    ratio: "portrait", bgType: "design", bgValue: "morning", frame: "rounded",
+    font: "dancing", titleColor: "#7c2d12",
+    title: "Good Morning", message: "May your day be bright, calm and full of good news.",
+  },
+  {
+    id: "good-night", name: "Good Night Moon", occasion: "Good Night",
+    ratio: "portrait", bgType: "design", bgValue: "night", frame: "rounded",
+    font: "playfair", titleColor: "#fef3c7",
+    title: "Good Night", message: "Sleep well — may tomorrow bring you better news.",
+  },
+  {
+    id: "love-you", name: "Love You Always", occasion: "Love",
+    ratio: "portrait", bgType: "design", bgValue: "hearts", frame: "rounded",
+    font: "vibes", titleColor: "#ffffff",
+    title: "I Love You", message: "Every day with you is my favourite day.",
+  },
+  {
+    id: "missing-you", name: "Missing You", occasion: "Sad",
+    ratio: "portrait", bgType: "design", bgValue: "rain", frame: "rounded",
+    font: "playfair", titleColor: "#e2e8f0",
+    title: "Missing You", message: "Some days are heavy — it is okay to feel it. This will pass.",
+  },
+  {
+    id: "thank-you", name: "Thank You Floral", occasion: "Thank You",
+    ratio: "square", bgType: "design", bgValue: "floral", frame: "rounded",
+    font: "dancing", titleColor: "#831843",
+    title: "Thank You", message: "Your kindness meant more than you know.",
+  },
+  {
+    id: "congrats", name: "Congratulations Balloons", occasion: "Congratulations",
+    ratio: "portrait", bgType: "design", bgValue: "balloons", frame: "rounded",
+    font: "poppins", titleColor: "#1e3a8a",
+    title: "Congratulations!", message: "You did it — so proud of you, today and always.",
+  },
+  {
+    id: "mothers-day", name: "Mother's Day Roses", occasion: "Mother's Day",
+    ratio: "portrait", bgType: "design", bgValue: "roses", frame: "circle",
+    font: "vibes", titleColor: "#9d174d",
+    title: "Happy Mother's Day", message: "For all the love you give without ever counting — thank you.",
+  },
+  {
+    id: "best-friends", name: "Best Friends", occasion: "Friendship",
+    ratio: "square", bgType: "gradient", bgValue: "peach", frame: "rounded",
+    font: "montserrat", titleColor: "#7f1d1d",
+    title: "Best Friends Forever", message: "Life is simply better with a friend like you in it.",
   },
   {
     id: "blank-elegant", name: "Blank Elegant", occasion: "Any occasion",
@@ -231,6 +284,135 @@ function paintDesign(ctx: CanvasRenderingContext2D, id: string, W: number, H: nu
     for (let i = 0; i < 46; i++) {
       drawHeart(ctx, rnd() * W, rnd() * H, 16 + rnd() * 46, (rnd() - 0.5) * 0.7, rnd() > 0.5 ? "#fda4af" : "#ffffff", 0.10 + rnd() * 0.30);
     }
+    return;
+  }
+  const drawLeaf = (x: number, y: number, len: number, ang: number, col: string, alpha: number) => {
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(ang);
+    ctx.globalAlpha = alpha; ctx.fillStyle = col;
+    ctx.beginPath(); ctx.ellipse(0, 0, len, len * 0.34, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore(); ctx.globalAlpha = 1;
+  };
+  const drawFlower = (x: number, y: number, r: number, petal: string, center: string) => {
+    for (let k = 0; k < 7; k++) {
+      const a = (k / 7) * Math.PI * 2;
+      ctx.save();
+      ctx.translate(x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55);
+      ctx.rotate(a);
+      ctx.globalAlpha = 0.95; ctx.fillStyle = petal;
+      ctx.beginPath(); ctx.ellipse(0, 0, r * 0.52, r * 0.30, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1; ctx.fillStyle = center;
+    ctx.beginPath(); ctx.arc(x, y, r * 0.30, 0, Math.PI * 2); ctx.fill();
+  };
+  const drawRose = (x: number, y: number, r: number) => {
+    const rings: [number, string][] = [[1, "#f9a8d4"], [0.68, "#f472b6"], [0.4, "#ec4899"]];
+    for (const [scale, col] of rings) {
+      for (let k = 0; k < 5; k++) {
+        const a = (k / 5) * Math.PI * 2 + scale * 2;
+        ctx.fillStyle = col; ctx.globalAlpha = 0.95;
+        ctx.beginPath();
+        ctx.arc(x + Math.cos(a) * r * 0.38 * scale, y + Math.sin(a) * r * 0.38 * scale, r * 0.42 * scale, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1; ctx.fillStyle = "#9d174d";
+    ctx.beginPath(); ctx.arc(x, y, r * 0.14, 0, Math.PI * 2); ctx.fill();
+  };
+  if (id === "floral") {
+    diag("#fdf2f8", "#d1fae5");
+    const cols = ["#ec4899", "#f59e0b", "#a855f7", "#f43f5e", "#fb923c"];
+    const spots: [number, number, number][] = [
+      [0.06, 0.05, 1], [0.2, 0.03, 0.7], [0.86, 0.06, 1], [0.97, 0.16, 0.7],
+      [0.05, 0.93, 1], [0.2, 0.98, 0.7], [0.88, 0.95, 1], [0.98, 0.84, 0.7],
+    ];
+    spots.forEach(([fx, fy, sc], i) => {
+      drawLeaf(fx * W + W * 0.05, fy * H, W * 0.075 * sc, 0.7 + i, "#22c55e", 0.75);
+      drawLeaf(fx * W - W * 0.05, fy * H + H * 0.02, W * 0.06 * sc, 2.4 + i, "#16a34a", 0.7);
+      drawFlower(fx * W, fy * H, W * 0.052 * sc, cols[i % cols.length], "#facc15");
+    });
+    return;
+  }
+  if (id === "roses") {
+    diag("#fff1f2", "#fbcfe8");
+    drawRose(W * 0.09, H * 0.07, W * 0.075);
+    drawRose(W * 0.9, H * 0.06, W * 0.06);
+    drawRose(W * 0.08, H * 0.94, W * 0.065);
+    drawRose(W * 0.92, H * 0.93, W * 0.08);
+    drawLeaf(W * 0.2, H * 0.05, W * 0.06, 0.5, "#86efac", 0.8);
+    drawLeaf(W * 0.8, H * 0.96, W * 0.06, 2.6, "#86efac", 0.8);
+    for (let i = 0; i < 26; i++) {
+      drawStar(ctx, rnd() * W, rnd() * H, 3 + rnd() * 6, "#d4af37", 0.25 + rnd() * 0.4);
+    }
+    return;
+  }
+  if (id === "balloons") {
+    diag("#7dd3fc", "#e0f2fe");
+    const bcols = ["#ef4444", "#ec4899", "#a855f7", "#f59e0b"];
+    const bsp: [number, number, number][] = [[0.1, 0.1, 1], [0.24, 0.06, 0.75], [0.88, 0.09, 1], [0.76, 0.05, 0.7]];
+    bsp.forEach(([fx, fy, sc], i) => {
+      const bx = fx * W, by = fy * H, br = W * 0.055 * sc;
+      ctx.strokeStyle = "rgba(100,116,139,0.7)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(bx, by + br * 1.35);
+      ctx.quadraticCurveTo(bx + br * 0.4, by + br * 2.1, bx, by + br * 2.8); ctx.stroke();
+      ctx.fillStyle = bcols[i % bcols.length];
+      ctx.beginPath(); ctx.ellipse(bx, by, br, br * 1.18, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(bx - br * 0.18, by + br * 1.15); ctx.lineTo(bx + br * 0.18, by + br * 1.15); ctx.lineTo(bx, by + br * 1.38);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.35)";
+      ctx.beginPath(); ctx.ellipse(bx - br * 0.35, by - br * 0.4, br * 0.2, br * 0.34, -0.5, 0, Math.PI * 2); ctx.fill();
+    });
+    for (let i = 0; i < 60; i++) {
+      ctx.globalAlpha = 0.35 + rnd() * 0.4;
+      ctx.fillStyle = bcols[Math.floor(rnd() * bcols.length)];
+      ctx.beginPath(); ctx.arc(rnd() * W, rnd() * H * 0.5, 2.5 + rnd() * 4, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    return;
+  }
+  if (id === "morning") {
+    diag("#fde68a", "#fda4af");
+    const sx = W * 0.8, sy = H * 0.14, sr = W * 0.16;
+    const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr * 2.2);
+    g.addColorStop(0, "rgba(255,247,204,0.95)");
+    g.addColorStop(0.35, "rgba(253,224,71,0.55)");
+    g.addColorStop(1, "rgba(253,224,71,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(sx, sy, sr * 2.2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fff7cc";
+    ctx.beginPath(); ctx.arc(sx, sy, sr * 0.55, 0, Math.PI * 2); ctx.fill();
+    for (let i = 0; i < 34; i++) {
+      drawStar(ctx, rnd() * W, rnd() * H * 0.6, 3 + rnd() * 6, "#ffffff", 0.3 + rnd() * 0.45);
+    }
+    return;
+  }
+  if (id === "night") {
+    diag("#0b1026", "#1e3a8a");
+    for (let i = 0; i < 90; i++) {
+      drawStar(ctx, rnd() * W, rnd() * H, 3 + rnd() * 9, rnd() > 0.4 ? "#ffffff" : "#fde68a", 0.35 + rnd() * 0.6);
+    }
+    const mx = W * 0.8, my = H * 0.13, mr = W * 0.075;
+    ctx.fillStyle = "#fde68a";
+    ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#131f42";
+    ctx.beginPath(); ctx.arc(mx + mr * 0.45, my - mr * 0.2, mr * 0.85, 0, Math.PI * 2); ctx.fill();
+    return;
+  }
+  if (id === "rain") {
+    diag("#475569", "#1e293b");
+    ctx.strokeStyle = "rgba(226,232,240,0.5)"; ctx.lineWidth = 2; ctx.lineCap = "round";
+    for (let i = 0; i < 110; i++) {
+      const x = rnd() * W, y = rnd() * H, len = 14 + rnd() * 26;
+      ctx.globalAlpha = 0.10 + rnd() * 0.22;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - len * 0.25, y + len); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    const v = ctx.createRadialGradient(W / 2, H * 0.42, W * 0.2, W / 2, H * 0.55, W * 0.95);
+    v.addColorStop(0, "rgba(0,0,0,0)");
+    v.addColorStop(1, "rgba(2,6,23,0.45)");
+    ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
     return;
   }
   // waves
@@ -371,12 +553,30 @@ export default function PhotoEditor() {
   const removeBackground = async () => {
     const file = fileObjRef.current;
     if (!file || bgBusy) return;
-    setBgBusy("Loading the background remover — the first time downloads a small AI model, so it can take a little while…");
+    setBgBusy("Loading the background remover — the first time downloads the AI model (about 40 MB), so it can take a little while…");
+    let mod: BgRemovalModule;
     try {
-      const mod = (await import(/* webpackIgnore: true */ BG_REMOVAL_URL)) as BgRemovalModule;
-      const out: Blob = await mod.removeBackground(file, {
-        publicPath: BG_RESOURCES_URL,
+      mod = (await import(/* webpackIgnore: true */ BG_REMOVAL_URL)) as BgRemovalModule;
+    } catch {
+      setBgBusy("The background remover could not be loaded. Check your internet connection and try again — everything else still works.");
+      return;
+    }
+    const removeFn = mod.removeBackground ?? mod.default;
+    if (!removeFn) {
+      setBgBusy("The background remover could not be loaded. Please try again.");
+      return;
+    }
+    try {
+      const out: Blob = await removeFn(file, {
+        model: "isnet_quint8",
         output: { format: "image/png", quality: 1 },
+        progress: (key: string, current: number, total: number) => {
+          if (total > 0 && key.indexOf("fetch") === 0) {
+            setBgBusy(`Downloading the AI model… ${Math.round((current / total) * 100)}%`);
+          } else if (key.indexOf("compute") === 0) {
+            setBgBusy("Removing the background…");
+          }
+        },
       });
       beforeRemoveRef.current = imgRef.current;
       const url = URL.createObjectURL(out);
@@ -386,8 +586,39 @@ export default function PhotoEditor() {
       setBgBusy(null);
       setTick((t) => t + 1);
     } catch {
-      setBgBusy("Background removal could not load. Check your internet connection and try again — everything else still works.");
+      setBgBusy("Background removal did not finish. Please try again — a photo where the person stands out clearly from the background works best.");
     }
+  };
+
+  const resetAll = () => {
+    imgRef.current = null;
+    bgImgRef.current = null;
+    fileObjRef.current = null;
+    beforeRemoveRef.current = null;
+    setHasPhoto(false);
+    setIsCutout(false);
+    setFrame("rounded");
+    setCircleSize(72);
+    setCircleC({ x: 0.5, y: 0.24 });
+    setBorderOn(true);
+    setBorderColor("#ffffff");
+    setZoom(1);
+    setOff({ x: 0, y: 0 });
+    setRot(0);
+    setFlip(false);
+    setBgBusy(null);
+    setError(null);
+    setFilterId("none");
+    setBright(100);
+    setContrast(100);
+    setSaturate(100);
+    setTextPos("bottom");
+    setTextSize(100);
+    setOutline(false);
+    setShadow(true);
+    applyTemplate(TEMPLATES[0]);
+    setOpen("template");
+    setTick((t) => t + 1);
   };
 
   const undoRemove = () => {
@@ -681,6 +912,9 @@ export default function PhotoEditor() {
           <p className="text-center text-xs text-slate-400">
             {hasPhoto ? (frame === "circle" ? "Tip: drag on the card to move the circle. Use Zoom and Circle size in section 2 to fit the photo." : "Tip: drag the photo inside the card to move it. Use the sections on the side to design your card.") : "Pick a template, add a photo, write your wish — download a ready-to-share card."}
           </p>
+          <button type="button" onClick={resetAll} className="flex items-center gap-1.5 text-xs font-semibold text-slate-400 transition hover:text-slate-200">
+            <RotateCcw className="h-3.5 w-3.5" /> Reset everything — start fresh
+          </button>
           {error && <p className="rounded-xl bg-red-500/10 px-3 py-2 text-center text-xs font-semibold text-red-300 ring-1 ring-red-500/30">{error}</p>}
           <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => onPickPhoto(e.target.files?.[0])} />
           <input ref={bgFileRef} type="file" accept="image/*" className="hidden" onChange={(e) => onPickBgPhoto(e.target.files?.[0])} />
