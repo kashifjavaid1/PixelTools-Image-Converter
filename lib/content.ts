@@ -1337,6 +1337,150 @@ export const CONTENT: Record<string, ToolContent> = {
     related: ["passport-photo-maker", "image-resizer", "image-compressor"],
     seeAlso: [{ label: "CNIC Photocopy Maker", href: "/tools/cnic-photocopy-maker" }, { label: "Passport Photo Maker", href: "/tools/passport-photo-maker" }],
   },
+  "background-remover": {
+    title: "Background Remover: Remove Image Background Online Free",
+    description:
+      "Remove a photo background in one click, right in your browser. Keep it transparent or add white, a colour or a design. Free, no sign-up.",
+    h1: "Background Remover: Remove a Photo Background in One Click",
+    intro: [
+      "A cluttered background ruins good photos — a product shot with a messy room behind it, a portrait taken against the wrong wall, a form photo that must be plain white. This tool separates the person or object from the background in one click, then lets you keep it transparent or put something better behind it.",
+      "The removal happens inside your browser using an on-device model. Your photo is never uploaded to a server, there is no sign-up, and the result has no watermark.",
+    ],
+    steps: [
+      "Choose your photo (JPG, PNG or WebP, up to 25 MB).",
+      "Click Remove Background and wait a few seconds while the person or object is separated.",
+      "Pick the new background: transparent, a solid colour such as white, a gradient, your own photo, or a blurred version of the original.",
+      "Download the result as PNG (keeps transparency) or JPG (smaller file, white base).",
+    ],
+    why: [
+      "Form-ready photos: put a plain white background behind a portrait for passports, visas, CNIC and job applications.",
+      "Better selling photos: online sellers get clean product pictures that stand out in search results and listings.",
+      "Design freedom: a transparent cut-out can be placed on any colour, card or poster — it is also how the Wish Card Maker builds its cards.",
+      "Private: the photo never leaves your device; nothing is uploaded or stored.",
+      "Free with no watermark and no account.",
+    ],
+    guide: [
+      {
+        heading: "How the background remover works",
+        paragraphs: [
+          "When you click the button, a compact AI model runs in your browser and works out which pixels belong to the main subject and which belong to the background. The first time you use it, the model downloads once (your photo does not move — the model comes to the photo). After that, removals on the same device are quicker.",
+          "It works best when the subject stands out clearly: a person against a wall, a product on a table, a pet on the floor. Very fine edges — loose hair blowing in wind, lace, glass and transparent objects — may not separate perfectly, and no automatic tool handles those flawlessly. For portraits, the blurred-original background is a forgiving choice that hides small edge imperfections.",
+        ],
+      },
+      {
+        heading: "White background for passport, visa and ID photos",
+        paragraphs: [
+          "Many official photos require a plain white background. Remove the background here, choose the white colour swatch, and download a JPG. Then, if the photo also needs an exact size, open the Passport Photo Maker to set the official dimensions such as 35x45mm.",
+          "Always check the current rules of the office you are applying to — some authorities ask for the photo to be taken in a studio or forbid edited photos. Where editing is allowed, a clean white background made at home saves a trip and a fee.",
+        ],
+      },
+      {
+        heading: "Cleaner product photos for online selling",
+        paragraphs: [
+          "Marketplace listings with plain backgrounds look more trustworthy and usually get more clicks. Photograph the item in good light, remove the background, and place it on white or a soft studio gradient. The result looks like a catalogue photo, made with just a phone.",
+        ],
+      },
+    ],
+    tips: [
+      "Take the photo with the subject clearly separated from the background — different colours behind and in front work best.",
+      "Good light helps the edges: stand near a window rather than in a dark room.",
+      "If a few background bits remain at the edges, download the PNG and place it on a matching colour — small leftovers disappear.",
+      "For a natural portrait look, try the blurred original background instead of a flat colour.",
+    ],
+    faq: [
+      [
+        "How accurate is the background removal?",
+        "It is very good on clear subjects — people, products, pets and objects with defined edges. Fine details such as flyaway hair, lace or see-through materials can come out imperfect, because the model has to guess where the subject ends. A photo with strong contrast between the subject and the background gives the cleanest result.",
+      ],
+      [
+        "Can I make a white background for a passport or ID photo?",
+        "Yes. Remove the background, choose the white colour, and download a JPG. For the exact official size (for example 35x45mm), finish the photo in the Passport Photo Maker. Check the rules of the office you are applying to, as some do not accept edited photos.",
+      ],
+      [
+        "Should I download PNG or JPG?",
+        "PNG keeps the background transparent, which is what you want for designs, cards and websites. JPG fills transparency with white and makes a smaller file — the usual choice for forms and listings.",
+      ],
+      [
+        "Can I use this for product photos I am selling?",
+        "Yes — that is one of its best uses. A product on plain white or a soft gradient looks professional and tends to earn more clicks on marketplaces and social shops.",
+      ],
+      [
+        "Why did the first removal take longer than expected?",
+        "The removal model downloads once, the first time you use the tool (roughly the size of a short song). After that it is stored in your browser and removals are much faster. Your photo itself is never uploaded at any point.",
+      ],
+    ],
+    related: ["wish-card-maker", "passport-photo-maker", "image-cropper"],
+    seeAlso: [{ label: "Wish Card Maker", href: "/tools/wish-card-maker" }, { label: "Passport Photo Maker", href: "/tools/passport-photo-maker" }],
+  },
+  "image-cropper": {
+    title: "Image Cropper: Crop a Photo Online — Free, Square & Circle",
+    description:
+      "Crop a photo online with a movable crop box — free crop, square, portrait, story and circle shapes at full quality. Free, private, no sign-up.",
+    h1: "Image Cropper: Crop a Photo Exactly How You Want",
+    intro: [
+      "Most photos carry too much of the wrong thing — empty sky, a stranger at the edge, a room you did not mean to include. This cropper lets you drag a crop box over your photo, resize it from any corner, and cut exactly the part you want, at the photo's full original quality.",
+      "It runs entirely in your browser. Your photo is never uploaded, there is no sign-up, and nothing is added to your download.",
+    ],
+    steps: [
+      "Choose your photo (JPG, PNG or WebP, up to 25 MB).",
+      "Pick a shape — Free, Square 1:1, Portrait 4:5 or 3:4, Photo 3:2, Wide 16:9, Story 9:16, or Circle.",
+      "Drag the crop box to move it, and drag the corner dots to make it bigger or smaller. The exact pixel size is shown as you work.",
+      "Download the cropped photo as PNG or JPG.",
+    ],
+    why: [
+      "Exact control: the crop box goes where you put it — not a fixed centre cut.",
+      "Full quality: the crop is taken from the original pixels, never from a shrunken preview.",
+      "Shapes for real uses: square for profile pictures, story size for WhatsApp Status, circle for round avatars.",
+      "Private: your photo stays on your device.",
+      "Free with no account and no watermark.",
+    ],
+    guide: [
+      {
+        heading: "Which crop shape should you use?",
+        paragraphs: [
+          "Square (1:1) is the standard for profile pictures and posts on most platforms. Portrait 4:5 fills the most space in Instagram and Facebook feeds. Story (9:16) matches WhatsApp Status and Instagram Stories exactly, so nothing important is cut off when people view it. Wide 16:9 suits YouTube thumbnails, banners and desktop wallpapers.",
+          "The Circle crop is made for round profile pictures — WhatsApp, Facebook and many apps display avatars in a circle, so cropping in a circle first shows you exactly what others will see. The corners download transparent in PNG, so the image blends into any background.",
+        ],
+      },
+      {
+        heading: "Cropping without losing quality",
+        paragraphs: [
+          "Cropping removes pixels — it cannot add detail that was not in the original. What this tool guarantees is that nothing extra is lost: the crop is cut from your original file at full resolution, with no recompression of the area you keep when you choose PNG. The live pixel readout tells you the true size of your crop as you drag, so you can avoid cropping so tight that the result becomes too small to use.",
+          "As a rule of thumb, keep at least 600 pixels on the shorter side for anything that will be viewed on a phone, and 1000 or more for a photo you may print.",
+        ],
+      },
+    ],
+    tips: [
+      "Leave a little space around faces — photos cropped tight against the chin and forehead look cramped.",
+      "For a profile picture, use the Circle crop and centre the face slightly above the middle of the circle.",
+      "Straighten first if the photo is tilted: rotate 90 degrees here if it was taken sideways, then crop.",
+      "Check the pixel size under the photo while you crop — a bigger crop area keeps more quality.",
+    ],
+    faq: [
+      [
+        "Does cropping reduce the quality of my photo?",
+        "Only in the sense that a crop keeps fewer pixels — the part inside the box is saved at the original quality, taken directly from your file. Choose PNG to keep it completely lossless.",
+      ],
+      [
+        "How do I crop a photo into a circle?",
+        "Choose the Circle shape, drag the circle over the part you want, resize it from a corner, and download a PNG. The corners outside the circle are transparent, which is how round profile pictures are made.",
+      ],
+      [
+        "What is the best crop size for a WhatsApp profile photo?",
+        "Square 1:1 or the Circle crop, at least 600x600 pixels. WhatsApp shows profile photos in a circle, so the Circle crop previews exactly what your contacts will see.",
+      ],
+      [
+        "Can I crop to an exact pixel size?",
+        "The readout under the photo shows the crop's exact width and height in pixels as you drag the box, so you can stop at the size you need. For resizing a whole photo to exact dimensions instead, use the Image Resizer.",
+      ],
+      [
+        "Can I rotate a photo that was taken sideways?",
+        "Yes. The Rotate 90° button turns the photo upright, then you can crop it as normal.",
+      ],
+    ],
+    related: ["image-resizer", "wish-card-maker", "pixel-reducer"],
+    seeAlso: [{ label: "Image Resizer", href: "/tools/image-resizer" }, { label: "Background Remover", href: "/tools/background-remover" }],
+  },
 };
 
 export const HOME_FAQ: [string, string][] = [

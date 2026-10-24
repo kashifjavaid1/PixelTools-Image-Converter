@@ -9,7 +9,7 @@ export interface Tool {
   h1: string; 
   meta: string; 
   category: Category;
-  mode: "compress" | "resize" | "convert" | "images-to-pdf" | "passport-photo" | "cnic-photocopy" | "wish-card-maker";
+  mode: "compress" | "resize" | "convert" | "images-to-pdf" | "passport-photo" | "cnic-photocopy" | "wish-card-maker" | "background-remover" | "image-cropper";
   from?: string;
   to?: OutType;
   targetKB?: number; 
@@ -82,6 +82,20 @@ export const TOOLS: Tool[] = [
     h1: "Wish Card Maker: Birthday & Anniversary Cards with Name and Photo",
     meta: "Make birthday and anniversary cards with a name and photo online. Ready templates, background remover, filters and text. Free, no watermark, no sign-up.",
     category: "Photo", mode: "wish-card-maker", icon: "🎉",
+  },
+  {
+    slug: "background-remover", name: "Background Remover",
+    desc: "Remove the background from a photo and replace it with white, a colour, a design or another photo.",
+    h1: "Background Remover: Remove Image Background Online",
+    meta: "Remove the background from a photo online in one click. Keep it transparent or add white, a colour, a gradient or your own photo. Free, private, no sign-up.",
+    category: "Photo", mode: "background-remover", icon: "✨",
+  },
+  {
+    slug: "image-cropper", name: "Image Cropper",
+    desc: "Crop a photo freely or to an exact shape — square, portrait, story or a circle — at full original quality.",
+    h1: "Image Cropper: Crop a Photo Online",
+    meta: "Crop a photo online with a movable crop box — free crop, square, portrait, story and circle shapes at full quality. Free, private, no sign-up.",
+    category: "Photo", mode: "image-cropper", icon: "✂️",
   },
   conv("jpg-to-png", "JPG to PNG", "JPG", "PNG", "image/jpeg", "image/png", "Convert JPG images to PNG format instantly."),
   conv("png-to-jpg", "PNG to JPG", "PNG", "JPG", "image/png", "image/jpeg", "Convert PNG images to JPG format quickly."),

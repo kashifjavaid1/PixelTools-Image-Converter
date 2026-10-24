@@ -283,6 +283,8 @@ export default function PhotoEditor() {
 
   // photo placement
   const [frame, setFrame] = useState<FrameShape>("rounded");
+  const [circleSize, setCircleSize] = useState(72); // % of the card's smaller side
+  const [circleC, setCircleC] = useState({ x: 0.5, y: 0.24 }); // circle centre, as fractions of the card
   const [borderOn, setBorderOn] = useState(true);
   const [borderColor, setBorderColor] = useState("#ffffff");
   const [zoom, setZoom] = useState(1);
@@ -441,8 +443,10 @@ export default function PhotoEditor() {
       let rx = 0, ry = 0, rw = W, rh = H;
       if (frame === "rounded") { rx = W * 0.08; ry = H * 0.06; rw = W * 0.84; rh = H * 0.60; }
       if (frame === "circle") {
-        const d = Math.min(W, H) * 0.72;
-        rx = (W - d) / 2; ry = H * 0.05; rw = d; rh = d;
+        const d = (Math.min(W, H) * circleSize) / 100;
+        const cx = Math.max(d / 2, Math.min(W - d / 2, circleC.x * W));
+        const cy = Math.max(d / 2, Math.min(H - d / 2, circleC.y * H));
+        rx = cx - d / 2; ry = cy - d / 2; rw = d; rh = d;
       }
       ctx.save();
       ctx.beginPath();
@@ -525,20 +529,27 @@ export default function PhotoEditor() {
     const msgH = message.trim()
       ? (() => { ctx.font = `${font.weight} ${msgSize}px ${font.family}, sans-serif`; return wrapLines(ctx, message, W * 0.84).length * msgSize * 1.3; })()
       : 0;
-    const blockH = titleH + (titleH && msgH ? msgSize * 0.7 : 0) + msgH;
+    const rawBlockH = titleH + (titleH && msgH ? msgSize * 0.7 : 0) + msgH;
+    // Auto-fit: if the text is long, shrink it until the whole block fits its
+    // area instead of spilling over the photo.
+    const maxBlock = textPos === "center" ? H * 0.52 : H * 0.38;
+    const fit = rawBlockH > maxBlock && rawBlockH > 0 ? Math.max(0.5, maxBlock / rawBlockH) : 1;
+    const tSize = titleSize * fit;
+    const mSize = msgSize * fit;
+    const blockH = rawBlockH * fit;
     let startY: number;
-    if (textPos === "top") startY = H * 0.07 + titleSize;
-    else if (textPos === "center") startY = H / 2 - blockH / 2 + titleSize;
-    else startY = H * 0.95 - blockH + titleSize;
+    if (textPos === "top") startY = H * 0.07 + tSize;
+    else if (textPos === "center") startY = H / 2 - blockH / 2 + tSize;
+    else startY = H * 0.95 - blockH + tSize;
 
     let y = startY;
     if (title.trim()) {
-      y += drawBlock(title, titleSize, font.weight, font.family, y, titleSize * 1.16) + msgSize * 0.7;
+      y += drawBlock(title, tSize, font.weight, font.family, y, tSize * 1.16) + mSize * 0.7;
     }
     if (message.trim()) {
-      drawBlock(message, msgSize, 500, "Poppins", y, msgSize * 1.3);
+      drawBlock(message, mSize, 500, "Poppins", y, mSize * 1.3);
     }
-  }, [ratio, bgType, bgColor, bgGrad, bgDesign, frame, borderOn, borderColor, zoom, off, rot, flip, isCutout, bright, contrast, saturate, filterId, title, message, fontId, textColor, textPos, textSize, outline, shadow, hasPhoto]);
+  }, [ratio, bgType, bgColor, bgGrad, bgDesign, frame, circleSize, circleC, borderOn, borderColor, zoom, off, rot, flip, isCutout, bright, contrast, saturate, filterId, title, message, fontId, textColor, textPos, textSize, outline, shadow, hasPhoto]);
 
   useEffect(() => { draw(); });
 
@@ -553,6 +564,16 @@ export default function PhotoEditor() {
     const d = dragRef.current;
     if (!d || !canvasRef.current) return;
     const rect = canvasRef.current.getBoundingClientRect();
+    if (frame === "circle") {
+      const dxf = (e.clientX - d.x) / rect.width;
+      const dyf = (e.clientY - d.y) / rect.height;
+      dragRef.current = { x: e.clientX, y: e.clientY };
+      setCircleC((c) => ({
+        x: Math.max(0.05, Math.min(0.95, c.x + dxf)),
+        y: Math.max(0.05, Math.min(0.95, c.y + dyf)),
+      }));
+      return;
+    }
     const dx = ((e.clientX - d.x) / rect.width) * 2.8;
     const dy = ((e.clientY - d.y) / rect.height) * 2.8;
     dragRef.current = { x: e.clientX, y: e.clientY };
@@ -658,7 +679,7 @@ export default function PhotoEditor() {
             />
           </div>
           <p className="text-center text-xs text-slate-400">
-            {hasPhoto ? "Tip: drag the photo inside the card to move it. Use the sections on the side to design your card." : "Pick a template, add a photo, write your wish — download a ready-to-share card."}
+            {hasPhoto ? (frame === "circle" ? "Tip: drag on the card to move the circle. Use Zoom and Circle size in section 2 to fit the photo." : "Tip: drag the photo inside the card to move it. Use the sections on the side to design your card.") : "Pick a template, add a photo, write your wish — download a ready-to-share card."}
           </p>
           {error && <p className="rounded-xl bg-red-500/10 px-3 py-2 text-center text-xs font-semibold text-red-300 ring-1 ring-red-500/30">{error}</p>}
           <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => onPickPhoto(e.target.files?.[0])} />
@@ -701,6 +722,22 @@ export default function PhotoEditor() {
             >
               <Upload className="h-4 w-4" /> {hasPhoto ? "Change photo" : "Add your photo"}
             </button>
+            {hasPhoto && !isCutout && (
+              <button
+                type="button"
+                onClick={removeBackground}
+                disabled={!!bgBusy}
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-fuchsia-500 to-purple-600 px-4 py-2.5 text-sm font-bold text-white shadow-md shadow-fuchsia-500/25 transition hover:brightness-110 disabled:opacity-60"
+              >
+                <Eraser className="h-4 w-4" /> Remove photo background
+              </button>
+            )}
+            {isCutout && (
+              <button type="button" onClick={undoRemove} className="w-full rounded-xl bg-slate-700/80 px-4 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-700">
+                Undo background removal
+              </button>
+            )}
+            {bgBusy && <p className="rounded-xl bg-cyan-500/10 px-3 py-2 text-xs font-medium text-cyan-200 ring-1 ring-cyan-500/30">{bgBusy}</p>}
             {hasPhoto && (
               <>
                 <div>
@@ -712,6 +749,8 @@ export default function PhotoEditor() {
                   </div>
                 </div>
                 {slider("Zoom", Math.round(zoom * 100), (n) => setZoom(n / 100), 40, 300)}
+                {frame === "circle" && slider("Circle size", circleSize, setCircleSize, 30, 100)}
+                {frame === "circle" && <p className="-mt-2 text-[11px] text-slate-400">Drag on the card to move the circle wherever you want it.</p>}
                 <div className="flex flex-wrap items-center gap-2">
                   <button type="button" onClick={() => setRot((r) => (r + 90) % 360)} className="flex items-center gap-1.5 rounded-full bg-slate-700/80 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-slate-700">
                     <RotateCw className="h-3.5 w-3.5" /> Rotate

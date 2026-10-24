@@ -1,6 +1,6 @@
 import React from "react";
 import { Tool } from "@/lib/tools";
-import { Minimize2, Scaling, ArrowRightLeft, FileCode, FileText, Cake } from "lucide-react";
+import { Minimize2, Scaling, ArrowRightLeft, FileCode, FileText, Cake, Eraser, Crop } from "lucide-react";
 
 const EXT_CONFIG: Record<string, { bg: string; shadow: string; label: string; type: "mountains" | "dots" | "webp" | "svg" | "pdf" | "word" | "generic" }> = {
   PNG: { bg: "#8B5CF6", shadow: "#7C3AED", label: "PNG", type: "dots" },
@@ -118,6 +118,24 @@ export default function ToolIcon({ tool }: { tool: Tool }) {
           <path d="M14 11.5h5" />
           <path d="M14 15h3.5" />
         </svg>
+      </div>
+    );
+  }
+
+  // Background Remover — fuchsia-to-purple gradient + eraser
+  if (tool.slug === "background-remover") {
+    return (
+      <div className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-fuchsia-500 to-purple-600 text-white shadow-md shadow-fuchsia-500/25">
+        <Eraser className="h-6 w-6" />
+      </div>
+    );
+  }
+
+  // Image Cropper — cyan-to-teal gradient + crop
+  if (tool.slug === "image-cropper") {
+    return (
+      <div className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-cyan-500 to-teal-500 text-white shadow-md shadow-cyan-500/25">
+        <Crop className="h-6 w-6" />
       </div>
     );
   }
