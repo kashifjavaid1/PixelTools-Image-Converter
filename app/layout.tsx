@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -73,6 +74,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={font.variable}>
       <body className="font-sans">
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2579648355308599"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
         <JsonLd data={websiteSchema} />
         <Header />
         <main>{children}</main>
