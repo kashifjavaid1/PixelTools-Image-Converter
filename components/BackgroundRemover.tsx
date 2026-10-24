@@ -29,7 +29,7 @@ const GRADIENTS: { id: string; label: string; from: string; to: string }[] = [
 ];
 
 const SOLID_COLORS = [
-  "#ffffff", "#000000", "#f1f5f9", "#fee2e2", "#fef3c7", "#dcfce7",
+  "#ffffff", "#2196f3", "#000000", "#f1f5f9", "#fee2e2", "#fef3c7", "#dcfce7",
   "#dbeafe", "#ede9fe", "#fce7f3", "#164e63", "#7f1d1d", "#14532d",
 ];
 
@@ -47,6 +47,9 @@ export default function BackgroundRemover() {
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [prog, setProg] = useState<number | null>(null);
+  const [secs, setSecs] = useState(0);
+  const timerRef = useRef<number | null>(null);
   const [removed, setRemoved] = useState(false);
   const [bg, setBg] = useState<BgChoice>("transparent");
   const [color, setColor] = useState("#ffffff");
@@ -94,10 +97,21 @@ export default function BackgroundRemover() {
     setBusy(true);
     setError(null);
     setStatus("Loading the background remover — the first time downloads the AI model (about 40 MB), so it can take a little while. Your photo itself is never uploaded.");
+    setProg(4);
+    setSecs(0);
+    if (timerRef.current) window.clearInterval(timerRef.current);
+    let ticks = 0;
+    timerRef.current = window.setInterval(() => {
+      ticks += 1;
+      setSecs(Math.floor(ticks / 4));
+      setProg(Math.min(92, 4 + ticks * 0.55));
+    }, 250);
     let mod: BgRemovalModule;
     try {
       mod = (await import(/* webpackIgnore: true */ BG_REMOVAL_URL)) as BgRemovalModule;
     } catch {
+      if (timerRef.current) window.clearInterval(timerRef.current);
+      setProg(null);
       setBusy(false);
       setStatus(null);
       setError("The background remover could not be loaded. Check your internet connection and try again.");
@@ -105,6 +119,8 @@ export default function BackgroundRemover() {
     }
     const removeFn = mod.removeBackground ?? mod.default;
     if (!removeFn) {
+      if (timerRef.current) window.clearInterval(timerRef.current);
+      setProg(null);
       setBusy(false);
       setStatus(null);
       setError("The background remover could not be loaded. Please try again.");
@@ -122,10 +138,15 @@ export default function BackgroundRemover() {
           }
         },
       });
+      if (timerRef.current) window.clearInterval(timerRef.current);
+      setProg(100);
+      window.setTimeout(() => setProg(null), 1200);
       cutRef.current = await loadImage(URL.createObjectURL(out));
       setRemoved(true);
       setStatus("Background removed. Now choose what goes behind the person — or keep it transparent.");
     } catch {
+      if (timerRef.current) window.clearInterval(timerRef.current);
+      setProg(null);
       setStatus(null);
       setError("Background removal did not finish. Please try again — a photo where the person stands out clearly from the background works best.");
     } finally {
@@ -253,6 +274,14 @@ export default function BackgroundRemover() {
             </p>
           )}
           {status && <p className="rounded-xl bg-cyan-500/10 px-3 py-2 text-center text-xs font-medium text-cyan-200 ring-1 ring-cyan-500/30">{status}</p>}
+          {prog !== null && (
+            <div className="w-full max-w-[560px]">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-700">
+                <div className="h-full rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-400 transition-all duration-300" style={{ width: `${prog}%` }} />
+              </div>
+              <p className="mt-1 text-center text-[11px] text-slate-400">Working… {secs}s — please wait, do not close the page. The first removal can take about a minute.</p>
+            </div>
+          )}
           {error && <p className="rounded-xl bg-red-500/10 px-3 py-2 text-center text-xs font-semibold text-red-300 ring-1 ring-red-500/30">{error}</p>}
           <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => onPick(e.target.files?.[0])} />
           <input ref={bgFileRef} type="file" accept="image/*" className="hidden" onChange={(e) => onPickBg(e.target.files?.[0])} />
@@ -289,12 +318,17 @@ export default function BackgroundRemover() {
                 </div>
               </div>
               {bg === "color" && (
+                <>
+                <button type="button" onClick={() => setColor("#2196f3")} className="mb-2 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:brightness-110" style={{ backgroundColor: "#2196f3" }}>
+                  Passport Blue — for passport &amp; ID photos
+                </button>
                 <div className="flex flex-wrap items-center gap-2">
                   {SOLID_COLORS.map((c) => (
                     <button key={c} type="button" aria-label={c} onClick={() => setColor(c)} className={`h-8 w-8 rounded-full ring-2 ${color === c ? "ring-cyan-400" : "ring-slate-600"}`} style={{ backgroundColor: c }} />
                   ))}
                   <input type="color" value={color} onChange={(e) => setColor(e.target.value)} className="h-8 w-10 cursor-pointer rounded bg-transparent" />
                 </div>
+                </>
               )}
               {bg === "gradient" && (
                 <div className="grid grid-cols-4 gap-2">

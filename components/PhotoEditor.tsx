@@ -84,7 +84,7 @@ const DESIGNS: { id: string; label: string }[] = [
 ];
 
 const SOLID_COLORS = [
-  "#ffffff", "#0f172a", "#fee2e2", "#fef3c7", "#dcfce7", "#dbeafe",
+  "#ffffff", "#2196f3", "#0f172a", "#fee2e2", "#fef3c7", "#dcfce7", "#dbeafe",
   "#ede9fe", "#fce7f3", "#164e63", "#7f1d1d", "#14532d", "#581c87",
 ];
 
@@ -480,6 +480,9 @@ export default function PhotoEditor() {
   const [bgGrad, setBgGrad] = useState("party");
   const [bgDesign, setBgDesign] = useState("confetti");
   const [bgBusy, setBgBusy] = useState<string | null>(null);
+  const [bgProg, setBgProg] = useState<number | null>(null);
+  const [bgSecs, setBgSecs] = useState(0);
+  const bgTimerRef = useRef<number | null>(null);
 
   // beautify
   const [bright, setBright] = useState(100);
@@ -494,6 +497,7 @@ export default function PhotoEditor() {
   const [textColor, setTextColor] = useState("#ffffff");
   const [textPos, setTextPos] = useState<TextPos>("bottom");
   const [textSize, setTextSize] = useState(100);
+  const [textOffY, setTextOffY] = useState(0);
   const [outline, setOutline] = useState(false);
   const [shadow, setShadow] = useState(true);
 
@@ -550,20 +554,47 @@ export default function PhotoEditor() {
     setTick((t) => t + 1);
   };
 
+  const stopBgTimer = (done: boolean) => {
+    if (bgTimerRef.current) {
+      window.clearInterval(bgTimerRef.current);
+      bgTimerRef.current = null;
+    }
+    if (done) {
+      setBgProg(100);
+      window.setTimeout(() => setBgProg(null), 1200);
+    } else {
+      setBgProg(null);
+    }
+  };
+  const bgFail = (msg: string) => {
+    stopBgTimer(false);
+    setBgBusy(msg);
+    window.setTimeout(() => setBgBusy(null), 7000);
+  };
+
   const removeBackground = async () => {
     const file = fileObjRef.current;
     if (!file || bgBusy) return;
     setBgBusy("Loading the background remover — the first time downloads the AI model (about 40 MB), so it can take a little while…");
+    setBgProg(4);
+    setBgSecs(0);
+    if (bgTimerRef.current) window.clearInterval(bgTimerRef.current);
+    let ticks = 0;
+    bgTimerRef.current = window.setInterval(() => {
+      ticks += 1;
+      setBgSecs(Math.floor(ticks / 4));
+      setBgProg(Math.min(92, 4 + ticks * 0.55));
+    }, 250);
     let mod: BgRemovalModule;
     try {
       mod = (await import(/* webpackIgnore: true */ BG_REMOVAL_URL)) as BgRemovalModule;
     } catch {
-      setBgBusy("The background remover could not be loaded. Check your internet connection and try again — everything else still works.");
+      bgFail("The background remover could not be loaded. Check your internet connection and try again — everything else still works.");
       return;
     }
     const removeFn = mod.removeBackground ?? mod.default;
     if (!removeFn) {
-      setBgBusy("The background remover could not be loaded. Please try again.");
+      bgFail("The background remover could not be loaded. Please try again.");
       return;
     }
     try {
@@ -578,6 +609,7 @@ export default function PhotoEditor() {
           }
         },
       });
+      stopBgTimer(true);
       beforeRemoveRef.current = imgRef.current;
       const url = URL.createObjectURL(out);
       imgRef.current = await loadImage(url);
@@ -586,7 +618,7 @@ export default function PhotoEditor() {
       setBgBusy(null);
       setTick((t) => t + 1);
     } catch {
-      setBgBusy("Background removal did not finish. Please try again — a photo where the person stands out clearly from the background works best.");
+      bgFail("Background removal did not finish. Please try again — a photo where the person stands out clearly from the background works best.");
     }
   };
 
@@ -763,15 +795,23 @@ export default function PhotoEditor() {
     const rawBlockH = titleH + (titleH && msgH ? msgSize * 0.7 : 0) + msgH;
     // Auto-fit: if the text is long, shrink it until the whole block fits its
     // area instead of spilling over the photo.
-    const maxBlock = textPos === "center" ? H * 0.52 : H * 0.38;
-    const fit = rawBlockH > maxBlock && rawBlockH > 0 ? Math.max(0.5, maxBlock / rawBlockH) : 1;
+    const maxBlock = textPos === "center" ? H * 0.52 : H * 0.36;
+    const fit = rawBlockH > maxBlock && rawBlockH > 0 ? Math.max(0.45, maxBlock / rawBlockH) : 1;
     const tSize = titleSize * fit;
     const mSize = msgSize * fit;
-    const blockH = rawBlockH * fit;
+    // Re-measure at the fitted size so the position maths uses the true height.
+    const titleH2 = title.trim()
+      ? (() => { ctx.font = `${font.weight} ${tSize}px ${font.family}, sans-serif`; return wrapLines(ctx, title, W * 0.86).length * tSize * 1.16; })()
+      : 0;
+    const msgH2 = message.trim()
+      ? (() => { ctx.font = `${font.weight} ${mSize}px ${font.family}, sans-serif`; return wrapLines(ctx, message, W * 0.84).length * mSize * 1.3; })()
+      : 0;
+    const blockH = titleH2 + (titleH2 && msgH2 ? mSize * 0.7 : 0) + msgH2;
+    const offY = (textOffY / 100) * H;
     let startY: number;
-    if (textPos === "top") startY = H * 0.07 + tSize;
-    else if (textPos === "center") startY = H / 2 - blockH / 2 + tSize;
-    else startY = H * 0.95 - blockH + tSize;
+    if (textPos === "top") startY = H * 0.07 + tSize + offY;
+    else if (textPos === "center") startY = H / 2 - blockH / 2 + tSize + offY;
+    else startY = H * 0.95 - blockH + tSize + offY;
 
     let y = startY;
     if (title.trim()) {
@@ -780,7 +820,7 @@ export default function PhotoEditor() {
     if (message.trim()) {
       drawBlock(message, mSize, 500, "Poppins", y, mSize * 1.3);
     }
-  }, [ratio, bgType, bgColor, bgGrad, bgDesign, frame, circleSize, circleC, borderOn, borderColor, zoom, off, rot, flip, isCutout, bright, contrast, saturate, filterId, title, message, fontId, textColor, textPos, textSize, outline, shadow, hasPhoto]);
+  }, [ratio, bgType, bgColor, bgGrad, bgDesign, frame, circleSize, circleC, borderOn, borderColor, zoom, off, rot, flip, isCutout, bright, contrast, saturate, filterId, title, message, fontId, textColor, textPos, textSize, outline, shadow, textOffY, hasPhoto]);
 
   useEffect(() => { draw(); });
 
@@ -972,6 +1012,14 @@ export default function PhotoEditor() {
               </button>
             )}
             {bgBusy && <p className="rounded-xl bg-cyan-500/10 px-3 py-2 text-xs font-medium text-cyan-200 ring-1 ring-cyan-500/30">{bgBusy}</p>}
+            {bgProg !== null && (
+              <div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-700">
+                  <div className="h-full rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-400 transition-all duration-300" style={{ width: `${bgProg}%` }} />
+                </div>
+                <p className="mt-1 text-[11px] text-slate-400">Working… {bgSecs}s — please wait. The first removal can take about a minute.</p>
+              </div>
+            )}
             {hasPhoto && (
               <>
                 <div>
@@ -1026,6 +1074,14 @@ export default function PhotoEditor() {
               </button>
             )}
             {bgBusy && <p className="rounded-xl bg-cyan-500/10 px-3 py-2 text-xs font-medium text-cyan-200 ring-1 ring-cyan-500/30">{bgBusy}</p>}
+            {bgProg !== null && (
+              <div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-700">
+                  <div className="h-full rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-400 transition-all duration-300" style={{ width: `${bgProg}%` }} />
+                </div>
+                <p className="mt-1 text-[11px] text-slate-400">Working… {bgSecs}s — please wait. The first removal can take about a minute.</p>
+              </div>
+            )}
             <div className="flex flex-wrap gap-2">
               {(["none", "color", "gradient", "design", "photo", "blur"] as BgType[]).map((b) => (
                 <button key={b} type="button" className={chip(bgType === b)} onClick={() => setBgType(b)}>
@@ -1099,6 +1155,7 @@ export default function PhotoEditor() {
               ))}
             </div>
             {slider("Text size", textSize, setTextSize, 60, 160)}
+            {slider("Text up / down", textOffY, setTextOffY, -20, 20)}
             <div className="flex gap-5">
               <label className="flex items-center gap-2 text-xs font-semibold text-slate-300">
                 <input type="checkbox" checked={outline} onChange={(e) => setOutline(e.target.checked)} className="h-4 w-4 accent-cyan-400" /> Outline
