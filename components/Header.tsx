@@ -3,22 +3,40 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { TOOLS } from "@/lib/tools";
+import { TOOLS, type Tool } from "@/lib/tools";
+import ToolIcon from "./ToolIcon";
 
 // Desktop shows the main tools; the mobile menu and /tools list all of them.
-const NAV = [
-  ["Home", "/"],
-  ["Image Compressor", "/tools/image-compressor"],
-  ["Compress to 50KB", "/tools/compress-image-to-50kb"],
-  ["Image Resizer", "/tools/image-resizer"],
-  ["JPG to PNG", "/tools/jpg-to-png"],
-  ["JPG to PDF", "/tools/jpg-to-pdf"],
-  ["Guides", "/guides"],
+interface MenuGroup { title: string; tools: Tool[] }
+interface Menu { label: string; align: "center" | "right"; groups: MenuGroup[] }
+
+const MENU: Menu[] = [
+  {
+    label: "Image Tools",
+    align: "center",
+    groups: [
+      { title: "Compress", tools: TOOLS.filter((t) => t.category === "Compress") },
+      { title: "Resize", tools: TOOLS.filter((t) => t.category === "Resize") },
+      { title: "Photo Tools", tools: TOOLS.filter((t) => t.category === "Photo") },
+    ],
+  },
+  {
+    label: "Converters",
+    align: "right",
+    groups: [
+      { title: "Image Converters", tools: TOOLS.filter((t) => t.category === "Convert" && !t.slug.endsWith("-to-pdf")).slice(0, 3) },
+      { title: "More Converters", tools: TOOLS.filter((t) => t.category === "Convert" && !t.slug.endsWith("-to-pdf")).slice(3) },
+      { title: "PDF Makers", tools: TOOLS.filter((t) => t.category === "Convert" && t.slug.endsWith("-to-pdf")) },
+    ],
+  },
 ];
-const MOBILE_NAV = [["Home", "/"], ["Guides", "/guides"], ...TOOLS.map((t) => [t.name, `/tools/${t.slug}`])];
+
+const CAT_ORDER = ["Compress", "Resize", "Photo", "Convert"] as const;
+
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [closedMenu, setClosedMenu] = useState<string | null>(null);
   const pathname = usePathname();
 
   return (
@@ -90,22 +108,87 @@ export default function Header() {
 
         {/* Desktop Links */}
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-          {NAV.map(([name, href]) => {
-            const isActive = pathname === href;
+          <Link
+            href="/"
+            className={`rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-200 ${
+              pathname === "/"
+                ? "bg-cyan-500/10 text-cyan-400 border-cyan-500/30 shadow-sm shadow-cyan-500/10"
+                : "border-transparent text-slate-400 hover:text-white hover:bg-slate-900"
+            }`}
+          >
+            Home
+          </Link>
+
+          {MENU.map((m) => {
+            const active = m.groups.some((g) => g.tools.some((t) => pathname === `/tools/${t.slug}`));
             return (
-              <Link
-                key={href}
-                href={href}
-                className={`rounded-full border border-transparent px-4 py-2 text-xs font-semibold transition-all duration-200 ${
-                  isActive
-                    ? "bg-cyan-500/10 text-cyan-400 border-cyan-500/30 shadow-sm shadow-cyan-500/10"
-                    : "text-slate-400 hover:text-white hover:bg-slate-900"
-                }`}
-              >
-                {name}
-              </Link>
+              <div key={m.label} className="group relative" onMouseLeave={() => setClosedMenu(null)}>
+                <button
+                  type="button"
+                  aria-haspopup="true"
+                  className={`flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-200 ${
+                    active
+                      ? "bg-cyan-500/10 text-cyan-400 border-cyan-500/30 shadow-sm shadow-cyan-500/10"
+                      : "border-transparent text-slate-400 hover:text-white hover:bg-slate-900"
+                  }`}
+                >
+                  {m.label}
+                  <svg className="h-3 w-3 transition-transform duration-200 group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                {closedMenu !== m.label && (
+                <div
+                  className={`invisible absolute top-full z-50 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 ${
+                    m.align === "right" ? "left-1/2 w-[40rem] -translate-x-[58%]" : "left-1/2 w-[40rem] -translate-x-1/2"
+                  }`}
+                >
+                  <div className="overflow-hidden rounded-3xl border border-slate-700 bg-slate-900 p-6 shadow-2xl shadow-black/60">
+                    <div className={m.groups.length === 3 ? "grid grid-cols-3 gap-6" : "grid grid-cols-2 gap-6"}>
+                      {m.groups.map((g) => (
+                        <div key={g.title}>
+                          <p className="text-[10px] font-black uppercase tracking-widest text-cyan-400/80">{g.title}</p>
+                          <ul className="mt-3 space-y-0.5">
+                            {g.tools.map((t) => (
+                              <li key={t.slug}>
+                                <Link
+                                  href={`/tools/${t.slug}`}
+                                  onClick={() => setClosedMenu(m.label)}
+                                  className={`flex items-center gap-3 rounded-xl px-2 py-2 transition hover:bg-slate-800/80 ${
+                                    pathname === `/tools/${t.slug}` ? "bg-cyan-500/10" : ""
+                                  }`}
+                                >
+                                  <span className="shrink-0 [&>*]:origin-left [&>*]:scale-[0.82]">
+                                    <ToolIcon tool={t} />
+                                  </span>
+                                  <span className="text-[13px] font-semibold leading-tight text-slate-200">{t.name}</span>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                    <Link href="/tools" onClick={() => setClosedMenu(m.label)} className="mt-5 block border-t border-slate-800 pt-4 text-center text-xs font-bold text-cyan-400 transition hover:text-cyan-300">
+                      View all {TOOLS.length} tools →
+                    </Link>
+                  </div>
+                </div>
+                )}
+              </div>
             );
           })}
+
+          <Link
+            href="/guides"
+            className={`rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-200 ${
+              pathname === "/guides" || pathname.startsWith("/guides/")
+                ? "bg-cyan-500/10 text-cyan-400 border-cyan-500/30 shadow-sm shadow-cyan-500/10"
+                : "border-transparent text-slate-400 hover:text-white hover:bg-slate-900"
+            }`}
+          >
+            Guides
+          </Link>
 
           <Link
             href="/tools"
@@ -133,21 +216,36 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav id="mnav" aria-label="Mobile" className="flex flex-col gap-1.5 border-t border-slate-800 bg-slate-950 p-4 lg:hidden">
-          {MOBILE_NAV.map(([name, href]) => (
-            <Link
-              key={href}
-              href={href}
-              onClick={() => setOpen(false)}
-              className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-300 hover:bg-slate-900 hover:text-cyan-400"
-            >
-              {name}
-            </Link>
+        <nav id="mnav" aria-label="Mobile" className="max-h-[75vh] overflow-y-auto border-t border-slate-800 bg-slate-950 p-4 lg:hidden">
+          <Link href="/" onClick={() => setOpen(false)} className="block rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-300 hover:bg-slate-900 hover:text-cyan-400">
+            Home
+          </Link>
+          {CAT_ORDER.map((cat) => (
+            <div key={cat} className="mt-3">
+              <p className="px-4 text-[10px] font-black uppercase tracking-widest text-cyan-400/70">
+                {cat === "Photo" ? "Photo Tools" : cat === "Convert" ? "Converters" : cat}
+              </p>
+              <div className="mt-1 flex flex-col gap-1">
+                {TOOLS.filter((t) => t.category === cat).map((t) => (
+                  <Link
+                    key={t.slug}
+                    href={`/tools/${t.slug}`}
+                    onClick={() => setOpen(false)}
+                    className="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-300 hover:bg-slate-900 hover:text-cyan-400"
+                  >
+                    <span className="shrink-0 [&>*]:origin-left [&>*]:scale-[0.82]">
+                      <ToolIcon tool={t} />
+                    </span>
+                    {t.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
           ))}
           <Link
             href="/tools"
             onClick={() => setOpen(false)}
-            className="mt-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 py-3 text-center text-sm font-bold text-white shadow-md shadow-cyan-500/20"
+            className="mt-4 block rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 py-3 text-center text-sm font-bold text-white shadow-md shadow-cyan-500/20"
           >
             All Tools
           </Link>
