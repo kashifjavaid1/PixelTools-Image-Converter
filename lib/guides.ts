@@ -126,6 +126,24 @@ export const GUIDES: Guide[] = [
     intro:
       "Banks and offices ask for a CNIC photocopy again and again. Make one at home in a minute: front and back on one A4 page, at true size, free.",
   },
+  {
+    slug: "passport-photo-size-india",
+    title: "Passport & Visa Photo Size in India: 35x45mm and 2x2 Inch Guide",
+    description:
+      "India passport photo size is 35x45mm and India visa photo is 2x2 inch (51x51mm). Exact sizes in mm, inches, pixels, plus a free maker tool.",
+    h1: "Passport & Visa Photo Size in India",
+    intro:
+      "India asks for a 35x45mm passport photo and a 2x2 inch visa photo. This guide shows both sizes in mm, inches and pixels, plus how to make one free.",
+  },
+  {
+    slug: "passport-photo-size-uk",
+    title: "UK Passport Photo Size: 35x45mm Rules, Background & Head Size",
+    description:
+      "UK passport photo size is 35x45mm with a light grey or cream background and 29-34mm head height. Exact rules plus a free photo maker tool.",
+    h1: "UK Passport Photo Size: 35x45mm",
+    intro:
+      "UK passport photos must be 35x45mm with a plain light grey or cream background. This guide shows the exact rules and how to make one free.",
+  },
 ];
 
 export const guideBySlug = (slug: string) => GUIDES.find((g) => g.slug === slug);
