@@ -1051,6 +1051,7 @@ export const CONTENT: Record<string, ToolContent> = {
     steps: [
       "Upload your photo by dropping it on the upload area or choosing a file.",
       "Choose your document size: Pakistan Passport (35x45mm), Pakistan CNIC (35x45mm), or US Visa (2x2 inch).",
+      "Crop your photo: drag the box to frame your face, drag the corner to resize it.",
       "Preview the cropped photo and check that your face is centred, with head and shoulders visible.",
       "Click Download Photo to save your JPG. For a white background, take your photo in front of a plain white wall.",
     ],

@@ -11,12 +11,35 @@ const SIZES = [
   { id: "custom", label: "Custom 35x45mm", w: 413, h: 531 },
 ] as const;
 
+interface CropBox {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+// Largest box with the target ratio that fits inside the photo.
+// Tall photos keep the top (head) with a small top margin.
+function defaultBox(imgW: number, imgH: number, tw: number, th: number): CropBox {
+  const ratio = tw / th;
+  const imgRatio = imgW / imgH;
+  if (imgRatio >= ratio) {
+    const w = (imgH * ratio) / imgW;
+    return { x: (1 - w) / 2, y: 0, w, h: 1 };
+  }
+  const h = imgRatio / ratio;
+  return { x: 0, y: (1 - h) * 0.15, w: 1, h };
+}
+
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
 export default function PassportPhotoMaker() {
   const [file, setFile] = useState<File | null>(null);
   const [src, setSrc] = useState("");
   const [img, setImg] = useState<HTMLImageElement | null>(null);
   const [dim, setDim] = useState({ w: 0, h: 0 });
   const [sizeIdx, setSizeIdx] = useState(0);
+  const [box, setBox] = useState<CropBox | null>(null);
   const [outUrl, setOutUrl] = useState("");
   const [sheetUrl, setSheetUrl] = useState("");
   const [outSize, setOutSize] = useState(0);
@@ -27,11 +50,72 @@ export default function PassportPhotoMaker() {
 
   const size = SIZES[sizeIdx];
 
+  // The box actually used: the user box, or the default for the current size.
+  const displayBox: CropBox =
+    box ?? (img ? defaultBox(img.width, img.height, size.w, size.h) : { x: 0, y: 0, w: 1, h: 1 });
+
+  const editorRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{
+    mode: "move" | "resize";
+    startX: number;
+    startY: number;
+    startBox: CropBox;
+    cleared: boolean;
+  } | null>(null);
+
+  function clearOutput() {
+    setOutUrl((o) => {
+      if (o) URL.revokeObjectURL(o);
+      return "";
+    });
+    setOutSize(0);
+    setPreviewOpen(false);
+  }
+
+  function onCropPointerDown(e: React.PointerEvent, mode: "move" | "resize") {
+    if (!editorRef.current) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragRef.current = { mode, startX: e.clientX, startY: e.clientY, startBox: displayBox, cleared: false };
+  }
+
+  function onCropPointerMove(e: React.PointerEvent) {
+    const d = dragRef.current;
+    if (!d || !editorRef.current) return;
+    const rect = editorRef.current.getBoundingClientRect();
+    const dx = (e.clientX - d.startX) / rect.width;
+    const dy = (e.clientY - d.startY) / rect.height;
+    if (!d.cleared) {
+      clearOutput();
+      d.cleared = true;
+    }
+    if (d.mode === "move") {
+      setBox({
+        ...d.startBox,
+        x: clamp(d.startBox.x + dx, 0, 1 - d.startBox.w),
+        y: clamp(d.startBox.y + dy, 0, 1 - d.startBox.h),
+      });
+    } else {
+      const ratio = size.w / size.h;
+      let nw = clamp(d.startBox.w + dx, 0.25, 1 - d.startBox.x);
+      let nh = nw / ratio;
+      if (d.startBox.y + nh > 1) {
+        nh = 1 - d.startBox.y;
+        nw = nh * ratio;
+      }
+      setBox({ ...d.startBox, w: nw, h: nh });
+    }
+  }
+
+  function onCropPointerUp() {
+    dragRef.current = null;
+  }
+
   function pick(f?: File) {
     if (!f) return setErr("No file was selected. Please choose an image.");
     if (!f.type.startsWith("image/")) return setErr("Please choose an image file.");
     if (f.size > 25 * 1024 * 1024) return setErr("File is too large. Please choose an image up to 25 MB.");
     setErr("");
+    setBox(null);
     setFile(f);
     setOutUrl((o) => {
       if (o) URL.revokeObjectURL(o);
@@ -57,6 +141,7 @@ export default function PassportPhotoMaker() {
 
   function reset() {
     setFile(null);
+    setBox(null);
     setImg(null);
     setDim({ w: 0, h: 0 });
     setOutSize(0);
@@ -86,13 +171,9 @@ export default function PassportPhotoMaker() {
     // White background
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, size.w, size.h);
-    // Cover crop - centre
-    const scale = Math.max(size.w / img.width, size.h / img.height);
-    const dw = img.width * scale;
-    const dh = img.height * scale;
-    const dx = (size.w - dw) / 2;
-    const dy = (size.h - dh) / 2;
-    ctx.drawImage(img, dx, dy, dw, dh);
+    // Crop box region, stretched to the exact target size.
+    const b = displayBox;
+    ctx.drawImage(img, b.x * img.width, b.y * img.height, b.w * img.width, b.h * img.height, 0, 0, size.w, size.h);
     canvas.toBlob((b) => {
       if (!b) return;
       setOutUrl((o) => {
@@ -122,10 +203,12 @@ export default function PassportPhotoMaker() {
     const rows = Math.max(1, Math.floor(SHEET_H / size.h));
     const gapX = (SHEET_W - cols * size.w) / (cols + 1);
     const gapY = (SHEET_H - rows * size.h) / (rows + 1);
-    // Same cover crop as the single photo, drawn inside each cell.
-    const scale = Math.max(size.w / img.width, size.h / img.height);
-    const dw = img.width * scale;
-    const dh = img.height * scale;
+    // Same crop box region as the single photo, drawn inside each cell.
+    const b = displayBox;
+    const sx = b.x * img.width;
+    const sy = b.y * img.height;
+    const sw = b.w * img.width;
+    const sh = b.h * img.height;
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         const cx = gapX + c * (size.w + gapX);
@@ -136,7 +219,7 @@ export default function PassportPhotoMaker() {
         ctx.clip();
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(cx, cy, size.w, size.h);
-        ctx.drawImage(img, cx + (size.w - dw) / 2, cy + (size.h - dh) / 2, dw, dh);
+        ctx.drawImage(img, sx, sy, sw, sh, cx, cy, size.w, size.h);
         ctx.restore();
         ctx.strokeStyle = "#cbd5e1";
         ctx.strokeRect(cx, cy, size.w, size.h);
@@ -262,6 +345,7 @@ export default function PassportPhotoMaker() {
             value={sizeIdx}
             onChange={(e) => {
               setSizeIdx(+e.target.value);
+              setBox(null);
               setOutUrl((o) => {
                 if (o) URL.revokeObjectURL(o);
                 return "";
@@ -280,29 +364,88 @@ export default function PassportPhotoMaker() {
 
       <div className="grid gap-6 sm:grid-cols-2">
         <figure className="group">
-          <div className="relative h-64 overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100/70 shadow-inner">
-            <span className="absolute left-3 top-3 z-10 rounded-md bg-white/90 px-2.5 py-1 text-[11px] font-bold text-slate-700 shadow-sm">
+          <div
+            ref={editorRef}
+            className={`relative w-full select-none overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100/70 shadow-inner ${
+              img ? "" : "h-64"
+            }`}
+            style={img ? { aspectRatio: `${img.width} / ${img.height}` } : undefined}
+          >
+            <span className="absolute left-3 top-3 z-20 rounded-md bg-white/90 px-2.5 py-1 text-[11px] font-bold text-slate-700 shadow-sm">
               Original
             </span>
             <button
               type="button"
               onClick={reset}
               aria-label="Delete photo and start over"
-              className="absolute right-3 top-3 z-10 rounded-md bg-white/90 px-2.5 py-1 text-[11px] font-bold text-red-600 shadow-sm transition hover:bg-red-50"
+              className="absolute right-3 top-3 z-20 rounded-md bg-white/90 px-2.5 py-1 text-[11px] font-bold text-red-600 shadow-sm transition hover:bg-red-50"
             >
               ✕ Delete
             </button>
-            <NextImage
-              src={src}
-              alt={`Original uploaded photo preview — ${file.name}`}
-              fill
-              unoptimized
-              sizes="(max-width: 640px) 100vw, 50vw"
-              className="object-contain p-2"
-            />
+            {img ? (
+              <>
+                <img
+                  src={src}
+                  alt={`Original uploaded photo preview — ${file.name}`}
+                  className="absolute inset-0 h-full w-full"
+                  draggable={false}
+                />
+                <div
+                  className="absolute z-10 cursor-move touch-none border-2 border-white shadow-[0_0_0_9999px_rgba(15,23,42,0.55)]"
+                  style={{
+                    left: `${displayBox.x * 100}%`,
+                    top: `${displayBox.y * 100}%`,
+                    width: `${displayBox.w * 100}%`,
+                    height: `${displayBox.h * 100}%`,
+                  }}
+                  onPointerDown={(e) => onCropPointerDown(e, "move")}
+                  onPointerMove={onCropPointerMove}
+                  onPointerUp={onCropPointerUp}
+                  onPointerCancel={onCropPointerUp}
+                >
+                  <div className="pointer-events-none absolute inset-y-0 left-1/3 w-px bg-white/40" />
+                  <div className="pointer-events-none absolute inset-y-0 left-2/3 w-px bg-white/40" />
+                  <div className="pointer-events-none absolute inset-x-0 top-1/3 h-px bg-white/40" />
+                  <div className="pointer-events-none absolute inset-x-0 top-2/3 h-px bg-white/40" />
+                  <div
+                    className="absolute bottom-0 right-0 h-7 w-7 cursor-nwse-resize touch-none"
+                    aria-label="Resize crop box"
+                    onPointerDown={(e) => {
+                      e.stopPropagation();
+                      onCropPointerDown(e, "resize");
+                    }}
+                    onPointerMove={(e) => {
+                      e.stopPropagation();
+                      onCropPointerMove(e);
+                    }}
+                    onPointerUp={(e) => {
+                      e.stopPropagation();
+                      onCropPointerUp();
+                    }}
+                    onPointerCancel={(e) => {
+                      e.stopPropagation();
+                      onCropPointerUp();
+                    }}
+                  >
+                    <div className="absolute bottom-1 right-1 h-4 w-4 rounded-sm border-b-[3px] border-r-[3px] border-white drop-shadow" />
+                  </div>
+                </div>
+              </>
+            ) : (
+              <NextImage
+                src={src}
+                alt={`Original uploaded photo preview — ${file.name}`}
+                fill
+                unoptimized
+                sizes="(max-width: 640px) 100vw, 50vw"
+                className="object-contain p-2"
+              />
+            )}
           </div>
           <figcaption className="mt-3 flex items-center justify-between text-xs font-semibold text-slate-500">
-            <span>{fmt(file.size)}</span>
+            <span>
+              Crop {img ? `${Math.round(displayBox.w * img.width)} × ${Math.round(displayBox.h * img.height)} px` : ""}
+            </span>
             <span>
               {dim.w} × {dim.h} px
             </span>
@@ -349,6 +492,10 @@ export default function PassportPhotoMaker() {
           </figcaption>
         </figure>
       </div>
+
+      <p className="mt-4 text-sm text-slate-600">
+        Drag the box to frame your face. Drag the corner to resize it. Then click Make Photo.
+      </p>
 
       {outUrl && (
         <div
