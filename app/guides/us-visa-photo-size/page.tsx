@@ -93,7 +93,7 @@ export default function GuidePage() {
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
-            href="/tools/passport-photo-maker"
+            href="/tools/passport-photo-maker?size=us-visa"
             className="inline-block rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50"
           >
             Make 2x2 Photo Now →
@@ -197,7 +197,7 @@ export default function GuidePage() {
           Free, in your browser, no login and no upload. Your photo never leaves your device.
         </p>
         <Link
-          href="/tools/passport-photo-maker"
+          href="/tools/passport-photo-maker?size=us-visa"
           className="mt-5 inline-block rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50"
         >
           Passport Photo Maker →

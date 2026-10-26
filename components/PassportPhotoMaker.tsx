@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import NextImage from "next/image";
 import { fmt } from "@/lib/image";
 
@@ -36,12 +36,16 @@ function defaultBox(imgW: number, imgH: number, tw: number, th: number): CropBox
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
-export default function PassportPhotoMaker() {
+export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: string }) {
   const [file, setFile] = useState<File | null>(null);
   const [src, setSrc] = useState("");
   const [img, setImg] = useState<HTMLImageElement | null>(null);
   const [dim, setDim] = useState({ w: 0, h: 0 });
-  const [sizeIdx, setSizeIdx] = useState(0);
+  const [sizeIdx, setSizeIdx] = useState(() => {
+    if (!defaultSize) return 0;
+    const idx = SIZES.findIndex((s) => s.id === defaultSize);
+    return idx >= 0 ? idx : 0;
+  });
   const [box, setBox] = useState<CropBox | null>(null);
   const [outUrl, setOutUrl] = useState("");
   const [sheetUrl, setSheetUrl] = useState("");
@@ -50,6 +54,15 @@ export default function PassportPhotoMaker() {
   const [drag, setDrag] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+
+  // Deep link: a guide can send the user here with ?size=<preset-id>
+  // so the tool opens on that size instead of the Pakistan default.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("size");
+    if (!q) return;
+    const idx = SIZES.findIndex((s) => s.id === q);
+    if (idx >= 0) setSizeIdx(idx);
+  }, []);
 
   const size = SIZES[sizeIdx];
 
