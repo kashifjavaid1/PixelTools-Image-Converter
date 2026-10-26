@@ -1,6 +1,6 @@
 import React from "react";
 import { Tool } from "@/lib/tools";
-import { Minimize2, Scaling, ArrowRightLeft, FileCode, FileText, Cake, Eraser, Crop } from "lucide-react";
+import { Minimize2, Maximize2, Scaling, ArrowRightLeft, FileCode, FileText, Cake, Eraser, Crop } from "lucide-react";
 
 const EXT_CONFIG: Record<string, { bg: string; shadow: string; label: string; type: "mountains" | "dots" | "webp" | "svg" | "pdf" | "word" | "generic" }> = {
   PNG: { bg: "#8B5CF6", shadow: "#7C3AED", label: "PNG", type: "dots" },
@@ -223,6 +223,15 @@ export default function ToolIcon({ tool }: { tool: Tool }) {
             strokeLinejoin="round"
           />
         </svg>
+      </div>
+    );
+  }
+
+  // KB to MB — rose-to-orange gradient + maximize (grows the file)
+  if (tool.slug === "kb-to-mb") {
+    return (
+      <div className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-rose-500 to-orange-500 text-white shadow-md shadow-rose-500/25">
+        <Maximize2 className="h-6 w-6" />
       </div>
     );
   }

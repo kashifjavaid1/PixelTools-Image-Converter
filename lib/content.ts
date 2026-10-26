@@ -93,7 +93,6 @@ export const CONTENT: Record<string, ToolContent> = {
       "Compress a photo to 50KB or less online, free — for NADRA Pak-Identity, PPSC, FBISE, NTS and FPSC application photos. JPG, PNG, WebP. No upload, no sign-up.",
     h1: "Compress Image to 50KB Online",
     intro: [
-      "Your photo, exactly the size you need — shrink it to 50 KB or less, or grow a small photo to 1 MB or 2 MB. Pick a size from the dropdown, download, done. Free, in your browser, nothing is uploaded.",
       "Many application forms, exam portals and upload pages only accept a photo or document scan under 50 KB. This tool shrinks your image to 50 KB or less, right in your browser.",
       "You do not need to guess a quality setting. The tool searches for the highest quality that still fits under the limit. Your image is never uploaded.",
       "In Pakistan, this 50 KB limit most often comes from online application portals — NADRA Pak-Identity, PPSC, FBISE, NTS, FPSC, and board and university admission forms. If the form rejected your photo for being too large, this is the tool that brings it under the limit.",
@@ -172,10 +171,6 @@ export const CONTENT: Record<string, ToolContent> = {
         "Can I compress an image to a different size, like 20KB, 40KB, 150KB or 300KB?",
         "Yes. Type your own size in the 'Or enter your own size (KB)' box on this page and the tool re-compresses your image to that exact limit. Portals and forms use many different limits — you are not stuck with only 50KB.",
       ],
-      [
-        "Can I make a small photo bigger, to 1 MB or 2 MB?",
-        "Yes. Pick 1 MB or 2 MB from the size dropdown and the tool enlarges your photo until it reaches at least that size. The final size and dimensions are shown under the result.",
-      ],
     ],
     related: ["compress-image-to-100kb", "image-resizer", "image-compressor"],
     seeAlso: [{"label": "Compress Image to 100KB", "href": "/tools/compress-image-to-100kb"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}],
@@ -187,7 +182,6 @@ export const CONTENT: Record<string, ToolContent> = {
       "Reduce any photo to 100 KB or less online. Supports JPG, PNG and WebP, runs in your browser, no upload and no sign-up. Free and private.",
     h1: "Compress Image to 100KB Online",
     intro: [
-      "Your photo, exactly the size you need — shrink it to 100 KB or less, or grow a small photo to 1 MB or 2 MB. Pick a size from the dropdown, download, done. Free, in your browser, nothing is uploaded.",
       "A limit of 100 KB is common for profile pictures, ID photos and document uploads. This tool reduces your image to 100 KB or less, right in your browser.",
       "It picks the best quality for you, so you do not have to try setting after setting. Nothing is uploaded.",
     ],
@@ -255,10 +249,6 @@ export const CONTENT: Record<string, ToolContent> = {
         "Yes. Type your own size in the 'Or enter your own size (KB)' box on this page and the tool re-compresses your image to that exact limit. Portals and forms use many different limits — you are not stuck with only 100KB.",
       ],
       [
-        "Can I make a small photo bigger, to 1 MB or 2 MB?",
-        "Yes. Pick 1 MB or 2 MB from the size dropdown and the tool enlarges your photo until it reaches at least that size. The final size and dimensions are shown under the result.",
-      ],
-      [
         "My photo is under 100 KB but the portal still rejects it — why?",
         "Most likely the pixel dimensions. Many portals require an exact size (a set width and height) in addition to the KB limit. Resize to the required dimensions first, then compress to under 100 KB.",
       ],
@@ -273,7 +263,6 @@ export const CONTENT: Record<string, ToolContent> = {
       "Compress a photo to 200 KB or less and keep it sharp. JPG, PNG and WebP supported. Runs in your browser with no upload. Free and private.",
     h1: "Compress Image to 200KB Online",
     intro: [
-      "Your photo, exactly the size you need — shrink it to 200 KB or less, or grow a small photo to 1 MB or 2 MB. Pick a size from the dropdown, download, done. Free, in your browser, nothing is uploaded.",
       "A 200 KB limit gives you room for a clear photo or a readable document scan. This tool reduces your image to 200 KB or less, and keeps as much quality as that size allows.",
       "It all happens in your browser. Your image is not uploaded anywhere.",
     ],
@@ -341,16 +330,77 @@ export const CONTENT: Record<string, ToolContent> = {
         "Yes. Type your own size in the 'Or enter your own size (KB)' box on this page and the tool re-compresses your image to that exact limit. Portals and forms use many different limits — you are not stuck with only 200KB.",
       ],
       [
-        "Can I make a small photo bigger, to 1 MB or 2 MB?",
-        "Yes. Pick 1 MB or 2 MB from the size dropdown and the tool enlarges your photo until it reaches at least that size. The final size and dimensions are shown under the result.",
-      ],
-      [
         "Should I aim for exactly 200 KB or a bit less?",
         "A bit less — around 190 KB — is safer. A few portals round differently or count extra data, and a file exactly at the limit is occasionally rejected.",
       ],
     ],
     related: ["compress-image-to-100kb", "image-compressor", "image-resizer"],
     seeAlso: [{"label": "Compress Image to 100KB", "href": "/tools/compress-image-to-100kb"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}],
+  },
+
+  "kb-to-mb": {
+    title: "KB to MB: Increase Image Size to 1MB Online (Free)",
+    description:
+      "Grow a small photo to 1 MB or more online, free. Pick 1 MB, 2 MB or 5 MB. In your browser, no upload, no sign-up.",
+    h1: "KB to MB: Increase Image Size to 1MB Online",
+    intro: [
+      "Your photo, exactly the size you need — grow a small photo to 1 MB, 2 MB or 5 MB. Pick a size from the dropdown, download, done. Free, in your browser, nothing is uploaded.",
+      "Some forms and websites ask for a photo of at least a certain size. This tool enlarges your image until it reaches at least the size you picked.",
+      "It all happens in your browser. Your image is never uploaded anywhere.",
+    ],
+    steps: [
+      "Drop your JPG, PNG or WebP image onto the upload area, or click to choose a file.",
+      "Pick 1 MB, 2 MB or 5 MB from the dropdown, or type your own size.",
+      "Wait while the tool enlarges your photo to reach the size.",
+      "Check the size and the preview, then click Download Image to save your JPG.",
+    ],
+    why: [
+      "A file of at least the size you picked, without guessing.",
+      "Works for small photos that a form rejects for being too small.",
+      "No account, no watermark, no upload.",
+      "Works on phone and computer.",
+    ],
+    guide: [
+      {
+        heading: "How growing to 1 MB works",
+        paragraphs: [
+          "The tool saves your picture as a JPG at high quality and makes it larger in pixels, step by step, until the file reaches at least your target. For 1 MB we count 1 MB as 1,000 KB, so the file is at least 1 MB by either counting method.",
+          "Enlarging adds file size, not detail. A small blurry photo will not become sharp — it will simply become a larger file that meets a size requirement. Check the preview before you download.",
+        ],
+      },
+      {
+        heading: "What if my photo is already bigger than the target?",
+        paragraphs: [
+          "Then the tool shrinks it to the target instead. Pick the size you need and the tool moves your photo to it in either direction — smaller files grow, larger files shrink.",
+        ],
+      },
+    ],
+    tips: [
+      "If your file is already at least the size you need, you do not need this tool.",
+      "Growing works best on clear, well-lit photos. Very small or blurry images stay soft when enlarged.",
+      "Keep your original image as a backup.",
+      "If a form also asks for exact dimensions, resize first with the Image Resizer, then grow the file here.",
+    ],
+    faq: [
+      [
+        "Will my photo become sharper at 1 MB?",
+        "No. Enlarging increases the file size, not the detail. A photo that is blurry at 10 KB will still look soft at 1 MB — it will just meet the size requirement.",
+      ],
+      [
+        "Can I grow a photo to a size other than 1 MB or 2 MB?",
+        "Yes. Pick 5 MB from the dropdown, or type any size in KB in the custom box (1000 KB is 1 MB).",
+      ],
+      [
+        "What format is the result?",
+        "Always JPG, because JPG lets us control the exact file size. Transparent areas turn white.",
+      ],
+      [
+        "Can I shrink a large photo with this tool?",
+        "Yes. If your photo is already bigger than the size you pick, the tool shrinks it to that size instead.",
+      ],
+    ],
+    related: ["compress-image-to-50kb", "image-compressor", "image-resizer"],
+    seeAlso: [{"label": "Compress Image to 50KB", "href": "/tools/compress-image-to-50kb"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}],
   },
 
   "image-resizer": {

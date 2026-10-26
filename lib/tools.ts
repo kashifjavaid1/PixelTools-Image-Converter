@@ -12,7 +12,8 @@ export interface Tool {
   mode: "compress" | "resize" | "convert" | "images-to-pdf" | "passport-photo" | "cnic-photocopy" | "wish-card-maker" | "background-remover" | "image-cropper";
   from?: string;
   to?: OutType;
-  targetKB?: number; 
+  targetKB?: number;
+  sizePresets?: number[]; 
   icon: string;
 }
 
@@ -34,7 +35,7 @@ const toSize = (kb: number): Tool => ({
   desc: `Shrink any photo to ${kb} KB or less for forms and uploads.`,
   h1: `Compress Image to ${kb}KB Online`,
   meta: `Compress a JPG, PNG or WebP image to ${kb} KB or less in your browser. Free and private.`,
-  category: "Compress", mode: "compress", targetKB: kb, icon: "⇣",
+  category: "Compress", mode: "compress", targetKB: kb, sizePresets: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100], icon: "⇣",
 });
 
 export const TOOLS: Tool[] = [
@@ -48,6 +49,13 @@ export const TOOLS: Tool[] = [
   toSize(50),
   toSize(100),
   toSize(200),
+  {
+    slug: "kb-to-mb", name: "KB to MB",
+    desc: "Grow a small photo to 1 MB or more — pick a size, download, done.",
+    h1: "KB to MB: Increase Image Size to 1MB Online",
+    meta: "Grow a small photo to 1 MB or more in your browser. Free, private, nothing is uploaded.",
+    category: "Compress", mode: "compress", targetKB: 1000, sizePresets: [1000, 2000, 5000], icon: "⇧",
+  },
   {
     slug: "image-resizer", name: "Image Resizer",
     desc: "Resize images to exact dimensions in seconds.",

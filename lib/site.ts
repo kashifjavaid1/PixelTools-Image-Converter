@@ -25,6 +25,6 @@ export const LAST_UPDATED = "October 24, 2026";
 
 // Used for <lastmod> in the sitemap. Update it when page content really changes
 // (a fresh date on every build is ignored by Google and can hurt trust).
-export const CONTENT_UPDATED = "2026-10-25";
+export const CONTENT_UPDATED = "2026-10-26";
 
 export const abs = (path: string) => `${SITE_URL}${path === "/" ? "" : path}`;

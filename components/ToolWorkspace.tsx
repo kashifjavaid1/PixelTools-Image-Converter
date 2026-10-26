@@ -1225,15 +1225,20 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
               min={5}
               max={5000}
               value={customKB}
-              placeholder={`e.g. 20, 40, 150, 300 — or keep ${tool.targetKB}`}
+              placeholder={
+              tool.targetKB && tool.targetKB >= 1000
+                ? `e.g. 500, 1500, 3000 — or keep ${targetLabel}`
+                : `e.g. 20, 40, 150, 300 — or keep ${targetLabel}`
+            }
               aria-label="Custom target size in KB"
               onChange={(e) => setCustomKB(e.target.value)}
               className={`${inputClass} mt-1.5`}
             />
           </label>
           <p className="mt-2 text-xs text-slate-500">
-            Every portal has its own limit. Type any size and the tool re-compresses to it
-            automatically.
+            {tool.targetKB && tool.targetKB >= 1000
+              ? "Type any size in KB (1000 KB = 1 MB) and the tool adjusts your image to it automatically."
+              : "Every portal has its own limit. Type any size and the tool re-compresses to it automatically."}
           </p>
           <label className="mt-4 block text-xs font-bold uppercase tracking-wider text-slate-600">
             Or pick a quick size
@@ -1241,7 +1246,7 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
               aria-label="Pick a preset target size"
               className={`${inputClass} mt-1.5`}
               value={
-                ["10", "20", "30", "40", "50", "60", "70", "80", "90", "100", "1000", "2000", "5000"].includes(customKB)
+                (tool.sizePresets ?? []).map(String).includes(customKB)
                   ? customKB
                   : customKB
                   ? "custom"
@@ -1254,19 +1259,11 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
               }}
             >
               <option value="">Choose a size...</option>
-              <option value="10">10 KB</option>
-              <option value="20">20 KB</option>
-              <option value="30">30 KB</option>
-              <option value="40">40 KB</option>
-              <option value="50">50 KB</option>
-              <option value="60">60 KB</option>
-              <option value="70">70 KB</option>
-              <option value="80">80 KB</option>
-              <option value="90">90 KB</option>
-              <option value="100">100 KB</option>
-              <option value="1000">1 MB</option>
-              <option value="2000">2 MB</option>
-              <option value="5000">5 MB</option>
+              {(tool.sizePresets ?? []).map((kb) => (
+                <option key={kb} value={kb}>
+                  {kb >= 1000 ? `${kb / 1000} MB` : `${kb} KB`}
+                </option>
+              ))}
               <option value="custom">Custom...</option>
             </select>
           </label>
