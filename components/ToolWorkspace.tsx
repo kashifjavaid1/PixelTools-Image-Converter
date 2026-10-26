@@ -951,7 +951,19 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
         let blob: Blob;
         if (tool.targetKB && effKB) {
           // 1 KB = 1000 bytes here, so the file is under the limit by either definition.
-          const r = await renderToTarget(file, effKB * 1000);
+          let input = file;
+          const customDims =
+            size.w > 0 && size.h > 0 && (size.w !== dim.w || size.h !== dim.h);
+          if (customDims) {
+            const resized = await render(file, {
+              type: "image/jpeg",
+              quality: 0.95,
+              width: size.w,
+              height: size.h,
+            });
+            input = new File([resized], file.name, { type: "image/jpeg" });
+          }
+          const r = await renderToTarget(input, effKB * 1000);
           blob = r.blob;
           if (!dead) setInfo({ w: r.width, h: r.height, reached: r.reached });
         } else {
@@ -981,7 +993,7 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
       dead = true;
       clearTimeout(t);
     };
-  }, [file, q, size, type, lossy, tool.mode, tool.targetKB, effKB]);
+  }, [file, q, size, dim, type, lossy, tool.mode, tool.targetKB, effKB]);
 
   const setW = (w: number) =>
     setSize({ w, h: lock ? Math.round((w * dim.h) / dim.w) : size.h });
@@ -1174,6 +1186,53 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
             Every portal has its own limit. Type any size and the tool re-compresses to it
             automatically.
           </p>
+        </div>
+      )}
+
+      {tool.targetKB && (
+        <div className="mb-8 space-y-5 rounded-2xl bg-slate-50 p-5 ring-1 ring-inset ring-slate-200/60">
+          <div>
+            <p className="text-sm font-bold text-slate-800">Custom dimensions</p>
+            <p className="mt-1 text-xs text-slate-500">
+              Optional. Change the size before compressing, or leave the original size.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <label className="text-xs font-bold uppercase tracking-wider text-slate-600">
+              Width (px)
+              <input
+                type="number"
+                min={1}
+                max={8000}
+                value={size.w || ""}
+                aria-label="Target width in pixels"
+                onChange={(e) => setW(Math.max(1, +e.target.value))}
+                className={`${inputClass} mt-1.5`}
+              />
+            </label>
+            <label className="text-xs font-bold uppercase tracking-wider text-slate-600">
+              Height (px)
+              <input
+                type="number"
+                min={1}
+                max={8000}
+                value={size.h || ""}
+                aria-label="Target height in pixels"
+                onChange={(e) => setH(Math.max(1, +e.target.value))}
+                className={`${inputClass} mt-1.5`}
+              />
+            </label>
+          </div>
+
+          <label className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={lock}
+              onChange={(e) => setLock(e.target.checked)}
+              className="h-4 w-4 rounded border-slate-300 text-brand accent-brand"
+            />
+            Lock aspect ratio
+          </label>
         </div>
       )}
 
