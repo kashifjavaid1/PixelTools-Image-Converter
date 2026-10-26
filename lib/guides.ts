@@ -144,6 +144,24 @@ export const GUIDES: Guide[] = [
     intro:
       "UK passport photos must be 35x45mm with a plain light grey or cream background. This guide shows the exact rules and how to make one free.",
   },
+  {
+    slug: "passport-photo-size-saudi",
+    title: "Saudi Passport Photo Size: 40x60mm (4x6cm) Guide",
+    description:
+      "Saudi passport photo size is 40x60mm (4x6cm, 472x709 pixels) with a plain white background. Exact size plus a free maker tool.",
+    h1: "Saudi Passport Photo Size: 40x60mm",
+    intro:
+      "Saudi passport photos must be 40x60mm with a plain white background. This guide shows the exact size in inches, pixels and cm, plus how to make one free.",
+  },
+  {
+    slug: "passport-photo-size-uae",
+    title: "UAE Passport, Emirates ID & Visa Photo Sizes Guide",
+    description:
+      "UAE photo sizes by document: passport 40x60mm, Emirates ID 35x40mm, visa 43x55mm. Exact sizes in mm, pixels and cm, plus a free maker tool.",
+    h1: "UAE Passport, Emirates ID & Visa Photo Sizes",
+    intro:
+      "UAE photo size depends on the document: passport 40x60mm, Emirates ID 35x40mm, visa 43x55mm. This guide shows each size in mm, pixels and cm, plus how to make one free.",
+  },
 ];
 
 export const guideBySlug = (slug: string) => GUIDES.find((g) => g.slug === slug);

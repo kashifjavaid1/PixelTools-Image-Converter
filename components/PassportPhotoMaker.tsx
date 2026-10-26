@@ -8,6 +8,9 @@ const SIZES = [
   { id: "pk-cnic", label: "Pakistan CNIC 35x45mm", w: 413, h: 531 },
   { id: "pk-online", label: "Pakistan Online Application 350x467 px", w: 350, h: 467 },
   { id: "us-visa", label: "US Visa 2x2 inch (51x51mm)", w: 600, h: 600 },
+  { id: "passport-40x60", label: "Passport 40x60mm", w: 472, h: 709 },
+  { id: "emirates-id", label: "Emirates ID 35x40mm", w: 413, h: 472 },
+  { id: "visa-43x55", label: "Visa 43x55mm", w: 508, h: 650 },
   { id: "custom", label: "Custom 35x45mm", w: 413, h: 531 },
 ] as const;
 
