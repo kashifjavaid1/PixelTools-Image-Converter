@@ -951,21 +951,59 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
         let blob: Blob;
         if (tool.targetKB && effKB) {
           // 1 KB = 1000 bytes here, so the file is under the limit by either definition.
-          let input = file;
-          const customDims =
-            size.w > 0 && size.h > 0 && (size.w !== dim.w || size.h !== dim.h);
-          if (customDims) {
-            const resized = await render(file, {
+          const targetBytes = effKB * 1000;
+          if (targetBytes > file.size) {
+            // Grow mode: the file is smaller than the target, so enlarge it
+            // step by step until it reaches at least the target size.
+            const baseW =
+              size.w > 0 && size.h > 0 && (size.w !== dim.w || size.h !== dim.h)
+                ? size.w
+                : dim.w;
+            const baseH =
+              size.w > 0 && size.h > 0 && (size.w !== dim.w || size.h !== dim.h)
+                ? size.h
+                : dim.h;
+            let w = baseW;
+            let h = baseH;
+            let b = await render(file, {
               type: "image/jpeg",
               quality: 0.95,
-              width: size.w,
-              height: size.h,
+              width: w,
+              height: h,
             });
-            input = new File([resized], file.name, { type: "image/jpeg" });
+            let reachedG = b.size >= targetBytes;
+            for (let attempt = 1; attempt < 10 && !reachedG; attempt++) {
+              const scale = Math.pow(1.5, attempt);
+              w = Math.min(8000, Math.round(baseW * scale));
+              h = Math.min(8000, Math.round(baseH * scale));
+              b = await render(file, {
+                type: "image/jpeg",
+                quality: 0.95,
+                width: w,
+                height: h,
+              });
+              reachedG = b.size >= targetBytes;
+              if (w >= 8000 || h >= 8000) break;
+            }
+            blob = b;
+            if (!dead) setInfo({ w, h, reached: reachedG });
+          } else {
+            let input = file;
+            const customDims =
+              size.w > 0 && size.h > 0 && (size.w !== dim.w || size.h !== dim.h);
+            if (customDims) {
+              const resized = await render(file, {
+                type: "image/jpeg",
+                quality: 0.95,
+                width: size.w,
+                height: size.h,
+              });
+              input = new File([resized], file.name, { type: "image/jpeg" });
+            }
+            const r = await renderToTarget(input, targetBytes);
+            blob = r.blob;
+            if (!dead) setInfo({ w: r.width, h: r.height, reached: r.reached });
           }
-          const r = await renderToTarget(input, effKB * 1000);
-          blob = r.blob;
-          if (!dead) setInfo({ w: r.width, h: r.height, reached: r.reached });
         } else {
           blob = await render(file, {
             type,
@@ -1097,6 +1135,12 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
     .toUpperCase()
     .replace("JPEG", "JPG");
   const outFmt = type ? EXT[type].toUpperCase() : "—";
+  const targetLabel = effKB
+    ? effKB >= 1000
+      ? `${effKB / 1000} MB`
+      : `${effKB} KB`
+    : "";
+  const isGrow = Boolean(tool.targetKB && effKB && effKB * 1000 > file.size);
   const base = file.name.replace(/\.[^.]+$/, "");
 
   // Status banner under the previews.
@@ -1113,7 +1157,11 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
   const message =
     tool.targetKB && info && out
       ? info.reached
-        ? `Done. Your image is ${fmt(out.blob.size)}, under ${effKB} KB.${redNote}`
+        ? isGrow
+          ? `Done. Your image is now ${fmt(out.blob.size)} — grown to ${targetLabel}.${redNote}`
+          : `Done. Your image is ${fmt(out.blob.size)}, under ${targetLabel}.${redNote}`
+        : isGrow
+        ? `This image could not be grown to ${targetLabel}. This is the largest version we could make.${redNote}`
         : `This image could not be reduced to ${effKB} KB. This is the smallest version we could make.${redNote}`
       : red > 0
       ? `Reduced by ${red}%`
@@ -1163,11 +1211,12 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
       {tool.targetKB && (
         <div className="mb-8 rounded-2xl bg-slate-50 p-5 ring-1 ring-inset ring-slate-200/60">
           <p className="text-sm font-bold text-slate-800">
-            Target: {effKB} KB or less
+            {isGrow ? `Target: at least ${targetLabel}` : `Target: ${targetLabel} or less`}
           </p>
           <p className="mt-1 text-xs text-slate-500">
-            We pick the highest JPG quality that fits under {effKB} KB. If the picture is
-            very large, it is also made a little smaller.
+            {isGrow
+              ? `Your file is smaller than this target, so it will be enlarged to reach ${targetLabel}.`
+              : `We pick the highest JPG quality that fits under ${targetLabel}. If the picture is very large, it is also made a little smaller.`}
           </p>
           <label className="mt-4 block text-xs font-bold uppercase tracking-wider text-slate-600">
             Or enter your own size (KB)
@@ -1186,6 +1235,41 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
             Every portal has its own limit. Type any size and the tool re-compresses to it
             automatically.
           </p>
+          <label className="mt-4 block text-xs font-bold uppercase tracking-wider text-slate-600">
+            Or pick a quick size
+            <select
+              aria-label="Pick a preset target size"
+              className={`${inputClass} mt-1.5`}
+              value={
+                ["10", "20", "30", "40", "50", "60", "70", "80", "90", "100", "1000", "2000", "5000"].includes(customKB)
+                  ? customKB
+                  : customKB
+                  ? "custom"
+                  : ""
+              }
+              onChange={(e) => {
+                const v = e.target.value;
+                if (v === "custom" || v === "") setCustomKB("");
+                else setCustomKB(v);
+              }}
+            >
+              <option value="">Choose a size...</option>
+              <option value="10">10 KB</option>
+              <option value="20">20 KB</option>
+              <option value="30">30 KB</option>
+              <option value="40">40 KB</option>
+              <option value="50">50 KB</option>
+              <option value="60">60 KB</option>
+              <option value="70">70 KB</option>
+              <option value="80">80 KB</option>
+              <option value="90">90 KB</option>
+              <option value="100">100 KB</option>
+              <option value="1000">1 MB</option>
+              <option value="2000">2 MB</option>
+              <option value="5000">5 MB</option>
+              <option value="custom">Custom...</option>
+            </select>
+          </label>
         </div>
       )}
 

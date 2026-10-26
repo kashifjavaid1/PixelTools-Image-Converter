@@ -93,6 +93,7 @@ export const CONTENT: Record<string, ToolContent> = {
       "Compress a photo to 50KB or less online, free — for NADRA Pak-Identity, PPSC, FBISE, NTS and FPSC application photos. JPG, PNG, WebP. No upload, no sign-up.",
     h1: "Compress Image to 50KB Online",
     intro: [
+      "Your photo, exactly the size you need — shrink it to 50 KB or less, or grow a small photo to 1 MB or 2 MB. Pick a size from the dropdown, download, done. Free, in your browser, nothing is uploaded.",
       "Many application forms, exam portals and upload pages only accept a photo or document scan under 50 KB. This tool shrinks your image to 50 KB or less, right in your browser.",
       "You do not need to guess a quality setting. The tool searches for the highest quality that still fits under the limit. Your image is never uploaded.",
       "In Pakistan, this 50 KB limit most often comes from online application portals — NADRA Pak-Identity, PPSC, FBISE, NTS, FPSC, and board and university admission forms. If the form rejected your photo for being too large, this is the tool that brings it under the limit.",
@@ -171,6 +172,10 @@ export const CONTENT: Record<string, ToolContent> = {
         "Can I compress an image to a different size, like 20KB, 40KB, 150KB or 300KB?",
         "Yes. Type your own size in the 'Or enter your own size (KB)' box on this page and the tool re-compresses your image to that exact limit. Portals and forms use many different limits — you are not stuck with only 50KB.",
       ],
+      [
+        "Can I make a small photo bigger, to 1 MB or 2 MB?",
+        "Yes. Pick 1 MB or 2 MB from the size dropdown and the tool enlarges your photo until it reaches at least that size. The final size and dimensions are shown under the result.",
+      ],
     ],
     related: ["compress-image-to-100kb", "image-resizer", "image-compressor"],
     seeAlso: [{"label": "Compress Image to 100KB", "href": "/tools/compress-image-to-100kb"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}],
@@ -182,6 +187,7 @@ export const CONTENT: Record<string, ToolContent> = {
       "Reduce any photo to 100 KB or less online. Supports JPG, PNG and WebP, runs in your browser, no upload and no sign-up. Free and private.",
     h1: "Compress Image to 100KB Online",
     intro: [
+      "Your photo, exactly the size you need — shrink it to 100 KB or less, or grow a small photo to 1 MB or 2 MB. Pick a size from the dropdown, download, done. Free, in your browser, nothing is uploaded.",
       "A limit of 100 KB is common for profile pictures, ID photos and document uploads. This tool reduces your image to 100 KB or less, right in your browser.",
       "It picks the best quality for you, so you do not have to try setting after setting. Nothing is uploaded.",
     ],
@@ -249,6 +255,10 @@ export const CONTENT: Record<string, ToolContent> = {
         "Yes. Type your own size in the 'Or enter your own size (KB)' box on this page and the tool re-compresses your image to that exact limit. Portals and forms use many different limits — you are not stuck with only 100KB.",
       ],
       [
+        "Can I make a small photo bigger, to 1 MB or 2 MB?",
+        "Yes. Pick 1 MB or 2 MB from the size dropdown and the tool enlarges your photo until it reaches at least that size. The final size and dimensions are shown under the result.",
+      ],
+      [
         "My photo is under 100 KB but the portal still rejects it — why?",
         "Most likely the pixel dimensions. Many portals require an exact size (a set width and height) in addition to the KB limit. Resize to the required dimensions first, then compress to under 100 KB.",
       ],
@@ -263,6 +273,7 @@ export const CONTENT: Record<string, ToolContent> = {
       "Compress a photo to 200 KB or less and keep it sharp. JPG, PNG and WebP supported. Runs in your browser with no upload. Free and private.",
     h1: "Compress Image to 200KB Online",
     intro: [
+      "Your photo, exactly the size you need — shrink it to 200 KB or less, or grow a small photo to 1 MB or 2 MB. Pick a size from the dropdown, download, done. Free, in your browser, nothing is uploaded.",
       "A 200 KB limit gives you room for a clear photo or a readable document scan. This tool reduces your image to 200 KB or less, and keeps as much quality as that size allows.",
       "It all happens in your browser. Your image is not uploaded anywhere.",
     ],
@@ -328,6 +339,10 @@ export const CONTENT: Record<string, ToolContent> = {
       [
         "Can I compress an image to a different size, like 20KB, 40KB, 150KB or 300KB?",
         "Yes. Type your own size in the 'Or enter your own size (KB)' box on this page and the tool re-compresses your image to that exact limit. Portals and forms use many different limits — you are not stuck with only 200KB.",
+      ],
+      [
+        "Can I make a small photo bigger, to 1 MB or 2 MB?",
+        "Yes. Pick 1 MB or 2 MB from the size dropdown and the tool enlarges your photo until it reaches at least that size. The final size and dimensions are shown under the result.",
       ],
       [
         "Should I aim for exactly 200 KB or a bit less?",

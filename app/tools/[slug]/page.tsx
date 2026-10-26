@@ -208,6 +208,7 @@ export default async function ToolPage({ params }: { params: Params }) {
       </nav>
 
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">{heading}</h1>
+      <p className="mt-3 text-xl font-semibold text-slate-700">{t.desc}</p>
       <div className="mb-8 mt-3 space-y-3 text-lg text-slate-600">
         {c ? c.intro.map((p) => <p key={p}>{p}</p>) : <p>{t.meta}</p>}
       </div>
