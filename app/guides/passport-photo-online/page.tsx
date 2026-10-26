@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL } from "@/lib/site";
+
+const PassportPhotoMaker = dynamic(() => import("@/components/PassportPhotoMaker"), { ssr: false });
 
 export const metadata: Metadata = {
   title: "Passport Photo Online Free: Make Passport Size Photo at Home",
@@ -97,7 +100,7 @@ export default function GuidePage() {
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
-            href="/tools/passport-photo-maker?size=pk-passport"
+            href="#photo-tool"
             className="inline-block rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50"
           >
             Make Passport Photo Now →
@@ -125,6 +128,19 @@ export default function GuidePage() {
             your browser and never uploaded, so it stays private. It crops and sizes your real photo —
             it does not create an AI face, and it does not remove a busy background.
           </p>
+        </div>
+      </section>
+
+      <section id="photo-tool" className="mt-10 scroll-mt-24">
+        <h2 className="text-2xl font-bold">Make your passport photo here — free tool</h2>
+        <p className="mt-3 leading-relaxed text-slate-700">
+          No need to go anywhere else: the free photo maker is right here on this page. Drop
+          your photo, choose the <strong>35x45mm</strong> size for a passport photo or the <strong>US Visa (2x2 inch)</strong> size for a visa photo, adjust the crop so
+          your face is centred, and download the JPG. Everything runs in your browser — your photo
+          is never uploaded.
+        </p>
+        <div className="mt-5">
+          <PassportPhotoMaker defaultSize="pk-passport" />
         </div>
       </section>
 
@@ -199,7 +215,7 @@ export default function GuidePage() {
           Free, in your browser, no login and no upload. Your photo never leaves your device.
         </p>
         <Link
-          href="/tools/passport-photo-maker?size=pk-passport"
+          href="#photo-tool"
           className="mt-5 inline-block rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50"
         >
           Passport Photo Maker →

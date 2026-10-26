@@ -114,7 +114,7 @@ export default function GuidePage() {
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
-            href="/tools/passport-photo-maker?size=pk-passport"
+            href="#photo-tool"
             className="inline-block rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50"
           >
             Make Your UK Photo Now →
@@ -159,7 +159,7 @@ export default function GuidePage() {
         </p>
       </section>
 
-      <section className="mt-10">
+      <section id="photo-tool" className="mt-10 scroll-mt-24">
         <h2 className="text-2xl font-bold">Make your UK photo here — free tool</h2>
         <p className="mt-3 leading-relaxed text-slate-700">
           No need to go anywhere else: the free photo maker is right here on this page. Drop
@@ -232,7 +232,7 @@ export default function GuidePage() {
           Free, in your browser, no login and no upload. Your photo never leaves your device.
         </p>
         <Link
-          href="/tools/passport-photo-maker?size=pk-passport"
+          href="#photo-tool"
           className="mt-5 inline-block rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50"
         >
           Passport Photo Maker →

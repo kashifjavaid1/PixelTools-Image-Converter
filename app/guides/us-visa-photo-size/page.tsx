@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL } from "@/lib/site";
+
+const PassportPhotoMaker = dynamic(() => import("@/components/PassportPhotoMaker"), { ssr: false });
 
 export const metadata: Metadata = {
   title: "US Visa Photo Size: 2x2 Inch (51x51mm) Guide",
@@ -93,7 +96,7 @@ export default function GuidePage() {
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
-            href="/tools/passport-photo-maker?size=us-visa"
+            href="#photo-tool"
             className="inline-block rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50"
           >
             Make 2x2 Photo Now →
@@ -147,6 +150,19 @@ export default function GuidePage() {
         </p>
       </section>
 
+      <section id="photo-tool" className="mt-10 scroll-mt-24">
+        <h2 className="text-2xl font-bold">Make your US visa photo here — free tool</h2>
+        <p className="mt-3 leading-relaxed text-slate-700">
+          No need to go anywhere else: the free photo maker is right here on this page. Drop
+          your photo, choose the <strong>US Visa (2x2 inch)</strong> size, adjust the crop so
+          your face is centred, and download the JPG. Everything runs in your browser — your photo
+          is never uploaded.
+        </p>
+        <div className="mt-5">
+          <PassportPhotoMaker defaultSize="us-visa" />
+        </div>
+      </section>
+
       <section className="mt-10">
         <h2 className="text-2xl font-bold">Step-by-step: make a 2x2 photo online free</h2>
         <div className="mt-5 space-y-4">
@@ -197,7 +213,7 @@ export default function GuidePage() {
           Free, in your browser, no login and no upload. Your photo never leaves your device.
         </p>
         <Link
-          href="/tools/passport-photo-maker?size=us-visa"
+          href="#photo-tool"
           className="mt-5 inline-block rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50"
         >
           Passport Photo Maker →
