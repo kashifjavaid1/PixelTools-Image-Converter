@@ -1426,7 +1426,7 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="preview-dialog-heading"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
         >
           <div className="relative flex max-h-[90vh] w-full max-w-5xl flex-col rounded-3xl bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between border-b pb-4">
