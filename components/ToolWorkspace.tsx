@@ -1070,6 +1070,21 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
     );
 
   const red = out ? Math.round((1 - out.blob.size / file.size) * 100) : 0;
+  const savedBytes = out ? file.size - out.blob.size : 0;
+  const redNote =
+    red > 0
+      ? ` Reduced by ${red}%, saved ${fmt(savedBytes)}.`
+      : red < 0
+      ? ` File size increased by ${-red}%.`
+      : "";
+  const outW =
+    tool.mode === "resize" ? size.w : tool.targetKB && info ? info.w : dim.w;
+  const outH =
+    tool.mode === "resize" ? size.h : tool.targetKB && info ? info.h : dim.h;
+  const origFmt = (file.type.split("/")[1] || file.name.split(".").pop() || "image")
+    .toUpperCase()
+    .replace("JPEG", "JPG");
+  const outFmt = type ? EXT[type].toUpperCase() : "—";
   const base = file.name.replace(/\.[^.]+$/, "");
 
   // Status banner under the previews.
@@ -1086,8 +1101,8 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
   const message =
     tool.targetKB && info && out
       ? info.reached
-        ? `Done. Your image is ${fmt(out.blob.size)}, under ${effKB} KB.`
-        : `This image could not be reduced to ${effKB} KB. This is the smallest version we could make.`
+        ? `Done. Your image is ${fmt(out.blob.size)}, under ${effKB} KB.${redNote}`
+        : `This image could not be reduced to ${effKB} KB. This is the smallest version we could make.${redNote}`
       : red > 0
       ? `Reduced by ${red}%`
       : red < 0
@@ -1333,6 +1348,45 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
               {fmt(file.size)} → {fmt(out.blob.size)}
             </p>
           </div>
+        </div>
+      )}
+
+      {out && !busy && (
+        <div className="mt-6 overflow-hidden rounded-2xl ring-1 ring-inset ring-slate-200/80">
+          <div className="flex items-center justify-between bg-slate-50 px-5 py-3.5">
+            <h3 className="text-sm font-bold text-slate-800">Image details</h3>
+            <span className="text-xs font-semibold text-slate-500">Original → Processed</span>
+          </div>
+          <dl className="divide-y divide-slate-100 bg-white text-sm">
+            <div className="grid grid-cols-3 gap-3 px-5 py-3">
+              <dt className="font-semibold text-slate-500">Dimensions</dt>
+              <dd className="col-span-2 font-semibold text-slate-800">
+                {dim.w} × {dim.h} px → {outW} × {outH} px
+              </dd>
+            </div>
+            <div className="grid grid-cols-3 gap-3 px-5 py-3">
+              <dt className="font-semibold text-slate-500">Format</dt>
+              <dd className="col-span-2 font-semibold text-slate-800">
+                {origFmt} → {outFmt}
+              </dd>
+            </div>
+            <div className="grid grid-cols-3 gap-3 px-5 py-3">
+              <dt className="font-semibold text-slate-500">File size</dt>
+              <dd className="col-span-2 font-semibold text-slate-800">
+                {fmt(file.size)} → {fmt(out.blob.size)}
+              </dd>
+            </div>
+            <div className="grid grid-cols-3 gap-3 px-5 py-3">
+              <dt className="font-semibold text-slate-500">Reduced</dt>
+              <dd className="col-span-2 font-semibold text-slate-800">
+                {red > 0
+                  ? `Reduced by ${red}% — saved ${fmt(savedBytes)}`
+                  : red < 0
+                  ? `File size increased by ${-red}%`
+                  : "Same size as original"}
+              </dd>
+            </div>
+          </dl>
         </div>
       )}
 
