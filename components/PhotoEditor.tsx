@@ -64,10 +64,14 @@ const GRADIENTS: { id: string; label: string; from: string; to: string }[] = [
   { id: "sunset", label: "Sunset", from: "#fb923c", to: "#ef4444" },
   { id: "ocean", label: "Ocean", from: "#22d3ee", to: "#2563eb" },
   { id: "rose", label: "Rose", from: "#fda4af", to: "#e11d48" },
-  { id: "royal", label: "Royal", from: "#6366f1", to: "#7c3aed" },
+  { id: "royal", label: "Royal", from: "#312e81", to: "#6d28d9" },
   { id: "peach", label: "Peach", from: "#fcd34d", to: "#fb923c" },
   { id: "forest", label: "Forest", from: "#34d399", to: "#0d9488" },
   { id: "midnight", label: "Midnight", from: "#334155", to: "#0f172a" },
+  { id: "christmas", label: "Christmas Green", from: "#064e3b", to: "#022c22" },
+  { id: "festive", label: "Festive Red", from: "#7f1d1d", to: "#dc2626" },
+  { id: "newyear", label: "New Year Gold", from: "#0f172a", to: "#78350f" },
+  { id: "halloween", label: "Halloween Purple", from: "#581c87", to: "#7c2d12" },
 ];
 
 const DESIGNS: { id: string; label: string }[] = [
@@ -82,6 +86,11 @@ const DESIGNS: { id: string; label: string }[] = [
   { id: "morning", label: "Morning Sun" },
   { id: "night", label: "Moon & Stars" },
   { id: "rain", label: "Grey Rain" },
+  { id: "snow", label: "Christmas Snow" },
+  { id: "fireworks", label: "Gold Fireworks" },
+  { id: "goldtree", label: "Gold Tree Night" },
+  { id: "pumpkin", label: "Pumpkin Night" },
+  { id: "spooky", label: "Spooky Moon" },
 ];
 
 const SOLID_COLORS = [
@@ -183,6 +192,48 @@ const TEMPLATES: Template[] = [
     ratio: "square", bgType: "gradient", bgValue: "peach", frame: "rounded",
     font: "montserrat", titleColor: "#7f1d1d",
     title: "Best Friends Forever", message: "Life is simply better with a friend like you in it.",
+  },
+  {
+    id: "christmas-gold", name: "Christmas Gold Tree", occasion: "Christmas",
+    ratio: "story", bgType: "design", bgValue: "goldtree", frame: "rounded",
+    font: "playfair", titleColor: "#fde68a",
+    title: "Merry Christmas", message: "Wishing you joy, peace and a beautiful year ahead.",
+  },
+  {
+    id: "christmas-snow", name: "Christmas Snow Night", occasion: "Christmas",
+    ratio: "portrait", bgType: "design", bgValue: "snow", frame: "rounded",
+    font: "playfair", titleColor: "#ffffff",
+    title: "Merry Christmas", message: "May your holidays be merry and bright.",
+  },
+  {
+    id: "christmas-red", name: "Christmas Red Classic", occasion: "Christmas",
+    ratio: "square", bgType: "gradient", bgValue: "festive", frame: "rounded",
+    font: "poppins", titleColor: "#fef3c7",
+    title: "Merry Christmas", message: "Warm wishes for a happy and peaceful Christmas.",
+  },
+  {
+    id: "newyear-fireworks", name: "New Year Gold Fireworks", occasion: "New Year",
+    ratio: "story", bgType: "design", bgValue: "fireworks", frame: "rounded",
+    font: "playfair", titleColor: "#fde68a",
+    title: "Happy New Year 2027", message: "A new year, new dreams, and a fresh start for you.",
+  },
+  {
+    id: "newyear-midnight", name: "New Year Midnight Gold", occasion: "New Year",
+    ratio: "portrait", bgType: "gradient", bgValue: "newyear", frame: "rounded",
+    font: "montserrat", titleColor: "#fde68a",
+    title: "Happy New Year 2027", message: "Cheers to a bright year full of good news.",
+  },
+  {
+    id: "halloween-pumpkin", name: "Halloween Pumpkin Night", occasion: "Halloween",
+    ratio: "portrait", bgType: "design", bgValue: "pumpkin", frame: "rounded",
+    font: "poppins", titleColor: "#fdba74",
+    title: "Happy Halloween", message: "Trick or treat, and a night full of fun.",
+  },
+  {
+    id: "halloween-moon", name: "Halloween Spooky Moon", occasion: "Halloween",
+    ratio: "story", bgType: "design", bgValue: "spooky", frame: "rounded",
+    font: "playfair", titleColor: "#fef3c7",
+    title: "Happy Halloween", message: "Have a spooky, safe and happy Halloween night.",
   },
   {
     id: "blank-elegant", name: "Blank Elegant", occasion: "Any occasion",
@@ -414,6 +465,85 @@ function paintDesign(ctx: CanvasRenderingContext2D, id: string, W: number, H: nu
     v.addColorStop(0, "rgba(0,0,0,0)");
     v.addColorStop(1, "rgba(2,6,23,0.45)");
     ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+    return;
+  }
+  if (id === "snow") {
+    diag("#064e3b", "#022c22");
+    for (let i = 0; i < 130; i++) {
+      ctx.globalAlpha = 0.25 + rnd() * 0.6;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(rnd() * W, rnd() * H, 2 + rnd() * 5, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    for (let i = 0; i < 40; i++) {
+      drawStar(ctx, rnd() * W, rnd() * H, 4 + rnd() * 9, "#fde68a", 0.35 + rnd() * 0.5);
+    }
+    return;
+  }
+  if (id === "fireworks") {
+    diag("#0f172a", "#1e293b");
+    const cols = ["#fde68a", "#facc15", "#fb923c", "#ffffff"];
+    for (let k = 0; k < 8; k++) {
+      const cx = W * (0.12 + rnd() * 0.76), cy = H * (0.08 + rnd() * 0.45);
+      for (let a = 0; a < 22; a++) {
+        const ang = (a / 22) * Math.PI * 2, len = W * (0.04 + rnd() * 0.05);
+        ctx.strokeStyle = cols[k % cols.length]; ctx.globalAlpha = 0.7; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ang) * len, cy + Math.sin(ang) * len); ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+    for (let i = 0; i < 50; i++) {
+      drawStar(ctx, rnd() * W, rnd() * H, 3 + rnd() * 6, "#fde68a", 0.3 + rnd() * 0.5);
+    }
+    return;
+  }
+  if (id === "goldtree") {
+    diag("#064e3b", "#022c22");
+    for (let i = 0; i < 80; i++) {
+      ctx.globalAlpha = 0.25 + rnd() * 0.5;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(rnd() * W, rnd() * H, 2 + rnd() * 4, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    const tx = W * 0.78, ty = H * 0.62;
+    ctx.fillStyle = "#14532d";
+    for (let k = 0; k < 3; k++) {
+      const wdt = W * (0.22 - k * 0.05), top = ty - k * H * 0.14;
+      ctx.beginPath();
+      ctx.moveTo(tx, top - H * 0.16); ctx.lineTo(tx - wdt, top); ctx.lineTo(tx + wdt, top); ctx.closePath(); ctx.fill();
+    }
+    ctx.fillStyle = "#78350f";
+    ctx.fillRect(tx - W * 0.02, ty, W * 0.04, H * 0.06);
+    for (let i = 0; i < 30; i++) {
+      drawStar(ctx, tx + (rnd() - 0.5) * W * 0.3, ty - rnd() * H * 0.4, 3 + rnd() * 7, "#fde68a", 0.5 + rnd() * 0.5);
+    }
+    return;
+  }
+  if (id === "pumpkin") {
+    diag("#581c87", "#7c2d12");
+    for (let i = 0; i < 60; i++) {
+      drawStar(ctx, rnd() * W, rnd() * H, 3 + rnd() * 7, "#ffffff", 0.25 + rnd() * 0.5);
+    }
+    const px = W * 0.78, py = H * 0.20, pr = W * 0.14;
+    ctx.fillStyle = "#ea580c";
+    ctx.beginPath(); ctx.ellipse(px, py, pr, pr * 0.85, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f97316";
+    ctx.beginPath(); ctx.ellipse(px - pr * 0.5, py, pr * 0.5, pr * 0.7, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(px + pr * 0.5, py, pr * 0.5, pr * 0.7, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#16a34a";
+    ctx.fillRect(px - W * 0.015, py - pr * 1.05, W * 0.03, H * 0.05);
+    return;
+  }
+  if (id === "spooky") {
+    diag("#2e1065", "#0f172a");
+    for (let i = 0; i < 90; i++) {
+      drawStar(ctx, rnd() * W, rnd() * H, 3 + rnd() * 8, rnd() > 0.4 ? "#ffffff" : "#fdba74", 0.3 + rnd() * 0.6);
+    }
+    const mx = W * 0.8, my = H * 0.13, mr = W * 0.075;
+    ctx.fillStyle = "#fef3c7";
+    ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#2e1065";
+    ctx.beginPath(); ctx.arc(mx + mr * 0.45, my - mr * 0.2, mr * 0.85, 0, Math.PI * 2); ctx.fill();
     return;
   }
   // waves
@@ -817,6 +947,13 @@ export default function PhotoEditor() {
     let y = startY;
     if (title.trim()) {
       y += drawBlock(title, tSize, font.weight, font.family, y, tSize * 1.16) + mSize * 0.7;
+    }
+    if (title.trim() && message.trim()) {
+      ctx.save();
+      ctx.globalAlpha = 0.85;
+      ctx.fillStyle = textColor;
+      ctx.fillRect(W / 2 - W * 0.09, y - mSize * 0.45, W * 0.18, Math.max(3, W * 0.003));
+      ctx.restore();
     }
     if (message.trim()) {
       drawBlock(message, mSize, 500, "Poppins", y, mSize * 1.3);
