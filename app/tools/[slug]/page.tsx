@@ -16,7 +16,6 @@ import { CONTENT } from "@/lib/content";
 import { FORMAT_LABEL } from "@/lib/image";
 import { SITE_URL, SITE_NAME, CONTENT_UPDATED } from "@/lib/site";
 
-export const dynamicParams = false;
 export const generateStaticParams = () => TOOLS.map((t) => ({ slug: t.slug }));
 
 type Params = Promise<{ slug: string }> | { slug: string };
