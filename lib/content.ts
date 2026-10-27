@@ -1483,77 +1483,118 @@ export const CONTENT: Record<string, ToolContent> = {
     seeAlso: [{"label": "JPG to PDF", "href": "/tools/jpg-to-pdf"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}],
   },
   "wish-card-maker": {
-    title: "Birthday & Anniversary Card Maker with Name and Photo",
+    title: "Wish Card Maker with Name and Photo: Birthday, Christmas, New Year Cards",
     description:
-      "Make birthday and anniversary cards with a name and photo. Ready templates, background remover, filters and text. Free, no watermark, no sign-up.",
-    h1: "Wish Card Maker: Birthday & Anniversary Cards with Name and Photo",
+      "Make beautiful birthday, anniversary, Christmas, New Year and Halloween cards with name and photo. Free, no watermark, no sign-up, ready for WhatsApp.",
+    h1: "Wish Card Maker: Birthday, Anniversary, Christmas, New Year and Halloween Cards with Name and Photo",
     intro: [
-      "A wish means more when it carries a name and a face. This free card maker lets you turn any photo into a beautiful birthday or anniversary card in under a minute — pick a ready template, add the photo, write the name and message, and download a high-quality card that is ready to share.",
-      "Everything runs inside your browser. Your photo is never uploaded to a server, there is no sign-up, and the finished card has no watermark.",
+      "A wish means more when it carries a name and a face. This free card maker lets you pick a beautiful card, add a photo, write a name and a message, and download a high-quality card in under a minute. You do not need design skills, an app, an account, or a payment. You just choose a card that looks right, make it yours, and share it.",
+      "Everything runs inside your browser. Your photo is never uploaded to a server, there is no sign-up, and the finished card has no watermark. That is why people use it for birthdays, anniversaries, Christmas, New Year, Halloween, Good Morning wishes, Mothers Day, thank-you notes, and simple messages to someone they miss.",
     ],
     steps: [
-      "Choose a template (Birthday or Anniversary) and a card size — Square, Portrait or Story.",
-      "Add your photo, then crop it as a full card, a rounded frame or a circle, and drag it into place.",
-      "Design the background: remove the photo background in one click, then pick a colour, a gradient, a ready design or your own photo.",
-      "Beautify the photo with a filter and the brightness, contrast and colour sliders.",
-      "Write the name and your message, choose a font and text style, then download the card as PNG or JPG.",
+      "Choose a card image from the gallery: Birthday, Anniversary, Christmas, New Year, Halloween, Good Morning, Good Night, Love, Mothers Day, and more. Click the image and it loads in the editor at once.",
+      "Pick a card size: Square (1:1) for posts, Portrait (4:5) for feeds, or Story (9:16) for WhatsApp Status and Instagram Stories.",
+      "Add your photo, then crop it as a full card, a rounded frame, or a circle, and drag it into place. Remove the photo background in one click if you want a clean cut-out.",
+      "Write the name and your message, choose a font and a text style, and check the live preview. The name should be big, clear, and easy to read at a glance.",
+      "Download the card as PNG for the sharpest result, or JPG for a smaller file, and share it on WhatsApp, Facebook, or Instagram.",
     ],
     why: [
-      "Personal: a card with the person's own photo and name feels made for them — because it is.",
-      "Ready templates: no design skills needed; the layout, colours and fonts are already matched.",
-      "Private by design: photos stay on your device; nothing is uploaded or stored.",
-      "Free with no watermark and no account — make as many cards as you like.",
-      "Made for sharing: sizes for WhatsApp, Instagram posts and stories are built in.",
+      "Beautiful card images first: you see the design before you edit it, so you know exactly what you are making. Click a card, and it is yours to edit.",
+      "Personal: a card with the persons own photo and name feels made for them, because it is. A plain forwarded image can never do that.",
+      "Every occasion in one place: birthday, anniversary, Christmas, New Year 2027, Halloween, Good Morning, Good Night, Love, Thank You, Congratulations, Mothers Day, and Friendship.",
+      "Private by design: photos stay on your device. Nothing is uploaded or stored, and there is no account to create.",
+      "Free with no watermark and no account, made for sharing on WhatsApp, Instagram, and Facebook in the right sizes.",
     ],
     guide: [
       {
-        heading: "Making a birthday card with a name and photo",
+        heading: "How to make a birthday card with name and photo in under a minute",
         paragraphs: [
-          "Start with a clear photo where the face is well lit and not too small in the frame — it is the heart of the card. Pick a birthday template, drop the photo in, and choose the frame shape: the circle frame suits a single smiling face, while the rounded frame works well for group photos and family pictures.",
-          "Then write the name exactly as the person likes it, and keep the message short and warm. One or two honest lines beat a long copied poem. If you are making the card for a child, the bright confetti design with a bold font is a good match; for a parent or a colleague, the golden bokeh design with the elegant serif font feels more grown-up.",
+          "Start with a clear photo where the face is well lit and not too small in the frame. A birthday card works best when the person is easy to recognise at first glance, so avoid dark, blurry, or distant photos. Pick a birthday card from the gallery, drop the photo in, and choose the frame shape. The circle frame suits a single smiling face, while the rounded frame works well for group photos and family pictures. The full-card frame is best when the photo itself is already beautiful and you want it to fill the whole card.",
+          "Then write the name exactly as the person likes it, and keep the message short and warm. One or two honest lines beat a long copied poem every time. If you are making the card for a child, a bright confetti card with a bold font is a good match. For a parent, a teacher, or a colleague, a golden card with an elegant serif font feels more grown-up. Check the preview on your phone before you download it, because a card that looks good on a large screen can still have text that is too small on a phone. When the name is clear, the photo is bright, and the message is honest, the card is ready to share.",
         ],
       },
       {
-        heading: "Removing and replacing a photo background",
+        heading: "Anniversary cards that feel personal, not copied",
         paragraphs: [
-          "A busy background can spoil an otherwise lovely photo. The Remove photo background button separates the person from the background right inside your browser — the first time you use it, a small model downloads once, and after that it works on the device itself. Your photo is not sent anywhere for this; the processing happens locally.",
-          "Once the background is removed you can place the person on any colour, gradient or ready design, or keep it transparent and download a PNG. Automatic removal works best on photos where the person stands out clearly from what is behind them; very detailed edges such as loose hair may not come out perfectly, and for those photos the blurred-photo background is a forgiving and attractive alternative.",
+          "An anniversary card should sound like it came from you, not from a website. Start with a photo from a real moment: a wedding photo, a family gathering, or a quiet moment together. That photo does more work than any fancy background. Choose a hearts or royal card, place the photo where the faces are not covered by text, and write the number of years only if you are sure of it. A wrong year on an anniversary card is the one mistake people always notice.",
+          "Write one line about something specific, such as a trip you took together, a hard year you got through, or a small habit that still makes you smile. Specific details are what make a card feel personal. Keep the rest simple. A long message on a small card is hard to read, especially on WhatsApp. One warm line, the names, and a short closing are enough. If you are making the card for parents or an older couple, use a larger font and a calm colour, so the card is easy to read without glasses.",
         ],
       },
       {
-        heading: "Choosing the right card size",
+        heading: "Christmas cards: Merry Christmas with name, tree, snow and gold",
         paragraphs: [
-          "Square (1:1) is the safe all-rounder for WhatsApp and Facebook posts. Portrait (4:5) fills more of the phone screen in Instagram and Facebook feeds, so it gets noticed more. Story (9:16) is made for WhatsApp Status and Instagram Stories, where it is shown full-screen for a day — a birthday story card with the person's photo is a small surprise that people remember.",
-          "Download PNG when you want the sharpest result, especially for cards with a transparent background. Choose JPG when you need a smaller file that sends quickly on a slow connection.",
+          "Christmas cards work best when they look warm and calm, not loud. A deep green background with gold text, a tree, and soft snow gives the classic Christmas feeling without shouting. Pick a Christmas card from the gallery, add a family photo if you have one, or leave the card without a photo and let the design speak. The title should simply say Merry Christmas, and the name should be the biggest, cleanest element on the card, because that is what the person receiving it looks for first.",
+          "For a Christmas card, avoid filling every corner with decorations. A tree on one side, a few gold ornaments, and snow in the background are enough. Too many colours and too much text make the card look busy and cheap. Use the Story size for a WhatsApp Status on Christmas morning, and the Square or Portrait size for a post or a message. Send the card early in the day, because Christmas wishes sent first are the ones people remember and reply to. If you are making cards for many people, keep the design the same and change only the name, so every person still feels the card was made for them.",
+        ],
+      },
+      {
+        heading: "New Year 2027 cards: fireworks, black and gold, and a fresh start",
+        paragraphs: [
+          "New Year cards should feel hopeful and a little grand. Black and gold with fireworks is the classic New Year look for a reason: it looks premium, it reads clearly on a phone, and it suits both friends and formal contacts. Pick a New Year card, write Happy New Year 2027 in a large, clean font, and keep the message about the year ahead. A good New Year message is short, positive, and forward-looking, such as wishing health, steady work, and good news in the new year.",
+          "The Story size is the best choice for New Year night, because it fills the whole phone screen on WhatsApp Status and Instagram Stories. The Square size is better for a post that stays on your profile after the night is over. Do not write the wrong year, and do not copy a long generic poem that sounds like it was written for everyone. One honest line, the persons name, and your name at the end will always beat a long message that nobody reads to the end. If you are sending a New Year card to a boss, a teacher, or a client, keep the design formal and the message respectful, with no jokes that could be misunderstood.",
+        ],
+      },
+      {
+        heading: "Halloween, Good Morning, Mothers Day and other occasions",
+        paragraphs: [
+          "Halloween cards should be fun, not scary for children. A purple and orange card with a pumpkin and a moon is enough to say Halloween at a glance. Keep the message playful, such as wishing a fun night, and use the card for a party invitation or a simple greeting. For adults, a spooky moon card with a short message works well, but avoid anything that looks violent or frightening, especially if the card will be shared in a family group.",
+          "Good Morning cards are different: they are sent every day, so they should be bright, calm, and easy to read in two seconds. A sun, a warm colour, and one encouraging line are enough. Mothers Day cards should be soft and emotional, with flowers and a message about care and thanks, not a joke. Thank-you cards, congratulations cards, and cards for someone you miss all follow the same rule: one clear photo, one honest line, and a design that matches the feeling. When the design matches the occasion, the card does half the work for you.",
+        ],
+      },
+      {
+        heading: "Choosing the photo, background and size for WhatsApp, Instagram and Facebook",
+        paragraphs: [
+          "The photo is the most important part of any card. Use a photo where the face is large, in focus, and well lit. Small, distant faces look lost on a card, and dark photos look dull even on a beautiful design. If the background behind the person is busy, use the background remover to cut the person out, then place them on a colour, a gradient, or a ready design. The blurred-photo background is a forgiving choice when the edges of a photo are not perfect, because it hides small imperfections while keeping the person clear.",
+          "Size matters more than most people think. Square (1:1) is the safe all-rounder for WhatsApp and Facebook posts. Portrait (4:5) fills more of the phone screen in Instagram and Facebook feeds, so it gets noticed more. Story (9:16) is made for WhatsApp Status and Instagram Stories, where it is shown full-screen for a day. A birthday story card with the persons photo is a small surprise that people remember. Download PNG when you want the sharpest result, especially for cards with a transparent background. Choose JPG when you need a smaller file that sends quickly on a slow connection.",
+        ],
+      },
+      {
+        heading: "Common mistakes that make a card look cheap, and how to fix them",
+        paragraphs: [
+          "The most common mistake is too much text. A card is not a letter. If the message covers the photo, or the font is so small that nobody can read it on a phone, the card fails even if the design is beautiful. Fix it by writing less: a name, one warm line, and your name at the end is enough. The second mistake is a colour clash, such as light yellow text on a light background, or a busy photo behind the words. Fix it by matching light text to dark designs, dark text to pastel designs, and turning on the text outline when the photo behind the words is busy.",
+          "The third mistake is using a low-quality photo, or stretching a small photo until it looks blurry. Always start with the clearest photo you have, and do not zoom in so far that the face breaks apart. The fourth mistake is sending the card in the wrong size, so WhatsApp crops the name or the photo. Always check the preview in the size you will actually share, and download again if anything is cut off. A card that is clean, clear, and honest will always look more expensive than a busy card with ten decorations and a long copied message.",
+        ],
+      },
+      {
+        heading: "Sharing a card so people actually open it and use it",
+        paragraphs: [
+          "A beautiful card that nobody opens is wasted work. Send the card as an image, not as a document or a link, because an image shows at once in WhatsApp and people tap it without thinking. Write one short line with the card, such as Happy Birthday, with your name, instead of sending the image alone with no words. People reply more when there is a simple greeting attached to the image, and the card feels like a real message rather than a forwarded file.",
+          "Timing matters too. A birthday card sent at midnight or early in the morning feels special, because it is often the first wish the person sees. A Christmas or New Year card sent a day early is better than one sent late, when everyone is already busy. If you are posting a card on Facebook or Instagram, add the persons name in the caption as well, so friends can find and share it. A card that is easy to open, easy to read, and sent at the right time is the card that gets saved, shared, and remembered.",
         ],
       },
     ],
     tips: [
-      "Use a photo where the face is large and in focus — small, distant faces look lost on a card.",
+      "Use a photo where the face is large and in focus. Small, distant faces look lost on a card.",
       "Match the text colour to the background: light text on dark designs, dark text on pastel ones. Turn on the text outline when the photo behind the words is busy.",
       "For a cleaner card, write less: a name, one warm line, and your name at the end is enough.",
-      "Make the card a day early and post it in the morning — birthday wishes sent first are the ones that get replies.",
+      "Click the card image you like first, then edit only the name and the photo. That keeps the design beautiful and the work fast.",
+      "Make the card a day early and post it in the morning. Birthday and festival wishes sent first are the ones that get replies.",
+      "Check the preview on your phone before downloading, especially for Story cards, so no name or photo is cut off.",
     ],
     faq: [
       [
         "Does the card maker add a watermark?",
-        "No. Cards you download here never carry a watermark or a logo — the design you make is the design you get, in full HD quality.",
+        "No. Cards you download here never carry a watermark or a logo. The design you make is the design you get, in full quality, and you can share it anywhere without any branding on the card itself.",
+      ],
+      [
+        "Can I make Christmas and New Year cards with a name?",
+        "Yes. Choose a Christmas or New Year card from the gallery, click it, and edit the name and the message. The Christmas cards use deep green, red, snow, and gold, while the New Year cards use black, gold, and fireworks, so each festival looks right at a glance.",
       ],
       [
         "Can I remove the background of my photo?",
-        "Yes. Open the Background section and click Remove photo background. The person is separated from the background on your own device, then you can place them on a colour, a gradient, a ready design or another photo. The first use downloads a small model once.",
+        "Yes. Open the Background section and click Remove photo background. The person is separated from the background on your own device, then you can place them on a colour, a gradient, a ready design, or another photo. The first use downloads a small model once.",
       ],
       [
         "Which card size should I choose for WhatsApp?",
-        "For a WhatsApp message or Facebook post, Square (1:1) or Portrait (4:5) both work well. For a WhatsApp Status, choose Story (9:16) so the card fills the whole screen.",
+        "For a WhatsApp message or Facebook post, Square (1:1) or Portrait (4:5) both work well. For a WhatsApp Status, choose Story (9:16) so the card fills the whole screen. Always check the preview in that size before downloading.",
       ],
       [
         "Can I put my own photo as the card background?",
-        "Yes. In the Background section choose My photo and pick any picture — a place you visited together, a pattern, or an old group photo — then place the main photo on top of it.",
+        "Yes. In the Background section choose My photo and pick any picture, such as a place you visited together, a pattern, or an old group photo, then place the main photo on top of it. Keep the background simple so the name and message stay easy to read.",
       ],
       [
         "Can I make cards for occasions other than birthdays and anniversaries?",
-        "Yes. Choose the Blank Elegant template (or any template) and write your own title and message — thank-you cards, congratulations, good-morning wishes and simple quotes all work the same way.",
+        "Yes. The gallery now includes Christmas, New Year, Halloween, Good Morning, Good Night, Love, Thank You, Congratulations, Mothers Day, and Friendship. Choose any card, change the title and message, and it works for that occasion too.",
       ],
     ],
     related: ["passport-photo-maker", "image-resizer", "image-compressor"],

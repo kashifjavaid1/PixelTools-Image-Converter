@@ -243,6 +243,30 @@ const TEMPLATES: Template[] = [
   },
 ];
 
+const TEMPLATE_PREVIEWS: Record<string, { bg: string; emoji: string; dark: boolean }> = {
+  "birthday-confetti": { bg: "linear-gradient(135deg,#7c3aed,#db2777)", emoji: "🎉", dark: false },
+  "birthday-bokeh": { bg: "linear-gradient(135deg,#1e1b4b,#581c87)", emoji: "✨", dark: false },
+  "birthday-pastel": { bg: "linear-gradient(135deg,#fcd34d,#fb923c)", emoji: "🎂", dark: true },
+  "anniversary-hearts": { bg: "linear-gradient(135deg,#7f1d1d,#be123c)", emoji: "❤️", dark: false },
+  "anniversary-royal": { bg: "linear-gradient(135deg,#312e81,#6d28d9)", emoji: "👑", dark: false },
+  "good-morning": { bg: "linear-gradient(135deg,#fde68a,#fda4af)", emoji: "☀️", dark: true },
+  "good-night": { bg: "linear-gradient(135deg,#0b1026,#1e3a8a)", emoji: "🌙", dark: false },
+  "love-you": { bg: "linear-gradient(135deg,#7f1d1d,#be123c)", emoji: "💖", dark: false },
+  "missing-you": { bg: "linear-gradient(135deg,#475569,#1e293b)", emoji: "🌧️", dark: false },
+  "thank-you": { bg: "linear-gradient(135deg,#fbcfe8,#fda4af)", emoji: "🌸", dark: true },
+  "congrats": { bg: "linear-gradient(135deg,#7dd3fc,#e0f2fe)", emoji: "🎈", dark: true },
+  "mothers-day": { bg: "linear-gradient(135deg,#fff1f2,#fbcfe8)", emoji: "🌹", dark: true },
+  "best-friends": { bg: "linear-gradient(135deg,#fcd34d,#fb923c)", emoji: "🤝", dark: true },
+  "christmas-gold": { bg: "linear-gradient(135deg,#064e3b,#022c22)", emoji: "🎄", dark: false },
+  "christmas-snow": { bg: "linear-gradient(135deg,#064e3b,#0f766e)", emoji: "❄️", dark: false },
+  "christmas-red": { bg: "linear-gradient(135deg,#7f1d1d,#dc2626)", emoji: "🎅", dark: false },
+  "newyear-fireworks": { bg: "linear-gradient(135deg,#0f172a,#78350f)", emoji: "🎆", dark: false },
+  "newyear-midnight": { bg: "linear-gradient(135deg,#0f172a,#78350f)", emoji: "🥂", dark: false },
+  "halloween-pumpkin": { bg: "linear-gradient(135deg,#581c87,#7c2d12)", emoji: "🎃", dark: false },
+  "halloween-moon": { bg: "linear-gradient(135deg,#2e1065,#0f172a)", emoji: "👻", dark: false },
+  "blank-elegant": { bg: "linear-gradient(135deg,#ffffff,#e2e8f0)", emoji: "✏️", dark: true },
+};
+
 /* --------------------------------------------------------------- helpers */
 
 /** Small deterministic random generator so designs look the same on every redraw. */
@@ -514,6 +538,11 @@ function paintDesign(ctx: CanvasRenderingContext2D, id: string, W: number, H: nu
     }
     ctx.fillStyle = "#78350f";
     ctx.fillRect(tx - W * 0.02, ty, W * 0.04, H * 0.06);
+    const orn = ["#fde68a", "#ef4444", "#ffffff", "#facc15"];
+    for (let i = 0; i < 14; i++) {
+      ctx.fillStyle = orn[i % orn.length];
+      ctx.beginPath(); ctx.arc(tx + (rnd() - 0.5) * W * 0.26, ty - rnd() * H * 0.42, W * 0.012 + rnd() * W * 0.01, 0, Math.PI * 2); ctx.fill();
+    }
     for (let i = 0; i < 30; i++) {
       drawStar(ctx, tx + (rnd() - 0.5) * W * 0.3, ty - rnd() * H * 0.4, 3 + rnd() * 7, "#fde68a", 0.5 + rnd() * 0.5);
     }
@@ -1112,17 +1141,22 @@ export default function PhotoEditor() {
               </div>
             </div>
             <div className="grid grid-cols-2 gap-2">
-              {TEMPLATES.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => applyTemplate(t)}
-                  className="rounded-xl bg-slate-700/70 px-3 py-2.5 text-left transition hover:bg-slate-700 ring-1 ring-slate-600/60"
-                >
-                  <span className="block text-xs font-bold text-white">{t.name}</span>
-                  <span className="mt-0.5 block text-[11px] text-cyan-300">{t.occasion}</span>
-                </button>
-              ))}
+              {TEMPLATES.map((t) => {
+                const pv = TEMPLATE_PREVIEWS[t.id] ?? { bg: "linear-gradient(135deg,#334155,#0f172a)", emoji: "🎁", dark: false };
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => applyTemplate(t)}
+                    style={{ background: pv.bg }}
+                    className="overflow-hidden rounded-xl px-3 py-3 text-left transition hover:brightness-110 hover:scale-[1.02] ring-1 ring-white/20"
+                  >
+                    <span className="block text-2xl leading-none">{pv.emoji}</span>
+                    <span className={`mt-2 block text-xs font-bold leading-tight ${pv.dark ? "text-slate-900" : "text-white"}`}>{t.name}</span>
+                    <span className={`mt-0.5 block text-[11px] ${pv.dark ? "text-slate-700" : "text-white/80"}`}>{t.occasion}</span>
+                  </button>
+                );
+              })}
             </div>
           </Section>
 
