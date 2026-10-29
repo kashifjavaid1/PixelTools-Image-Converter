@@ -295,6 +295,10 @@ export default function GuidePage() {
         </Link>
         <p className="mt-4 text-sm text-white/90">
           Also see{" "}
+          <Link href="/guides/how-to-take-a-cnic-photo" className="font-semibold text-white">
+            How to Take a CNIC Photo That NADRA Accepts
+          </Link>
+          ,{" "}
           <Link href="/guides/passport-photo-size-pakistan" className="font-semibold text-white">
             Passport Photo Size in Pakistan
           </Link>{" "}

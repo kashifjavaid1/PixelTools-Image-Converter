@@ -100,6 +100,15 @@ export const GUIDES: Guide[] = [
       "CNIC forms ask for a 35x45mm photo. This guide shows the exact CNIC photo size and how to make one online free without login.",
   },
   {
+    slug: "how-to-take-a-cnic-photo",
+    title: "How to Take a CNIC Photo That NADRA Accepts",
+    description:
+      "Take a CNIC photo at home that NADRA accepts first time: plain background, right light, correct 35x45mm size and the mistakes that cause online rejection.",
+    h1: "How to Take a CNIC Photo That NADRA Accepts",
+    intro:
+      "A CNIC photo taken at home can pass NADRA checks the first time — if the light, background and crop are right. This guide shows how, step by step.",
+  },
+  {
     slug: "us-visa-photo-size",
     title: "US Visa Photo Size: 2x2 Inch (51x51mm) Guide",
     description:
