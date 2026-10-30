@@ -32,18 +32,23 @@ export interface TargetResult { blob: Blob; width: number; height: number; reach
 
 /**
  * Compress an image to a JPG that is at most `targetBytes` ("compress to 50 KB").
- * 1. Try high quality at the original size.
+ * 1. Try the highest quality at the original size.
  * 2. If too big, binary-search the JPG quality for the best result under the target.
- * 3. If even the lowest quality is too big, shrink the picture a little and repeat.
- * `reached` is false only when the target is impossible (we then return the smallest we made).
+ * 3. If the quality that fits drops below a healthy floor, shrink the picture a
+ *    little and search again — a smaller photo at good quality looks far better
+ *    than a huge photo crushed at the lowest quality.
+ * 4. Keep shrinking until the file fits. `reached` is false only when the target
+ *    is physically impossible (we then return the smallest we made).
  */
 export async function renderToTarget(file: File, targetBytes: number): Promise<TargetResult> {
   const bmp = await createImageBitmap(file);
   try {
     const MIN_Q = 0.05, MAX_Q = 0.95;
+    const QUALITY_FLOOR = 0.6;
     let scale = 1;
     let smallest: TargetResult | null = null;
-    for (let attempt = 0; attempt < 10; attempt++) {
+    let bestFit: TargetResult | null = null;
+    for (let attempt = 0; attempt < 30; attempt++) {
       const w = Math.max(1, Math.round(bmp.width * scale));
       const h = Math.max(1, Math.round(bmp.height * scale));
       const c = document.createElement("canvas"); c.width = w; c.height = h;
@@ -63,17 +68,19 @@ export async function renderToTarget(file: File, targetBytes: number): Promise<T
       const bottom = await encode(MIN_Q);
       if (!smallest || bottom.size < smallest.blob.size) smallest = { blob: bottom, width: w, height: h, reached: false };
       if (bottom.size <= targetBytes) {
-        let lo = MIN_Q, hi = MAX_Q, best = bottom;
+        let lo = MIN_Q, hi = MAX_Q, best = bottom, bestQ = MIN_Q;
         for (let i = 0; i < 7; i++) {
           const mid = (lo + hi) / 2;
           const b = await encode(mid);
-          if (b.size <= targetBytes) { best = b; lo = mid; } else { hi = mid; }
+          if (b.size <= targetBytes) { best = b; bestQ = mid; lo = mid; } else { hi = mid; }
         }
-        return { blob: best, width: w, height: h, reached: true };
+        if (bestQ >= QUALITY_FLOOR) return { blob: best, width: w, height: h, reached: true };
+        if (!bestFit) bestFit = { blob: best, width: w, height: h, reached: true };
       }
-      scale *= 0.8;
+      if (w <= 80 || h <= 80) break;
+      scale *= 0.85;
     }
-    return smallest!;
+    return bestFit ?? smallest!;
   } finally {
     bmp.close();
   }
