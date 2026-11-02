@@ -65,12 +65,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "how-to-compress-image-without-losing-quality",
-    title: "How to Compress an Image Without Losing Quality",
+    title: "Compress Image to 50KB Without Losing Quality: Pakistan Guide",
     description:
-      "Compress an image without losing visible quality. Learn the right quality setting, when to resize first, and when to stop.",
-    h1: "How to Compress an Image Without Losing Quality",
+      "Compress any image to 50KB without losing visible quality. The right order, gentle settings for photos and documents, and the mistakes that ruin sharpness.",
+    h1: "Compress Image to 50KB Without Losing Quality: Pakistan Guide",
     intro:
-      "Compress image is the most common search on this site — but most people compress too much. This guide shows how to keep quality while shrinking size.",
+      "A form throws your photo back for being too large and the quick fix ruins its quality. This guide shows how to reach the limit and stay sharp.",
   },
   {
     slug: "webp-to-jxl-what-is-jxl-should-you-use-it",
