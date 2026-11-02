@@ -74,10 +74,10 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "webp-to-jxl-what-is-jxl-should-you-use-it",
-    title: "WebP to JXL: What Is JXL and Should You Use It?",
+    title: "WebP to JXL in Pakistan: Should You Convert or Wait?",
     description:
       "WebP to JXL explained: what JPEG XL is, why most apps do not support it yet, and why WebP to JPG is still the safe choice today.",
-    h1: "WebP to JXL: What Is JXL and Should You Use It?",
+    h1: "WebP to JXL in Pakistan: Should You Convert or Wait?",
     intro:
       "People search for WebP to JXL — but JXL is not yet supported by most apps. This guide explains when JXL matters and what to use instead today.",
   },
