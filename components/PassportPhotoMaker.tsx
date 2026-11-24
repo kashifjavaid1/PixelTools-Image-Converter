@@ -36,6 +36,34 @@ function defaultBox(imgW: number, imgH: number, tw: number, th: number): CropBox
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
+// Draw the crop region of `img` onto `ctx` at the target size with the best
+// resampling quality. For big downscales (> 2x) the image is first reduced
+// to ~2x the target size on a temporary canvas and then drawn to the target
+// size — one-step resampling of a 4000 px phone photo to 413x531 is visibly
+// softer, even with "high" smoothing.
+function drawSharp(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  sx: number, sy: number, sw: number, sh: number,
+  dx: number, dy: number, dw: number, dh: number
+) {
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  const ratio = Math.max(sw / dw, sh / dh);
+  if (ratio <= 2) {
+    ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+    return;
+  }
+  const mid = document.createElement("canvas");
+  mid.width = Math.round(dw * 2);
+  mid.height = Math.round(dh * 2);
+  const mctx = mid.getContext("2d")!;
+  mctx.imageSmoothingEnabled = true;
+  mctx.imageSmoothingQuality = "high";
+  mctx.drawImage(img, sx, sy, sw, sh, 0, 0, mid.width, mid.height);
+  ctx.drawImage(mid, 0, 0, mid.width, mid.height, dx, dy, dw, dh);
+}
+
 export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: string }) {
   const [file, setFile] = useState<File | null>(null);
   const [src, setSrc] = useState("");
@@ -51,6 +79,9 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
   const [sheetUrl, setSheetUrl] = useState("");
   const [outSize, setOutSize] = useState(0);
   const [err, setErr] = useState("");
+  // True when the crop region is smaller than the target size, so the
+  // photo is stretched to fit and the result may look blurry.
+  const [smallPhoto, setSmallPhoto] = useState(false);
   const [drag, setDrag] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -86,6 +117,7 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
     });
     setOutSize(0);
     setPreviewOpen(false);
+    setSmallPhoto(false);
   }
 
   function onCropPointerDown(e: React.PointerEvent, mode: "move" | "resize") {
@@ -131,6 +163,7 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
     if (!f.type.startsWith("image/")) return setErr("Please choose an image file.");
     if (f.size > 25 * 1024 * 1024) return setErr("File is too large. Please choose an image up to 25 MB.");
     setErr("");
+    setSmallPhoto(false);
     setBox(null);
     setFile(f);
     setOutUrl((o) => {
@@ -162,6 +195,7 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
     setDim({ w: 0, h: 0 });
     setOutSize(0);
     setErr("");
+    setSmallPhoto(false);
     setPreviewOpen(false);
     setSrc((o) => {
       if (o) URL.revokeObjectURL(o);
@@ -187,9 +221,13 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
     // White background
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, size.w, size.h);
-    // Crop box region, stretched to the exact target size.
+    // Crop box region, drawn to the exact target size with high-quality
+    // resampling (two-step downscale for large reductions).
     const b = displayBox;
-    ctx.drawImage(img, b.x * img.width, b.y * img.height, b.w * img.width, b.h * img.height, 0, 0, size.w, size.h);
+    // Warn when the crop is smaller than the target: the photo is being
+    // stretched to fit, so the result may look blurry.
+    setSmallPhoto(b.w * img.width < size.w || b.h * img.height < size.h);
+    drawSharp(ctx, img, b.x * img.width, b.y * img.height, b.w * img.width, b.h * img.height, 0, 0, size.w, size.h);
     canvas.toBlob((b) => {
       if (!b) return;
       setOutUrl((o) => {
@@ -235,7 +273,7 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
         ctx.clip();
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(cx, cy, size.w, size.h);
-        ctx.drawImage(img, sx, sy, sw, sh, cx, cy, size.w, size.h);
+        drawSharp(ctx, img, sx, sy, sw, sh, cx, cy, size.w, size.h);
         ctx.restore();
         ctx.strokeStyle = "#cbd5e1";
         ctx.strokeRect(cx, cy, size.w, size.h);
@@ -532,6 +570,17 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
             </p>
           </div>
         </div>
+      )}
+
+      {smallPhoto && outUrl && (
+        <p
+          role="alert"
+          className="mt-6 rounded-2xl bg-amber-50 p-4 text-sm font-semibold text-amber-800 ring-1 ring-inset ring-amber-500/30"
+        >
+          ⚠ This photo is smaller than the {size.w} × {size.h} px size, so it was
+          stretched to fit — the result may look blurry. For a sharp photo, use a
+          larger, clearer original.
+        </p>
       )}
 
       {err && (

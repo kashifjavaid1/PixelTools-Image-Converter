@@ -26,6 +26,9 @@ export default function CnicPhotocopyMaker() {
   const [sheetUrl, setSheetUrl] = useState("");
   const [sheetSize, setSheetSize] = useState(0);
   const [err, setErr] = useState("");
+  // True when a photo is smaller than the 1011 x 638 print card, so it is
+  // stretched to fill the card and the print may look soft.
+  const [smallPhoto, setSmallPhoto] = useState(false);
   const [pdfBusy, setPdfBusy] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   const previewWanted = useRef(false);
@@ -39,6 +42,7 @@ export default function CnicPhotocopyMaker() {
     if (f.size > 25 * 1024 * 1024)
       return setErr("File is too large. Please choose an image up to 25 MB.");
     setErr("");
+    setSmallPhoto(false);
     const url = URL.createObjectURL(f);
     const im = new Image();
     im.onload = () => {
@@ -97,6 +101,7 @@ export default function CnicPhotocopyMaker() {
   }
 
   function removeSide(side: Side) {
+    setSmallPhoto(false);
     setImgs((s) => ({ ...s, [side]: null }));
     setSrcs((s) => {
       if (s[side]) URL.revokeObjectURL(s[side]);
@@ -153,6 +158,10 @@ export default function CnicPhotocopyMaker() {
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(x, y, CARD_W, CARD_H);
     // Cover crop — centre. Photograph the card straight and filling the frame for a true copy.
+    // High-quality resampling: without this, Chrome uses the default ("low")
+    // smoothing and an enlarged photo prints visibly soft.
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
     const scale = Math.max(CARD_W / img.width, CARD_H / img.height);
     const dw = img.width * scale;
     const dh = img.height * scale;
@@ -182,6 +191,12 @@ export default function CnicPhotocopyMaker() {
     return c;
   }
 
+  // True when a photo is smaller than the 1011 x 638 print card, so the
+  // cover fit stretches it and the print may look soft.
+  function anyPhotoTooSmall(list: HTMLImageElement[]): boolean {
+    return list.some((im) => Math.max(CARD_W / im.width, CARD_H / im.height) > 1);
+  }
+
   function presentImages(): HTMLImageElement[] {
     const list: HTMLImageElement[] = [];
     if (imgs.front) list.push(imgs.front);
@@ -193,6 +208,7 @@ export default function CnicPhotocopyMaker() {
     const list = presentImages();
     if (!list.length) return setErr("Please add at least one photo — the front of your CNIC.");
     setErr("");
+    setSmallPhoto(anyPhotoTooSmall(list));
     const canvas = document.createElement("canvas");
     canvas.width = A4_W;
     canvas.height = A4_H;
@@ -239,6 +255,7 @@ export default function CnicPhotocopyMaker() {
     const list = presentImages();
     if (!list.length) return setErr("Please add at least one photo — the front of your CNIC.");
     setErr("");
+    setSmallPhoto(anyPhotoTooSmall(list));
     setPdfBusy(true);
     try {
       const JsPDF = await loadScript(
@@ -390,6 +407,17 @@ export default function CnicPhotocopyMaker() {
             </p>
           </div>
         </div>
+      )}
+
+      {smallPhoto && (
+        <p
+          role="alert"
+          className="mt-6 rounded-2xl bg-amber-50 p-4 text-sm font-semibold text-amber-800 ring-1 ring-inset ring-amber-500/30"
+        >
+          ⚠ One of your photos is smaller than the print size (1011 × 638 px), so
+          it was enlarged to fill the card — the print may look soft. For a sharp
+          copy, use a clearer, higher-resolution photo of your CNIC.
+        </p>
       )}
 
       {err && (
