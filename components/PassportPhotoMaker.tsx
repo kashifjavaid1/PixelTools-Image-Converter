@@ -3,17 +3,24 @@ import { useEffect, useRef, useState } from "react";
 import NextImage from "next/image";
 import { fmt } from "@/lib/image";
 
+// The DGIP online-portal size is first: it is the size most visitors need
+// (online passport renewal / newborn application), and it is the size the
+// guide on this site points to.
 const SIZES = [
+  { id: "pk-online", label: "DGIP online portal 350x467 px", w: 350, h: 467 },
   { id: "pk-passport", label: "Pakistan Passport 35x45mm", w: 413, h: 531 },
   { id: "pk-cnic", label: "Pakistan CNIC 35x45mm", w: 413, h: 531 },
   { id: "ppsc", label: "PPSC Photo 413x531 px (under 25 KB)", w: 413, h: 531 },
-  { id: "pk-online", label: "Pakistan Online Application 350x467 px", w: 350, h: 467 },
   { id: "us-visa", label: "US Visa 2x2 inch (51x51mm)", w: 600, h: 600 },
   { id: "passport-40x60", label: "Passport 40x60mm", w: 472, h: 709 },
   { id: "emirates-id", label: "Emirates ID 35x40mm", w: 413, h: 472 },
   { id: "visa-43x55", label: "Visa 43x55mm", w: 508, h: 650 },
   { id: "custom", label: "Custom 35x45mm", w: 413, h: 531 },
 ] as const;
+
+// Quick-pick limits for the max-KB input. "No limit" keeps the old
+// behaviour: one JPEG at quality 0.92.
+const KB_PRESETS = ["20", "25", "50"];
 
 interface CropBox {
   x: number;
@@ -71,7 +78,9 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
   const [img, setImg] = useState<HTMLImageElement | null>(null);
   const [dim, setDim] = useState({ w: 0, h: 0 });
   const [sizeIdx, setSizeIdx] = useState(() => {
-    if (!defaultSize) return 0;
+    // No defaultSize given: keep the old default (Pakistan Passport),
+    // even though the DGIP size is now first in the list.
+    if (!defaultSize) return SIZES.findIndex((s) => s.id === "pk-passport");
     const idx = SIZES.findIndex((s) => s.id === defaultSize);
     return idx >= 0 ? idx : 0;
   });
@@ -83,6 +92,13 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
   // True when the crop region is smaller than the target size, so the
   // photo is stretched to fit and the result may look blurry.
   const [smallPhoto, setSmallPhoto] = useState(false);
+  // Max file size in KB, as typed or picked by the user. Empty string means
+  // no limit (the old behaviour: one JPEG at quality 0.92).
+  const [kbLimit, setKbLimit] = useState("");
+  // True when even the lowest usable JPEG quality cannot fit under kbLimit.
+  // The smallest file is still offered for download, but the warning is
+  // shown — never a silent over-limit file.
+  const [kbTooBig, setKbTooBig] = useState(false);
   const [drag, setDrag] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -119,6 +135,7 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
     setOutSize(0);
     setPreviewOpen(false);
     setSmallPhoto(false);
+    setKbTooBig(false);
   }
 
   function onCropPointerDown(e: React.PointerEvent, mode: "move" | "resize") {
@@ -165,6 +182,7 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
     if (f.size > 25 * 1024 * 1024) return setErr("File is too large. Please choose an image up to 25 MB.");
     setErr("");
     setSmallPhoto(false);
+    setKbTooBig(false);
     setBox(null);
     setFile(f);
     setOutUrl((o) => {
@@ -197,6 +215,7 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
     setOutSize(0);
     setErr("");
     setSmallPhoto(false);
+    setKbTooBig(false);
     setPreviewOpen(false);
     setSrc((o) => {
       if (o) URL.revokeObjectURL(o);
@@ -213,7 +232,13 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
     if (input.current) input.current.value = "";
   }
 
-  function make() {
+  // Draws the current crop to the target size, then encodes the JPEG.
+  // With no KB limit this is the old behaviour: one JPEG at quality 0.92.
+  // With a limit, the quality is binary-searched down (7 steps) for the
+  // highest quality that fits under the limit. The pixel size never changes
+  // — only the quality moves. If even quality 0.05 cannot fit, the smallest
+  // file is still offered, but kbTooBig is set so the warning shows.
+  async function make() {
     if (!img) return;
     const canvas = document.createElement("canvas");
     canvas.width = size.w;
@@ -228,19 +253,54 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
     // Warn when the crop is smaller than the target: the photo is being
     // stretched to fit, so the result may look blurry.
     setSmallPhoto(b.w * img.width < size.w || b.h * img.height < size.h);
+    setKbTooBig(false);
     drawSharp(ctx, img, b.x * img.width, b.y * img.height, b.w * img.width, b.h * img.height, 0, 0, size.w, size.h);
-    canvas.toBlob((b) => {
-      if (!b) return;
-      setOutUrl((o) => {
-        if (o) URL.revokeObjectURL(o);
-        return URL.createObjectURL(b);
-      });
-      setOutSize(b.size);
-      setSheetUrl((o) => {
-        if (o) URL.revokeObjectURL(o);
-        return "";
-      });
-    }, "image/jpeg", 0.92);
+    const encode = (q: number) =>
+      new Promise<Blob | null>((res) => canvas.toBlob(res, "image/jpeg", q));
+    const limitKb = parseFloat(kbLimit);
+    const limitBytes = Number.isFinite(limitKb) && limitKb > 0 ? Math.round(limitKb * 1024) : 0;
+    let blob: Blob | null = null;
+    if (!limitBytes) {
+      blob = await encode(0.92);
+    } else {
+      const top = await encode(0.92);
+      if (top && top.size <= limitBytes) {
+        blob = top;
+      } else {
+        // Highest quality that fits under the limit (binary search).
+        let lo = 0.05;
+        let hi = 0.92;
+        let best: Blob | null = null;
+        for (let i = 0; i < 7; i++) {
+          const mid = (lo + hi) / 2;
+          const trial = await encode(mid);
+          if (trial && trial.size <= limitBytes) {
+            best = trial;
+            lo = mid;
+          } else {
+            hi = mid;
+          }
+        }
+        if (best) {
+          blob = best;
+        } else {
+          // Even the lowest usable quality is over the limit. Offer the
+          // smallest file, but warn — never a silent over-limit download.
+          blob = await encode(0.05);
+          setKbTooBig(true);
+        }
+      }
+    }
+    if (!blob) return;
+    setOutUrl((o) => {
+      if (o) URL.revokeObjectURL(o);
+      return URL.createObjectURL(blob);
+    });
+    setOutSize(blob.size);
+    setSheetUrl((o) => {
+      if (o) URL.revokeObjectURL(o);
+      return "";
+    });
   }
 
 
@@ -415,6 +475,60 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
             ))}
           </select>
         </label>
+
+        <div>
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
+            Max file size (KB) — optional
+          </span>
+          <div className="mt-1.5 flex flex-wrap items-center gap-2">
+            {KB_PRESETS.map((kb) => (
+              <button
+                key={kb}
+                type="button"
+                onClick={() => {
+                  setKbLimit(kb);
+                  clearOutput();
+                }}
+                aria-pressed={kbLimit === kb}
+                className={`rounded-lg px-3.5 py-2 text-sm font-bold transition ${
+                  kbLimit === kb
+                    ? "bg-brand text-white shadow"
+                    : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                }`}
+              >
+                {kb} KB
+              </button>
+            ))}
+            <input
+              type="number"
+              min={5}
+              max={3000}
+              inputMode="numeric"
+              placeholder="Custom KB"
+              aria-label="Custom max file size in KB"
+              value={KB_PRESETS.includes(kbLimit) || kbLimit === "" ? "" : kbLimit}
+              onChange={(e) => {
+                setKbLimit(e.target.value);
+                clearOutput();
+              }}
+              className="w-28 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 transition focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+            />
+            <button
+              type="button"
+              onClick={() => {
+                setKbLimit("");
+                clearOutput();
+              }}
+              className="rounded-lg px-3.5 py-2 text-sm font-bold text-slate-600 transition hover:bg-slate-100"
+            >
+              No limit
+            </button>
+          </div>
+          <p className="mt-1.5 text-xs text-slate-500">
+            The tool lowers the JPG quality until the file fits under your limit. The pixel
+            size never changes, and the real file size is shown before you download.
+          </p>
+        </div>
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
@@ -568,6 +682,8 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
             <p>Done. Your passport photo is ready — {size.w} × {size.h} px.</p>
             <p className="text-xs font-normal opacity-80">
               {fmt(file.size)} → {fmt(outSize)}
+              {kbLimit !== "" && Number.isFinite(parseFloat(kbLimit)) && parseFloat(kbLimit) > 0 &&
+                ` — limit ${kbLimit} KB: ${outSize <= Math.round(parseFloat(kbLimit) * 1024) ? "fits ✓" : "over limit ⚠"}`}
             </p>
           </div>
         </div>
@@ -581,6 +697,18 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
           ⚠ This photo is smaller than the {size.w} × {size.h} px size, so it was
           stretched to fit — the result may look blurry. For a sharp photo, use a
           larger, clearer original.
+        </p>
+      )}
+
+      {kbTooBig && outUrl && (
+        <p
+          role="alert"
+          className="mt-6 rounded-2xl bg-amber-50 p-4 text-sm font-semibold text-amber-800 ring-1 ring-inset ring-amber-500/30"
+        >
+          ⚠ Even at the lowest quality this photo is {fmt(outSize)} — over your{" "}
+          {kbLimit} KB limit. The pixel size is fixed, so quality cannot go lower.
+          Try the DGIP online portal 350x467 px size (a smaller file) or raise the
+          limit.
         </p>
       )}
 
@@ -737,3 +865,4 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
     </section>
   );
 }
+

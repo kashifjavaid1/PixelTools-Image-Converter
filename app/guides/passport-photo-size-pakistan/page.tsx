@@ -36,7 +36,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "What is the passport photo size for online application in Pakistan?",
-    "The DGIP online passport portal commonly asks for a digital photo of 350 x 467 pixels, in JPEG, on a plain white background, and not more than 3 MB. Portal requirements can change, so always check the size shown on the portal before you apply. The tool on this page has a Pakistan Online Application 350x467 px size — choose it, make your photo, and download the JPG.",
+    "The DGIP online passport portal commonly asks for a digital photo of 350 x 467 pixels, in JPEG, on a plain white background, and not more than 3 MB. Portal requirements can change, so always check the size shown on the portal before you apply. The tool on this page has a DGIP online portal 350x467 px size — choose it, make your photo, and download the JPG. If your form also has a KB limit, set Max file size in the tool.",
   ],
   [
     "Do I need to bring a photo to the passport office in Pakistan?",
@@ -46,11 +46,15 @@ const FAQ: [string, string][] = [
     "Can I print my passport photos at home or at a studio?",
     "Yes. Make your photo with the tool on this page, then use the Print Sheet (4x6) button to download a 4x6 inch sheet with copies of your photo. Print it on photo paper at 100% size (Actual Size) at home or at any photo studio, and cut out the copies you need.",
   ],
+  [
+    "What is the Pakistan visa photo size?",
+    "A Pakistan visa photo is 35 x 45 mm on a plain white background, at least 350 x 467 pixels, in JPEG or PNG, and no more than 350 KB. The face must take up 70 to 80% of the photo, with no glasses, and the photo must be taken within the last 6 months. It is the same shape as the passport photo, but a much smaller file — do not upload a 3 MB passport-portal photo to the visa system.",
+  ],
 ];
 
 const STEPS = [
   "Open the Passport Photo Maker tool and drop your photo onto the upload area, or click to choose a file.",
-  "Choose Pakistan Passport (35x45mm) size — or the Pakistan Online Application 350x467 px size if you are uploading to the DGIP portal.",
+  "Choose Pakistan Passport (35x45mm) size — or the DGIP online portal 350x467 px size if you are uploading to the DGIP portal. If your form also has a KB limit, set Max file size in the tool.",
   "Preview the cropped photo and check that your face is centred, with head and shoulders visible and a plain white background.",
   "Click Download Photo to save your JPG, then upload that file to the form or print it.",
 ];
@@ -122,6 +126,10 @@ export default function GuidePage() {
           </Link>
         </div>
       </header>
+
+      <p className="mt-4 text-sm text-slate-500">
+        Last checked: 26 November 2026 — sizes and fees verified against DGIP pages.
+      </p>
 
       <section aria-label="Quick answer" className="mt-8 rounded-3xl bg-blue-50 p-6 ring-1 ring-blue-200 sm:p-8">
         <h2 className="text-xl font-bold text-slate-900">Quick answer</h2>
@@ -246,13 +254,53 @@ export default function GuidePage() {
           Inside Pakistan, the online portal handles renewals — your old passport must have expired or
           have less than a year left. A first adult passport still means visiting a Regional Passport
           Office, where DGIP staff take your photo at the counter. Overseas Pakistanis use the same
-          portal for renewals and for newborn applications. The portal also asks for a scanned
-          fingerprint form (600 dpi, grayscale), so keep that ready too.
+          portal for renewals and for newborn applications. The portal also asks for a scanned fingerprint form. Download the form from your account
+          after you log in, capture your prints on it, and upload a scan at 600 dpi in grayscale —
+          a phone photo of the form is not a scan. Keep the form ready before you start the online
+          application, because the portal will not let you finish without it.
         </p>
         <p className="mt-3 leading-relaxed text-slate-700">
-          The tool on this page has a Pakistan Online Application 350x467 px size built in. Choose it,
-          and the tool crops your photo to exactly 350 x 467 pixels and saves a JPEG — you do not have
-          to guess the numbers yourself.
+          The tool on this page has the DGIP online portal 350x467 px size built in — it is the
+          first size in the list. Choose it, and the tool crops your photo to exactly 350 x 467
+          pixels and saves a JPEG — you do not have to guess the numbers yourself.
+        </p>
+      </section>
+
+      <section className="mt-10 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+        <h2 className="text-2xl font-bold">Visa photo: same size, a much smaller file</h2>
+        <p className="mt-3 leading-relaxed text-slate-700">
+          Visitors to Pakistan apply through the Pakistan Online Visa System (visa.nadra.gov.pk),
+          and its photo rule is easy to mix up with the passport portal rule. The shape is the
+          same — 35 x 45 mm, plain white background, face 70 to 80% of the frame, no glasses,
+          taken within 6 months — but the file limit is far smaller: the photo must be
+          <strong>no more than 350 KB</strong>, at least 350 x 467 pixels, in JPEG or PNG. The
+          passport portal allows up to 3 MB; the visa system does not.
+        </p>
+        <p className="mt-3 leading-relaxed text-slate-700">
+          Make the photo here with the DGIP online portal 350x467 px size, then set Max file size
+          to 350 KB in the tool — it lowers the JPG quality until the file fits under 350 KB, and
+          shows the real file size before you download.
+        </p>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="text-2xl font-bold">Children and B-Form: who brings a photo</h2>
+        <p className="mt-3 leading-relaxed text-slate-700">
+          In Pakistan, and at Pakistan missions abroad, children do not bring a photo — the
+          official takes it at the counter, just like an adult&apos;s. The one exception is a
+          newborn applying from abroad through the online portal: for a baby up to 2 years old,
+          the parent uploads a colour photo on a white background, 350 x 467 pixels, in JPEG, and
+          not more than 3 MB. DGIP publishes no special baby rules — no allowance for closed eyes
+          or a baby that will not look at the camera — so follow the adult rules.
+        </p>
+        <p className="mt-3 leading-relaxed text-slate-700">
+          The B-Form (Child Registration Certificate) has its own rule. NADRA photographs the child
+          from age 3, with iris scans, and adds fingerprints from age 10. Under 3, no biometrics
+          are needed — but a photo is still required on the B-Form when it will be used for a
+          passport, and the parent can capture or upload it in the PakID app (upload is only for
+          under-3s). NADRA publishes no size for B-Form photos. For a passport, a child under 10
+          needs the original B-Form or Family Registration Certificate; from 10 to 17, an updated
+          B-Form with photo and fingerprints, or a Juvenile Card.
         </p>
       </section>
 
@@ -260,10 +308,13 @@ export default function GuidePage() {
         <h2 className="text-2xl font-bold">Make your passport photo here — free tool</h2>
         <p className="mt-3 leading-relaxed text-slate-700">
           The free passport photo maker is right here on this page. Drop your photo, choose{" "}
-          <strong>Pakistan Passport 35x45mm</strong> (or the Pakistan Online Application 350x467 px
-          size for online forms), adjust the crop so your face is centred, and download the JPG.
-          You can also download a 4x6 inch print sheet with copies of your photo. Everything runs
-          in your browser — your photo is never uploaded.
+          <strong>Pakistan Passport 35x45mm</strong> (or the DGIP online portal 350x467 px size
+          for online forms), adjust the crop so your face is centred, and download the JPG. If your
+          form also has a file-size limit, set Max file size — 20, 25 or 50 KB, or your own
+          number — and the tool lowers the JPG quality until the file fits under your limit, then
+          shows the real file size before you download. You can also download a 4x6 inch print
+          sheet with copies of your photo. Everything runs in your browser — your photo is never
+          uploaded.
         </p>
         <div className="mt-5">
           <PassportPhotoMaker defaultSize="pk-passport" />
@@ -288,6 +339,17 @@ export default function GuidePage() {
           crops and sizes your photo, but it does not remove a busy background — a plain white wall
           gives a white background.
         </p>
+      </section>
+
+      <section className="mt-10 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+        <h2 className="text-2xl font-bold">اردو میں طریقہ</h2>
+        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed text-slate-700">
+          <li>اپنی تصویر منتخب کریں — سامنے سے لی گئی، سادہ سفید دیوار کے سامنے۔</li>
+          <li>سائز منتخب کریں — پاکستان پاسپورٹ 35×45 ملی میٹر، یا آن لائن پورٹل کے لیے 350×467 پکسل۔</li>
+          <li>تصویر کو کھینچ کر چہرہ گائیڈ کے اندر رکھیں۔</li>
+          <li>اگر فارم میں فائل سائز کی حد ہے تو Max file size میں وہ عدد لکھیں، مثلاً 25 KB۔</li>
+          <li>Make Photo دبائیں اور تصویر ڈاؤن لوڈ کریں۔</li>
+        </ol>
       </section>
 
       <section className="mt-10 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
@@ -320,7 +382,7 @@ export default function GuidePage() {
                 <td className="py-3">1200 x 1200 px</td>
               </tr>
               <tr>
-                <td className="py-3 pr-4 font-medium">Pakistan Online Application</td>
+                <td className="py-3 pr-4 font-medium">DGIP online portal</td>
                 <td className="py-3 pr-4">Digital upload</td>
                 <td className="py-3 pr-4">350 x 467 px</td>
                 <td className="py-3">—</td>
@@ -397,10 +459,10 @@ export default function GuidePage() {
               Start with a clear, bright photo and check it zoomed in before you upload.
             </li>
             <li>
-              <strong>Forgetting file size.</strong> If the form also asks for under 50KB or 100KB, make
-              the photo here first, then use Compress Image to 50KB or 100KB. For the DGIP portal
-              itself, do not over-compress — it allows up to 3 MB, and a 350 x 467 JPEG is small
-              anyway.
+              <strong>Forgetting file size.</strong> If the form also asks for under 50KB or 100KB, set
+              Max file size in the tool on this page — it lowers the JPG quality until the file fits.
+              For the DGIP portal itself, do not over-compress — it allows up to 3 MB, and a 350 x 467
+              JPEG is small anyway.
             </li>
           </ul>
         </div>
@@ -418,6 +480,58 @@ export default function GuidePage() {
             CNIC photo size guide
           </Link>
           .
+        </p>
+      </section>
+
+      <section className="mt-10 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+        <h2 className="text-2xl font-bold">Passport fees (e-passport)</h2>
+        <p className="mt-3 leading-relaxed text-slate-700">
+          Since October 2026 Pakistan issues only e-passports — new machine-readable passports
+          (MRPs) are no longer issued. These are the DGIP e-passport fees for applying inside
+          Pakistan:
+        </p>
+        <div className="mt-5 overflow-x-auto">
+          <table className="w-full min-w-[520px] border-collapse text-left text-sm sm:text-base">
+            <thead>
+              <tr className="border-b-2 border-slate-200">
+                <th className="py-3 pr-4 font-semibold text-slate-900">Pages</th>
+                <th className="py-3 pr-4 font-semibold text-slate-900">Validity</th>
+                <th className="py-3 pr-4 font-semibold text-slate-900">Normal</th>
+                <th className="py-3 font-semibold text-slate-900">Urgent</th>
+              </tr>
+            </thead>
+            <tbody className="text-slate-700">
+              <tr className="border-b border-slate-100">
+                <td className="py-3 pr-4 font-medium">36 pages</td>
+                <td className="py-3 pr-4">5 years</td>
+                <td className="py-3 pr-4">Rs 9,000</td>
+                <td className="py-3">Rs 15,000</td>
+              </tr>
+              <tr className="border-b border-slate-100">
+                <td className="py-3 pr-4 font-medium">36 pages</td>
+                <td className="py-3 pr-4">10 years</td>
+                <td className="py-3 pr-4">Rs 13,500</td>
+                <td className="py-3">Rs 22,500</td>
+              </tr>
+              <tr className="border-b border-slate-100">
+                <td className="py-3 pr-4 font-medium">72 pages</td>
+                <td className="py-3 pr-4">5 years</td>
+                <td className="py-3 pr-4">Rs 16,500</td>
+                <td className="py-3">Rs 27,000</td>
+              </tr>
+              <tr>
+                <td className="py-3 pr-4 font-medium">72 pages</td>
+                <td className="py-3 pr-4">10 years</td>
+                <td className="py-3 pr-4">Rs 24,750</td>
+                <td className="py-3">Rs 40,500</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 leading-relaxed text-slate-700">
+          Normal processing takes about 21 days, urgent about 5 days. Applying online adds about
+          Rs 1,000 in service charges. Children under 15 get a 5-year passport only. Fees change
+          from time to time, so check the total on dgip.gov.pk before you pay.
         </p>
       </section>
 
