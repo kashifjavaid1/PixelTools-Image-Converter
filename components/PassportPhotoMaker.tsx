@@ -6,6 +6,7 @@ import { fmt } from "@/lib/image";
 const SIZES = [
   { id: "pk-passport", label: "Pakistan Passport 35x45mm", w: 413, h: 531 },
   { id: "pk-cnic", label: "Pakistan CNIC 35x45mm", w: 413, h: 531 },
+  { id: "ppsc", label: "PPSC Photo 413x531 px (under 25 KB)", w: 413, h: 531 },
   { id: "pk-online", label: "Pakistan Online Application 350x467 px", w: 350, h: 467 },
   { id: "us-visa", label: "US Visa 2x2 inch (51x51mm)", w: 600, h: 600 },
   { id: "passport-40x60", label: "Passport 40x60mm", w: 472, h: 709 },
