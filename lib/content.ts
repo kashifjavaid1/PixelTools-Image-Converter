@@ -13,7 +13,6 @@ export interface ToolContent {
   related: string[]; // slugs of related tools (internal links)
   seeAlso?: { label: string; href: string }[]; // in-content contextual links (rendered as "See also")
   sources?: { label: string; href: string }[]; // official sources, rendered as clickable links
-  lastChecked?: string; // visible "Last checked" date, shown as a green badge under the H1
 }
 
 export const CONTENT: Record<string, ToolContent> = {
@@ -1754,7 +1753,7 @@ export const CONTENT: Record<string, ToolContent> = {
     intro: [
       "Many forms and print shops ask for a 300 DPI photo — and reject a file that says 72 DPI, even when the picture itself is fine. Use this DPI changer online to check the DPI stored in your image and set it to 300 DPI (or any value you need), right in your browser.",
       "Only the small DPI number in the file header changes. The pixels, the size and the quality stay exactly the same, and your image is never uploaded.",
-      "In Pakistan, the 300 DPI rule most often comes from NADRA Pak-Identity, PPSC and FPSC job forms, university admissions and print shops. A 35x45 mm passport photo at 300 DPI is 413 x 531 pixels — if your file says 72 DPI, a portal can reject it.",
+      "In Pakistan, the 300 DPI rule most often comes from NADRA Pak-Identity, PPSC and FPSC job forms, university admissions and print shops. A 35x45 mm passport photo at 300 DPI is 413 x 531 pixels — if your file says 72 DPI, a portal can reject it. Last checked: 26 November 2026.",
     ],
     steps: [
       "Drop your JPG, PNG or WebP image onto the upload area, or click to choose a file.",
@@ -1877,7 +1876,6 @@ export const CONTENT: Record<string, ToolContent> = {
     related: ["passport-photo-maker", "compress-image-to-50kb", "image-resizer"],
     seeAlso: [{"label": "Passport Photo Maker", "href": "/tools/passport-photo-maker"}, {"label": "Passport Photo Size in Pakistan — guide", "href": "/guides/passport-photo-size-pakistan"}, {"label": "Compress Image to 50KB", "href": "/tools/compress-image-to-50kb"}],
     sources: [{"label": "DGIP photo requirements", "href": "https://onlinemrp.dgip.gov.pk/photo-requirements"}, {"label": "Pak Identity portal (NADRA)", "href": "https://id.nadra.gov.pk"}],
-    lastChecked: "26 November 2026",
   },
 };
 

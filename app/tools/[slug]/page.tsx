@@ -210,17 +210,6 @@ export default async function ToolPage({ params }: { params: Params }) {
       </nav>
 
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">{heading}</h1>
-      <p className="mt-3 text-sm text-slate-500">
-        By Muhammad Kashif
-        {c?.lastChecked && (
-          <>
-            {" · "}
-            <span className="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 font-semibold text-green-800">
-              Last checked: {c.lastChecked}
-            </span>
-          </>
-        )}
-      </p>
       <p className="mt-3 text-xl font-semibold text-slate-700">{t.desc}</p>
       <div className="mb-8 mt-3 space-y-3 text-lg text-slate-600">
         {c ? c.intro.map((p) => <p key={p}>{p}</p>) : <p>{t.meta}</p>}

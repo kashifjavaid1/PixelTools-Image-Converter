@@ -343,6 +343,8 @@ export default function DpiChanger() {
   const [wroteNote, setWroteNote] = useState("");
   const [err, setErr] = useState("");
   const [drag, setDrag] = useState(false);
+  const [outFormat, setOutFormat] = useState("same");
+  const [inUrl, setInUrl] = useState("");
   const input = useRef<HTMLInputElement>(null);
 
   function clearOutput() {
@@ -364,6 +366,11 @@ export default function DpiChanger() {
     setErr("");
     clearOutput();
     setFile(f);
+    setOutFormat(f.type === "image/webp" ? "jpg" : "same");
+    setInUrl((o) => {
+      if (o) URL.revokeObjectURL(o);
+      return URL.createObjectURL(f);
+    });
     try {
       const bmp = await createImageBitmap(f);
       const w = bmp.width;
@@ -383,6 +390,10 @@ export default function DpiChanger() {
       setErr("We couldn't read that image. It may be damaged or in an unsupported format.");
       setInfo(null);
       setFile(null);
+      setInUrl((o) => {
+        if (o) URL.revokeObjectURL(o);
+        return "";
+      });
     }
   }
 
@@ -391,8 +402,24 @@ export default function DpiChanger() {
     setInfo(null);
     setErr("");
     setTargetDpi("300");
+    setOutFormat("same");
     clearOutput();
+    setInUrl((o) => {
+      if (o) URL.revokeObjectURL(o);
+      return "";
+    });
     if (input.current) input.current.value = "";
+  }
+
+  // One button, one download: write the DPI, start the download right
+  // away, and show the result. No second download button.
+  function triggerDownload(url: string, name: string) {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   }
 
   async function applyDpi() {
@@ -404,93 +431,82 @@ export default function DpiChanger() {
     }
     setErr("");
     try {
-      let bytes: Uint8Array;
-      let wrote: string[];
-      let mime: string;
-      let ext: string;
-      if (file.type === "image/jpeg") {
-        const buf = new Uint8Array(await file.arrayBuffer());
-        const r = setJpegDpi(buf, dpi);
-        bytes = r.bytes;
-        wrote = r.wrote;
-        mime = "image/jpeg";
-        ext = "jpg";
-      } else if (file.type === "image/png") {
-        const buf = new Uint8Array(await file.arrayBuffer());
-        const r = setPngDpi(buf, dpi);
-        bytes = r.bytes;
-        wrote = r.wrote;
-        mime = "image/png";
-        ext = "png";
-      } else {
-        // WebP has no standard place for a DPI value — this path is only
-        // reached from the convert buttons, which re-encode first.
-        setErr("WebP files cannot store a DPI value. Convert to JPG or PNG below.");
-        return;
-      }
-      const blob = new Blob([bytes], { type: mime });
+      // Target format: "same" keeps the file's own format (header-only,
+      // pixels untouched). Any other choice re-encodes the image first.
+      const targetMime: string =
+        outFormat === "same"
+          ? file.type
+          : outFormat === "jpg"
+            ? "image/jpeg"
+            : outFormat === "png"
+              ? "image/png"
+              : "image/webp";
+      const targetExt =
+        targetMime === "image/jpeg" ? "jpg" : targetMime === "image/png" ? "png" : "webp";
       const stem = file.name.replace(/\.[^.]+$/, "") || "image";
-      const name = `${stem}-${dpi}dpi.${ext}`;
+      let blob: Blob;
+      let wrote: string[] = [];
+      let reencoded = false;
+      if (targetMime === file.type && file.type !== "image/webp") {
+        const buf = new Uint8Array(await file.arrayBuffer());
+        const r = file.type === "image/jpeg" ? setJpegDpi(buf, dpi) : setPngDpi(buf, dpi);
+        blob = new Blob([r.bytes], { type: targetMime });
+        wrote = r.wrote;
+      } else {
+        const bmp = await createImageBitmap(file);
+        const canvas = document.createElement("canvas");
+        canvas.width = bmp.width;
+        canvas.height = bmp.height;
+        const ctx = canvas.getContext("2d")!;
+        if (targetMime === "image/jpeg") {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        ctx.drawImage(bmp, 0, 0);
+        bmp.close();
+        const encoded = await new Promise<Blob | null>((res) =>
+          canvas.toBlob(res, targetMime, targetMime === "image/png" ? undefined : 0.92)
+        );
+        if (!encoded) throw new Error("encode failed");
+        reencoded = true;
+        if (targetMime === "image/webp") {
+          blob = encoded;
+        } else {
+          const buf = new Uint8Array(await encoded.arrayBuffer());
+          const r = targetMime === "image/jpeg" ? setJpegDpi(buf, dpi) : setPngDpi(buf, dpi);
+          blob = new Blob([r.bytes], { type: targetMime });
+          wrote = r.wrote;
+        }
+      }
+      const name =
+        targetMime === "image/webp" ? `${stem}.webp` : `${stem}-${dpi}dpi.${targetExt}`;
+      const url = URL.createObjectURL(blob);
+      triggerDownload(url, name);
       setOutUrl((o) => {
         if (o) URL.revokeObjectURL(o);
-        return URL.createObjectURL(blob);
+        return url;
       });
       setOutName(name);
       setOutSize(blob.size);
-      setWroteNote(
-        wrote.length > 0
-          ? `Wrote ${dpi} DPI into the ${wrote.join(" and ")}. Pixels unchanged — the file is ${fmt(blob.size)}, the same picture.`
-          : `Could not write a DPI header into this file. The pixels are unchanged.`
-      );
+      if (targetMime === "image/webp") {
+        setWroteNote(
+          `Saved as WebP (${fmt(blob.size)}). WebP files cannot store a DPI value, so this file has no DPI stored — pick JPG or PNG if a form needs a DPI value.`
+        );
+      } else if (reencoded) {
+        setWroteNote(
+          wrote.length > 0
+            ? `Converted to ${targetMime === "image/jpeg" ? "JPG" : "PNG"} and wrote ${dpi} DPI into the ${wrote.join(" and ")}. Pixels unchanged — the file was re-encoded, so the size may differ.`
+            : `Converted to ${targetMime === "image/jpeg" ? "JPG" : "PNG"}. Could not write a DPI header into this file.`
+        );
+      } else {
+        setWroteNote(
+          wrote.length > 0
+            ? `Wrote ${dpi} DPI into the ${wrote.join(" and ")}. Pixels unchanged — the file is ${fmt(blob.size)}, the same picture.`
+            : `Could not write a DPI header into this file. The pixels are unchanged.`
+        );
+      }
     } catch {
       setErr("Something went wrong while writing the DPI. Please try another image.");
-    }
-  }
-
-  // WebP: re-encode to JPG or PNG first (canvas), then stamp the DPI.
-  async function convertWebp(to: "image/jpeg" | "image/png") {
-    if (!file || !info) return;
-    const dpi = Math.round(parseFloat(targetDpi));
-    if (!Number.isFinite(dpi) || dpi < 1 || dpi > 2400) {
-      setErr("Please enter a DPI between 1 and 2400.");
-      return;
-    }
-    setErr("");
-    try {
-      const bmp = await createImageBitmap(file);
-      const canvas = document.createElement("canvas");
-      canvas.width = bmp.width;
-      canvas.height = bmp.height;
-      const ctx = canvas.getContext("2d")!;
-      if (to === "image/jpeg") {
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-      }
-      ctx.drawImage(bmp, 0, 0);
-      bmp.close();
-      const blob = await new Promise<Blob | null>((res) =>
-        canvas.toBlob(res, to, to === "image/jpeg" ? 0.92 : undefined)
-      );
-      if (!blob) throw new Error("encode failed");
-      const buf = new Uint8Array(await blob.arrayBuffer());
-      const r = to === "image/jpeg" ? setJpegDpi(buf, dpi) : setPngDpi(buf, dpi);
-      const out = new Blob([r.bytes], { type: to });
-      const stem = file.name.replace(/\.[^.]+$/, "") || "image";
-      const ext = to === "image/jpeg" ? "jpg" : "png";
-      const name = `${stem}-${dpi}dpi.${ext}`;
-      setOutUrl((o) => {
-        if (o) URL.revokeObjectURL(o);
-        return URL.createObjectURL(out);
-      });
-      setOutName(name);
-      setOutSize(out.size);
-      setWroteNote(
-        `Converted the WebP to ${to === "image/jpeg" ? "JPG" : "PNG"} and wrote ${dpi} DPI into the ${
-          r.wrote.join(" and ") || "header"
-        }. Pixels unchanged.`
-      );
-    } catch {
-      setErr("Something went wrong while converting. Please try another image.");
     }
   }
 
@@ -580,6 +596,28 @@ export default function DpiChanger() {
 
   const isWebp = info.format === "WebP";
   const showDpi = info.dpi;
+  const newDpi = Math.round(parseFloat(targetDpi)) || 300;
+
+  // Download format: same as the uploaded file by default; any other
+  // choice re-encodes the image first. WebP input can only go to JPG/PNG
+  // because WebP cannot store a DPI value.
+  const formatOptions: { value: string; label: string }[] = isWebp
+    ? [
+        { value: "jpg", label: "JPG" },
+        { value: "png", label: "PNG" },
+      ]
+    : [
+        { value: "same", label: `Same as original (${info.format})` },
+        { value: "jpg", label: "JPG" },
+        { value: "png", label: "PNG" },
+        { value: "webp", label: "WebP" },
+      ];
+  const formatNote =
+    outFormat === "webp"
+      ? "WebP files cannot store a DPI value — the downloaded file will have no DPI stored. Pick JPG or PNG if a form needs a DPI value."
+      : outFormat === "same"
+        ? "Only the DPI number in the file header changes. The pixels, the size and the quality stay exactly the same."
+        : "The image will be re-encoded in the new format. The pixels stay the same, but the file size may change slightly.";
 
   return (
     <section
@@ -660,8 +698,8 @@ export default function DpiChanger() {
           className="mt-6 rounded-2xl bg-amber-50 p-4 text-sm font-semibold text-amber-800 ring-1 ring-inset ring-amber-500/30"
         >
           ⚠ WebP files have no standard place to store a DPI value, so the DPI cannot be
-          written into this file as it is. Convert it to JPG or PNG below — the pixels
-          stay the same, and the DPI is written into the new file.
+          written into this file as it is. Pick JPG or PNG under "Download as" below —
+          the pixels stay the same, and the DPI is written into the new file.
         </p>
       )}
 
@@ -710,6 +748,34 @@ export default function DpiChanger() {
         </p>
       </div>
 
+      {/* Download format */}
+      <div className="mt-6">
+        <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
+          Download as
+        </span>
+        <div className="mt-1.5 flex flex-wrap items-center gap-2">
+          {formatOptions.map((f) => (
+            <button
+              key={f.value}
+              type="button"
+              onClick={() => {
+                setOutFormat(f.value);
+                clearOutput();
+              }}
+              aria-pressed={outFormat === f.value}
+              className={`rounded-lg px-3.5 py-2 text-sm font-bold transition ${
+                outFormat === f.value
+                  ? "bg-brand text-white shadow"
+                  : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+              }`}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+        <p className="mt-1.5 text-xs text-slate-500">{formatNote}</p>
+      </div>
+
       {wroteNote && outUrl && (
         <div
           role="status"
@@ -738,43 +804,57 @@ export default function DpiChanger() {
         </p>
       )}
 
+      {/* Before / after preview — the pictures look the same, because only
+          the DPI number in the file header changed. The labels show the change. */}
+      {inUrl && (
+        <div className="mt-6">
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
+            Preview
+          </span>
+          <div className="mt-2 grid gap-4 sm:grid-cols-2">
+            <figure>
+              <img
+                src={inUrl}
+                alt="Original image"
+                className="max-h-72 w-full rounded-2xl object-contain ring-1 ring-slate-200"
+              />
+              <figcaption className="mt-2 text-sm font-semibold text-slate-700">
+                Original — {showDpi ? `${Math.round(showDpi)} DPI` : "No DPI stored"}
+              </figcaption>
+            </figure>
+            {outUrl && (
+              <figure>
+                <img
+                  src={outUrl}
+                  alt="Image with new DPI"
+                  className="max-h-72 w-full rounded-2xl object-contain ring-1 ring-slate-200"
+                />
+                <figcaption className="mt-2 text-sm font-semibold text-slate-700">
+                  {outFormat === "webp"
+                    ? "New — WebP, no DPI stored"
+                    : `New — ${targetDpi} DPI · ${fmt(outSize)}`}
+                </figcaption>
+              </figure>
+            )}
+          </div>
+          {outUrl && outFormat !== "webp" && (
+            <p className="mt-2 text-xs text-slate-500">
+              The two pictures look the same — only the DPI number in the file header
+              changed. The new file prints at {fmtIn(inAt(info.w, newDpi))} ×{" "}
+              {fmtIn(inAt(info.h, newDpi))} in at {targetDpi} DPI.
+            </p>
+          )}
+        </div>
+      )}
+
       <div className="mt-6 flex flex-wrap gap-3">
-        {isWebp ? (
-          <>
-            <button
-              type="button"
-              onClick={() => convertWebp("image/jpeg")}
-              className="inline-flex items-center gap-2 rounded-xl bg-brand px-7 py-3.5 font-bold text-white shadow-lg shadow-brand/20 transition hover:bg-brand-dark active:scale-95"
-            >
-              Convert to JPG at {targetDpi || "300"} DPI
-            </button>
-            <button
-              type="button"
-              onClick={() => convertWebp("image/png")}
-              className="inline-flex items-center gap-2 rounded-xl bg-brand px-7 py-3.5 font-bold text-white shadow-lg shadow-brand/20 transition hover:bg-brand-dark active:scale-95"
-            >
-              Convert to PNG at {targetDpi || "300"} DPI
-            </button>
-          </>
-        ) : (
-          <button
-            type="button"
-            onClick={applyDpi}
-            className="inline-flex items-center gap-2 rounded-xl bg-brand px-7 py-3.5 font-bold text-white shadow-lg shadow-brand/20 transition hover:bg-brand-dark active:scale-95"
-          >
-            Set {targetDpi || "300"} DPI &amp; Download
-          </button>
-        )}
-        {outUrl && (
-          <a
-            href={outUrl}
-            download={outName}
-            aria-label="Download image with new DPI"
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-7 py-3.5 font-bold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-700 active:scale-95"
-          >
-            Download {outName}
-          </a>
-        )}
+        <button
+          type="button"
+          onClick={applyDpi}
+          className="inline-flex items-center gap-2 rounded-xl bg-brand px-7 py-3.5 font-bold text-white shadow-lg shadow-brand/20 transition hover:bg-brand-dark active:scale-95"
+        >
+          Set {targetDpi || "300"} DPI &amp; Download
+        </button>
         <button
           type="button"
           onClick={reset}
