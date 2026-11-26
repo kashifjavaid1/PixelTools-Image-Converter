@@ -72,6 +72,63 @@ function drawSharp(
   ctx.drawImage(mid, 0, 0, mid.width, mid.height, dx, dy, dw, dh);
 }
 
+// Canvas JPEGs carry no DPI value: browsers write a JFIF header with no
+// density, which portals read as 72 DPI or "no DPI". Some Pakistani portals
+// reject a 72-DPI file even when the pixels are right, so every JPEG this
+// tool downloads gets a 300 DPI JFIF header written in. Only the header
+// changes — the pixels are untouched. If anything fails, the original blob
+// is returned so a download is never blocked.
+async function withDpi300(blob: Blob): Promise<Blob> {
+  try {
+    const buf = new Uint8Array(await blob.arrayBuffer());
+    if (buf.length < 4 || buf[0] !== 0xff || buf[1] !== 0xd8) return blob;
+    // Find the JFIF APP0 segment (its data starts with "JFIF\0").
+    let pos = 2;
+    let jfifAt = -1;
+    while (pos + 4 <= buf.length) {
+      if (buf[pos] !== 0xff) break;
+      const marker = buf[pos + 1];
+      if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+        pos += 2;
+        continue;
+      }
+      if (marker === 0xda || marker === 0xd9) break;
+      const len = (buf[pos + 2] << 8) | buf[pos + 3];
+      if (len < 2 || pos + 2 + len > buf.length) break;
+      if (
+        marker === 0xe0 && len >= 16 &&
+        buf[pos + 4] === 0x4a && buf[pos + 5] === 0x46 && buf[pos + 6] === 0x49 &&
+        buf[pos + 7] === 0x46 && buf[pos + 8] === 0x00
+      ) {
+        jfifAt = pos + 4;
+        break;
+      }
+      pos += 2 + len;
+    }
+    if (jfifAt >= 0) {
+      const out = new Uint8Array(buf);
+      out[jfifAt + 7] = 1; // density units: dots per inch
+      out[jfifAt + 8] = 0x01;
+      out[jfifAt + 9] = 0x2c; // Xdensity 300
+      out[jfifAt + 10] = 0x01;
+      out[jfifAt + 11] = 0x2c; // Ydensity 300
+      return new Blob([out], { type: "image/jpeg" });
+    }
+    // No JFIF header — insert one right after SOI.
+    const app0 = new Uint8Array([
+      0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00,
+      0x01, 0x01, 0x01, 0x01, 0x2c, 0x01, 0x2c, 0x00, 0x00,
+    ]);
+    const out = new Uint8Array(2 + app0.length + (buf.length - 2));
+    out.set(buf.subarray(0, 2), 0);
+    out.set(app0, 2);
+    out.set(buf.subarray(2), 2 + app0.length);
+    return new Blob([out], { type: "image/jpeg" });
+  } catch {
+    return blob;
+  }
+}
+
 export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: string }) {
   const [file, setFile] = useState<File | null>(null);
   const [src, setSrc] = useState("");
@@ -292,6 +349,7 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
       }
     }
     if (!blob) return;
+    blob = await withDpi300(blob);
     setOutUrl((o) => {
       if (o) URL.revokeObjectURL(o);
       return URL.createObjectURL(blob);
@@ -340,11 +398,12 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
         ctx.strokeRect(cx, cy, size.w, size.h);
       }
     }
-    canvas.toBlob((b) => {
+    canvas.toBlob(async (b) => {
       if (!b) return;
+      const stamped = await withDpi300(b);
       setSheetUrl((o) => {
         if (o) URL.revokeObjectURL(o);
-        return URL.createObjectURL(b);
+        return URL.createObjectURL(stamped);
       });
     }, "image/jpeg", 0.92);
   }
@@ -679,7 +738,7 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
             ✓
           </div>
           <div>
-            <p>Done. Your passport photo is ready — {size.w} × {size.h} px.</p>
+            <p>Done. Your passport photo is ready — {size.w} × {size.h} px, saved at 300 DPI.</p>
             <p className="text-xs font-normal opacity-80">
               {fmt(file.size)} → {fmt(outSize)}
               {kbLimit !== "" && Number.isFinite(parseFloat(kbLimit)) && parseFloat(kbLimit) > 0 &&

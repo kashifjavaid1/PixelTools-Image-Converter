@@ -9,6 +9,7 @@ const CnicPhotocopyMaker = dynamic(() => import("@/components/CnicPhotocopyMaker
 const PhotoEditor = dynamic(() => import("@/components/PhotoEditor"), { ssr: false });
 const BackgroundRemover = dynamic(() => import("@/components/BackgroundRemover"), { ssr: false });
 const ImageCropper = dynamic(() => import("@/components/ImageCropper"), { ssr: false });
+const DpiChanger = dynamic(() => import("@/components/DpiChanger"), { ssr: false });
 import ToolCard from "@/components/ToolCard";
 import JsonLd from "@/components/JsonLd";
 import { TOOLS, bySlug } from "@/lib/tools";
@@ -89,6 +90,7 @@ export default async function ToolPage({ params }: { params: Params }) {
     "wish-card-maker": "Yes — make as many cards as you need, free, with no account, no sign-up and no watermark.",
     "background-remover": "Yes — remove backgrounds from as many photos as you need, free, with no account, no sign-up and no watermark.",
     "image-cropper": "Yes — crop as many photos as you need, free, with no account and no sign-up.",
+    "dpi-changer": "Yes — check and change the DPI of as many images as you need, free, with no account, no sign-up and no watermark.",
   };
   const mobileAnswer: Record<string, string> = {
     "image-compressor": "Yes. It works in modern mobile browsers. On a phone, start with a photo under 25 MB — very large photos can be slow on older phones.",
@@ -111,6 +113,7 @@ export default async function ToolPage({ params }: { params: Params }) {
     "wish-card-maker": "Yes. Design the card on your phone — add a photo, write the wish and download the HD card, ready to send on WhatsApp. No app install needed.",
     "background-remover": "Yes. Remove a photo background right on your phone and download the result — no app install needed.",
     "image-cropper": "Yes. Crop photos on your phone with touch — drag the crop box with your finger and download. No app install needed.",
+    "dpi-changer": "Yes. Open this page on your phone, pick a photo to check its DPI, set 300 DPI and download — no app install needed.",
   };
   const baseFaq: [string, string][] = [
     ["Is this tool free?", freeAnswer[t.slug] ?? "Yes. It is free to use and needs no account or registration."],
@@ -207,12 +210,23 @@ export default async function ToolPage({ params }: { params: Params }) {
       </nav>
 
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">{heading}</h1>
+      <p className="mt-3 text-sm text-slate-500">
+        By Muhammad Kashif
+        {c?.lastChecked && (
+          <>
+            {" · "}
+            <span className="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 font-semibold text-green-800">
+              Last checked: {c.lastChecked}
+            </span>
+          </>
+        )}
+      </p>
       <p className="mt-3 text-xl font-semibold text-slate-700">{t.desc}</p>
       <div className="mb-8 mt-3 space-y-3 text-lg text-slate-600">
         {c ? c.intro.map((p) => <p key={p}>{p}</p>) : <p>{t.meta}</p>}
       </div>
 
-      {isPdfImages ? <ImagesToPdf tool={t} /> : t.mode === "passport-photo" ? <PassportPhotoMaker /> : t.mode === "cnic-photocopy" ? <CnicPhotocopyMaker /> : t.mode === "wish-card-maker" ? <PhotoEditor /> : t.mode === "background-remover" ? <BackgroundRemover /> : t.mode === "image-cropper" ? <ImageCropper /> : <ToolWorkspace tool={t} />}
+      {isPdfImages ? <ImagesToPdf tool={t} /> : t.mode === "passport-photo" ? <PassportPhotoMaker /> : t.mode === "cnic-photocopy" ? <CnicPhotocopyMaker /> : t.mode === "wish-card-maker" ? <PhotoEditor /> : t.mode === "background-remover" ? <BackgroundRemover /> : t.mode === "image-cropper" ? <ImageCropper /> : t.mode === "dpi-changer" ? <DpiChanger /> : <ToolWorkspace tool={t} />}
 
       <section className="mt-16">
         <h2 className="text-2xl font-bold">How to use {t.name}</h2>
@@ -240,8 +254,43 @@ export default async function ToolPage({ params }: { params: Params }) {
               <p key={p}>{p}</p>
             ))}
           </div>
+          {g.table && (
+            <table className="mt-4 w-full border-collapse overflow-hidden rounded-xl text-left text-slate-700 ring-1 ring-slate-200">
+              <thead>
+                <tr className="bg-slate-100">
+                  {g.table.headers.map((h) => (
+                    <th key={h} className="border-b border-slate-200 px-4 py-2 font-semibold">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {g.table.rows.map((row) => (
+                  <tr key={row.join("|")} className="border-b border-slate-100 last:border-0">
+                    {row.map((cell) => (
+                      <td key={cell} className="px-4 py-2">{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
         </section>
       ))}
+
+      {c?.sources && c.sources.length > 0 && (
+        <section className="mt-12">
+          <h2 className="text-2xl font-bold">Official sources</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-700">
+            {c.sources.map((s) => (
+              <li key={s.href}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {c && c.tips.length > 0 && (
         <section className="mt-12">

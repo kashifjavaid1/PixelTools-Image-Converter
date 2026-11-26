@@ -9,7 +9,7 @@ export interface Tool {
   h1: string; 
   meta: string; 
   category: Category;
-  mode: "compress" | "resize" | "convert" | "images-to-pdf" | "passport-photo" | "cnic-photocopy" | "wish-card-maker" | "background-remover" | "image-cropper";
+  mode: "compress" | "resize" | "convert" | "images-to-pdf" | "passport-photo" | "cnic-photocopy" | "wish-card-maker" | "background-remover" | "image-cropper" | "dpi-changer";
   from?: string;
   to?: OutType;
   targetKB?: number;
@@ -97,6 +97,13 @@ export const TOOLS: Tool[] = [
     h1: "Background Remover: Remove Image Background Online",
     meta: "Remove the background from a photo online in one click. Keep it transparent or add white, a colour, a gradient or your own photo. Free, private, no sign-up.",
     category: "Photo", mode: "background-remover", icon: "✨",
+  },
+  {
+    slug: "dpi-changer", name: "DPI Changer",
+    desc: "Check the DPI of an image and set it to 300 DPI for forms and printing — header only, no quality loss.",
+    h1: "Change Image DPI to 300 Online",
+    meta: "Change image DPI to 300 online free — check the DPI of a JPG or PNG and set it to 300 DPI for NADRA, PPSC and print shops. No upload, no sign-up.",
+    category: "Photo", mode: "dpi-changer", icon: "\uD83D\uDDBB",
   },
   {
     slug: "image-cropper", name: "Image Cropper",

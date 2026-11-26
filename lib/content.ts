@@ -7,11 +7,13 @@ export interface ToolContent {
   intro: string[]; // paragraphs shown under the H1
   steps: string[]; // "How to use" list
   why: string[]; // short benefit bullets
-  guide: { heading: string; paragraphs: string[] }[]; // deeper explanation sections
+  guide: { heading: string; paragraphs: string[]; table?: { headers: string[]; rows: string[][] } }[]; // deeper explanation sections (a section may carry one small table)
   tips: string[]; // helpful tips
   faq: [string, string][]; // tool-specific questions
   related: string[]; // slugs of related tools (internal links)
   seeAlso?: { label: string; href: string }[]; // in-content contextual links (rendered as "See also")
+  sources?: { label: string; href: string }[]; // official sources, rendered as clickable links
+  lastChecked?: string; // visible "Last checked" date, shown as a green badge under the H1
 }
 
 export const CONTENT: Record<string, ToolContent> = {
@@ -1743,6 +1745,139 @@ export const CONTENT: Record<string, ToolContent> = {
     ],
     related: ["image-resizer", "wish-card-maker", "pixel-reducer"],
     seeAlso: [{ label: "Image Resizer", href: "/tools/image-resizer" }, { label: "Background Remover", href: "/tools/background-remover" }],
+  },
+  "dpi-changer": {
+    title: "Change Image DPI to 300 Online (Free)",
+    description:
+      "Change image DPI to 300 online free — check the DPI of a JPG or PNG and set it to 300 DPI for NADRA, PPSC and print shops. No upload, no sign-up.",
+    h1: "Change Image DPI to 300 Online",
+    intro: [
+      "Many forms and print shops ask for a 300 DPI photo — and reject a file that says 72 DPI, even when the picture itself is fine. Use this DPI changer online to check the DPI stored in your image and set it to 300 DPI (or any value you need), right in your browser.",
+      "Only the small DPI number in the file header changes. The pixels, the size and the quality stay exactly the same, and your image is never uploaded.",
+      "In Pakistan, the 300 DPI rule most often comes from NADRA Pak-Identity, PPSC and FPSC job forms, university admissions and print shops. A 35x45 mm passport photo at 300 DPI is 413 x 531 pixels — if your file says 72 DPI, a portal can reject it.",
+    ],
+    steps: [
+      "Drop your JPG, PNG or WebP image onto the upload area, or click to choose a file.",
+      "Read the result: the tool shows the DPI stored in your file (or tells you when no DPI is stored), the pixel size, and the size it prints at.",
+      "Pick a DPI — 72, 150, 300 or 600 — or type your own value.",
+      "Click Set DPI & Download. For a WebP file, choose Convert to JPG or PNG at your DPI instead.",
+      "Check the downloaded file: the new DPI is shown in the result box, and the file name carries it, for example photo-300dpi.jpg.",
+    ],
+    why: [
+      "Fixes the most common DPI rejection: a 72 DPI file becomes a 300 DPI file in seconds.",
+      "No quality loss — only the header changes, the pixels are never re-encoded.",
+      "Shows the real print size at 72, 150, 300 and 600 DPI, so you know what you are sending.",
+      "Works on phone and computer, with no account, no watermark and no upload.",
+    ],
+    guide: [
+      {
+        heading: "What DPI is — and what it is not",
+        paragraphs: [
+          "DPI means dots per inch. It is a small number stored inside the image file that tells a printer how large to print the pixels you already have. It is not part of the picture itself.",
+          "Setting 300 DPI does not add detail, sharpness or pixels. A 413 x 531 pixel photo stays 413 x 531 pixels — at 300 DPI it simply prints at 35 x 45 mm instead of a larger, softer size. If your photo has too few pixels for the print size you need, no DPI setting can fix that; you need a larger original photo.",
+          "People also say PPI (pixels per inch) for the same idea. On a screen the two words are used almost interchangeably, but printers talk about DPI. This page uses DPI because that is the word forms and print shops use.",
+        ],
+      },
+      {
+        heading: "300 DPI Photo for NADRA and Other Pakistani Forms",
+        paragraphs: [
+          "NADRA Pak-Identity photos are 35 x 45 mm, which is 413 x 531 pixels at 300 DPI. The file size limit changes with the portal — some ask for under 60 KB, others accept up to 240 KB — so always read the limit on the page you are uploading to. The official Pak Identity portal is id.nadra.gov.pk.",
+          "PPSC and FPSC job forms ask for the same 413 x 531 pixel photo — so a PPSC photo at 300 DPI is 413 x 531 pixels, and the same size works for FPSC. PPSC is safest under 25 KB, FPSC under 30 KB. The DGIP online passport portal asks for a 350 x 467 pixel JPEG, and the DGIP photo rules are published at onlinemrp.dgip.gov.pk/photo-requirements.",
+          "A fingerprint form is different: it asks for a 600 dpi grayscale scan of the fingerprint form, not a phone photo. A scan and a photo are not the same thing — a phone picture of a form will not pass as a scan.",
+          "Print shops ask for 300 DPI for the same reason: at 300 DPI a photo prints sharp at the size you want. A 72 DPI file prints much larger than you expect, and looks soft. If a print shop asks for 300 DPI, set it here before you send the file.",
+        ],
+      },
+      {
+        heading: "How to Check Image DPI Online",
+        paragraphs: [
+          "This DPI checker needs no upload: drop the image into the tool above. It reads the DPI straight from the file header — the JFIF header or EXIF data for a JPG, the pHYs chunk for a PNG — and shows it with the pixel size and the print size. It takes a second, and nothing is uploaded.",
+          "Many images store no DPI at all. Screenshots, phone photos and pictures saved from the web often leave the field empty, and programs then guess 72 or 96 DPI. That is not an error in your photo — it only means no value was written. If a form needs a value, set one here.",
+          "On Windows you can also check without any tool: right-click the image, choose Properties, open the Details tab, and look for Horizontal and Vertical resolution. On a Mac, open the image in Preview and choose Tools, then Show Inspector.",
+        ],
+      },
+      {
+        heading: "How to Change DPI of an Image to 300",
+        paragraphs: [
+          "To change DPI of an image, add your JPG or PNG, pick 300 DPI and download. The tool rewrites only the DPI number in the file header — for a JPG that is the JFIF density fields and the EXIF resolution tags when they exist, for a PNG it is the pHYs chunk. The image data passes through untouched, so the file stays the same picture at the same quality.",
+          "There is a second way to change DPI: resampling. That means changing the actual pixel count so the photo keeps the same physical print size at the new DPI. This tool does not resample, because resampling cannot add detail the camera never captured — it only makes a bigger file. If your photo is too small in pixels for the print size you need, take a larger original photo or resize it first with the Image Resizer, then set the DPI here.",
+          "WebP files are the exception: WebP has no standard place to store a DPI value. This tool converts a WebP to JPG or PNG first, then writes the DPI into the new file. The pixels stay the same.",
+        ],
+      },
+      {
+        heading: "300 DPI print sizes — the numbers",
+        paragraphs: [
+          "Print size in inches is pixels divided by DPI. At 300 DPI, a 413 x 531 pixel photo prints at 35 x 45 mm — the Pakistan passport and CNIC size. A 600 x 600 pixel photo prints at 2 x 2 inches, the US visa size. A 1200 x 1800 pixel photo prints at 4 x 6 inches, and a 2480 x 3508 pixel photo prints at A4.",
+          "Use the table in the tool above to see your own photo: it shows the print size at 72, 150, 300 and 600 DPI in inches and centimetres. If the size at 300 DPI is smaller than the print you need, your photo does not have enough pixels for that print — setting a lower DPI would only make the print larger and softer, not sharper.",
+        ],
+        table: {
+          headers: ["Print size", "Pixels needed at 300 DPI"],
+          rows: [
+            ["35×45 mm (Passport / CNIC)", "413×531 px"],
+            ["2×2 inch (US Visa)", "600×600 px"],
+            ["4×6 inch (Print)", "1200×1800 px"],
+            ["A4", "2480×3508 px"],
+          ],
+        },
+      },
+      {
+        heading: "Common Mistakes When Submitting DPI Photos",
+        paragraphs: [
+          "Uploading a screenshot. A screenshot stores no DPI value and usually has too few pixels for print, so a form can reject it even when it looks fine on your phone. Use a real camera photo for forms and printing.",
+          "Submitting a WebP file. WebP has no standard place to store a DPI value, so a portal cannot read one from it. Convert the file to JPG or PNG first, then set the DPI here.",
+          "Uploading a 72 DPI file. Many portals reject a file that says 72 DPI even when the pixels are exactly right. Check the DPI before you upload, and set 300 DPI here if the file says 72.",
+          "Setting DPI without resizing pixels. DPI only changes the print-size label — it does not add pixels. If your photo has too few pixels for the print size you need, resize it first with the Image Resizer, then set the DPI.",
+        ],
+      },
+    ],
+    tips: [
+      "Check the DPI before you upload to a form — a 72 DPI file is the most common silent rejection.",
+      "For NADRA, PPSC and FPSC forms, make the photo 413 x 531 pixels first, then set 300 DPI here.",
+      "If the form also limits file size, set the DPI first, then compress with Compress Image to 50KB — compressing first and setting DPI after also works.",
+      "Keep the original file. The DPI change is easy to redo, but a re-saved JPG loses a little quality each time.",
+      "A screenshot has no DPI and usually too few pixels for print. Use a real camera photo for forms and printing.",
+    ],
+    faq: [
+      [
+        "How do I change image DPI to 300 online?",
+        "Drop your JPG or PNG into the tool above, pick 300 DPI and click Set DPI & Download. The DPI number in the file header is rewritten and the pixels stay exactly the same. It is free, with no sign-up and no upload.",
+      ],
+      [
+        "How do I check the DPI of an image?",
+        "Drop the image into the tool above. It reads the DPI from the file header — JFIF or EXIF for a JPG, the pHYs chunk for a PNG — and shows it with the pixel size and print size. On Windows you can also right-click the file, open Properties and look under Details for Horizontal and Vertical resolution.",
+      ],
+      [
+        "Does changing DPI reduce the quality of my photo?",
+        "No. This tool only changes the DPI number stored in the file header. The pixels are never re-encoded, so the quality is identical. Changing DPI does not add detail either — it cannot make a blurry photo sharp.",
+      ],
+      [
+        "What DPI does NADRA / Pak-ID need for a photo?",
+        "A NADRA Pak-Identity photo is 35 x 45 mm, which is 413 x 531 pixels at 300 DPI. The file size limit changes with the portal, so check the limit on the upload page. A file that says 72 DPI can be rejected even when the pixels are right.",
+      ],
+      [
+        "What is the difference between DPI and PPI?",
+        "PPI (pixels per inch) describes the image itself, DPI (dots per inch) describes how a printer places those pixels on paper. In everyday use for photos the two words are used for the same thing, and forms and print shops ask for DPI — 300 DPI is the usual standard.",
+      ],
+      [
+        "My photo has no DPI stored — is that a problem?",
+        "Not for the photo itself. Screenshots, phone photos and web images often store no DPI, and programs then guess 72 or 96. It only becomes a problem when a form or print shop reads that guess and rejects the file. Set 300 DPI here and the file carries a real value.",
+      ],
+      [
+        "Can I change the DPI of a WebP image?",
+        "Not directly — WebP has no standard place to store a DPI value. To turn a WebP into a 300 DPI JPG, this tool converts the WebP to JPG first and then writes 300 DPI into the new file. The pixels stay the same.",
+      ],
+      [
+        "Will setting 300 DPI make my photo bigger in pixels or file size?",
+        "No. The pixel size never changes, and the file size stays almost exactly the same — only a few header bytes change. If the file is too big for a form limit, use Compress Image to 50KB after setting the DPI.",
+      ],
+      [
+        "What DPI do PPSC and FPSC forms need?",
+        "Both ask for the 413 x 531 pixel photo, which is the 35 x 45 mm size at 300 DPI. PPSC is safest under 25 KB and FPSC under 30 KB. Always read the size and file limit in the advertisement you are applying to, because they can change.",
+      ],
+    ],
+    related: ["passport-photo-maker", "compress-image-to-50kb", "image-resizer"],
+    seeAlso: [{"label": "Passport Photo Maker", "href": "/tools/passport-photo-maker"}, {"label": "Passport Photo Size in Pakistan — guide", "href": "/guides/passport-photo-size-pakistan"}, {"label": "Compress Image to 50KB", "href": "/tools/compress-image-to-50kb"}],
+    sources: [{"label": "DGIP photo requirements", "href": "https://onlinemrp.dgip.gov.pk/photo-requirements"}, {"label": "Pak Identity portal (NADRA)", "href": "https://id.nadra.gov.pk"}],
+    lastChecked: "26 November 2026",
   },
 };
 
