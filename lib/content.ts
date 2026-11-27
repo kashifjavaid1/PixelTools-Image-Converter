@@ -177,6 +177,119 @@ export const CONTENT: Record<string, ToolContent> = {
     seeAlso: [{"label": "Compress Image to 100KB", "href": "/tools/compress-image-to-100kb"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}],
   },
 
+  "compress-image-to-20kb": {
+    title: "Compress Image to 20KB Online (Free)",
+    description:
+      "Compress a photo to 20KB or less online, free — for Pak Navy, DGIP online passport, NTS, PPSC and FPSC forms. JPG, PNG, WebP. No upload, no sign-up.",
+    h1: "Compress Image to 20KB Online",
+    intro: [
+      "Yes — drop your photo here and download it at 20 KB or less. The tool finds the highest quality that still fits under the limit, so your form photo stays sharp and your upload is accepted.",
+      "You do not need to guess a quality setting or try again and again. Upload a JPG, PNG or WebP, and the tool does the work in your browser — your photo is never uploaded.",
+      "In Pakistan, the 20 KB limit most often comes from strict government and exam forms: the Pak Navy asks for a photo under 20 KB, and the DGIP online passport portal asks for a photo under 20 KB. PPSC is safest under 25 KB, FPSC under 30 KB, and NTS sets a 5 MB cap with no fixed KB limit — so always read the limit on your own form or slip. Last checked: 27 November 2026.",
+    ],
+    steps: [
+      "Drop your JPG, PNG or WebP image onto the upload area, or click to choose a file.",
+      "Wait a moment while the tool finds the best quality that fits under 20 KB.",
+      "Check the file size and the preview. A green message means the file is under 20 KB, and the real size is shown.",
+      "Click Download Image to save your JPG, then upload it to your form.",
+    ],
+    why: [
+      "A result under 20 KB, without trial and error.",
+      "Highest possible quality for that size — the tool searches quality levels instead of guessing.",
+      "Works on phone and computer, with no account and no watermark.",
+      "Your photo never leaves your device.",
+    ],
+    guide: [
+      {
+        heading: "How the 20 KB target is reached",
+        paragraphs: [
+          "The tool saves your picture as a JPG and tests different quality levels until it finds the best one that is still under the limit. It starts at the highest quality and searches down in steps, so the result is the sharpest file that fits. For 20 KB we count 1 KB as 1,000 bytes, so the file is under 20 KB whether a website counts in 1,000 or 1,024 bytes.",
+          "If the picture is so large that even the lowest quality is still too big, the tool also makes it a little smaller in pixels and tries again. The result panel shows the final pixel size, and the real file size in KB.",
+          "If your photo is already under 20 KB, the tool does not enlarge it. It keeps the photo at the highest quality that fits and shows you the real size — a small file stays small, and no detail is invented by stretching it.",
+        ],
+      },
+      {
+        heading: "Which Pakistani forms ask for 20 KB",
+        paragraphs: [
+          "The Pak Navy asks for a photo under 20 KB, and the DGIP online passport portal asks for a photo under 20 KB. These are the strictest common limits in Pakistan, which is why a dedicated 20 KB tool exists — a 50 KB file would be rejected there.",
+          "Other portals are a little more generous. PPSC is safest under 25 KB, and FPSC under 30 KB. NTS is different: its official rule is a passport-size photo on a blue or white background, with a maximum of 5 MB for all images — it sets no pixel size and no KB limit. Many individual NTS forms still ask for 20 to 50 KB, so read your own slip or advertisement and compress to the number it gives.",
+          "When a form gives no number at all, 20 KB is the safe choice. A photo under 20 KB passes the strictest portals, so it also passes any portal that allows 25, 30 or 50 KB. Check the limit in your own advertisement first — PPSC publishes its rules at ppsc.gop.pk, FPSC at fpsc.gov.pk, and DGIP at onlinemrp.dgip.gov.pk/photo-requirements.",
+        ],
+      },
+      {
+        heading: "Photo and signature — the two files every form wants",
+        paragraphs: [
+          "Almost every Pakistani form asks for two files: your photo and your signature scan. Both have size limits, and both can be compressed here — upload each one separately and download the result.",
+          "For the signature, be careful with the numbers you see online. No Pakistani body — not NADRA, PPSC, FPSC or NTS — publishes an official signature size in pixels. The 140 x 60 pixel size you see on many websites is an Indian SSC and UPSC rule, not a Pakistani one. Do not treat it as a rule for a Pakistani form.",
+          "In practice, a common signature size is 300 x 80 pixels under 20 KB, and this is the size many Pakistani applicants use. It is a common practice, not an official rule — always check the size your own form asks for, and if it gives no size, a clear signature scan under 20 KB is the safe choice.",
+        ],
+      },
+      {
+        heading: "What 20 KB does to a photo",
+        paragraphs: [
+          "At 20 KB a photo is small, so some detail is lost — that is the price of the limit, and every tool faces it. Passport-style photos, signatures and simple documents hold up well. Very detailed photos, group photos and busy backgrounds lose more, so check the preview before you download.",
+          "File size and pixel size are two different things. This tool controls the file size in KB. If your form also asks for exact dimensions in pixels, resize the image first with the Image Resizer, then compress it here.",
+          "Plain backgrounds compress best. A photo taken against a plain white or light wall keeps more detail at 20 KB than the same photo against a busy background. If your photo looks rough after compression, retake it in good light against a plain background and try again.",
+        ],
+      },
+      {
+        heading: "20 KB, 25 KB or 50 KB — which limit is yours",
+        paragraphs: [
+          "Use the limit your form gives you. Pak Navy and DGIP online passport: 20 KB. PPSC: 25 KB. FPSC: 30 KB. NTS: read your slip — the official cap is 5 MB, but your form may ask for 20 to 50 KB.",
+          "If your form allows 25 or 50 KB, you can keep more detail by using that limit instead. Compress Image to 50KB is the page for the 50 KB limit, and the tool on this page also has a box where you can type your own size — 25, 30, 40 or any number from 5 to 5000 KB.",
+          "Other tools also make a 20 KB file. This tool searches for the best quality that fits, shows the real output size, and never enlarges a file that is already small enough.",
+        ],
+      },
+    ],
+    tips: [
+      "If your file is already under 20 KB, you do not need to compress it — the tool will tell you it already fits.",
+      "Take the photo against a plain background. Plain photos keep more detail at a small size.",
+      "Scan or photograph documents in good light. Sharp, clean images stay readable at 20 KB.",
+      "Compress your photo and your signature separately, and keep the originals saved.",
+      "If the result looks rough, resize the photo to smaller pixels first with the Image Resizer, then compress it here.",
+    ],
+    faq: [
+      [
+        "Will the picture still look good at 20 KB?",
+        "For passport-style photos, signatures and simple documents, usually yes. Very detailed or very large photos lose more detail. Check the preview before you download.",
+      ],
+      [
+        "Does the tool change the width and height of my image?",
+        "Only if it has to. It first reduces the quality. If that is not enough, it makes the picture slightly smaller. The final size in pixels is shown under the result.",
+      ],
+      [
+        "What if the tool cannot reach 20 KB?",
+        "That is rare, but it can happen with extremely large or very detailed images. The tool then shows the smallest version it could make. Resize the image with the Image Resizer first and try again.",
+      ],
+      [
+        "What format is the result?",
+        "Always JPG, because JPG lets us choose the exact quality needed to reach the size. Transparent areas turn white.",
+      ],
+      [
+        "My photo is already under 20 KB — what happens?",
+        "The tool does not enlarge it. It keeps the photo at the highest quality that fits under the limit and shows you the real size. A file that is already small enough stays small.",
+      ],
+      [
+        "Can I compress a signature to 20KB here?",
+        "Yes. Upload your signature scan the same way as a photo. There is no official Pakistani signature size in pixels, so compress the scan to under 20 KB and check that it is still clear and readable. A common practice is 300 x 80 pixels under 20 KB.",
+      ],
+      [
+        "How do I compress a photo to 20KB?",
+        "Upload your photo here — JPG, PNG or WebP. The tool finds the best quality that fits under 20 KB. When the green message appears, click Download Image and upload the file to your form. No account is needed, and your photo is never uploaded anywhere.",
+      ],
+      [
+        "How many KB should my photo be for an NTS form?",
+        "NTS's official rule is only this: a passport-size photo, blue or white background, and a maximum of 5 MB for all images — NTS gives no fixed KB or pixel size. Many NTS forms still ask for 20 to 50 KB, so check the limit written on your slip or advertisement and compress your photo to that limit.",
+      ],
+      [
+        "How do I compress a signature to 20KB?",
+        "Upload your signature scan here and the tool will bring it under 20 KB. There is no official pixel size for signatures in Pakistan — 140 x 60 pixels is India's rule, not Pakistan's. A common practice is 300 x 80 pixels under 20 KB, but always check your form's instructions.",
+      ],
+    ],
+    related: ["compress-image-to-50kb", "passport-photo-maker", "image-resizer"],
+    seeAlso: [{"label": "Compress Image to 50KB", "href": "/tools/compress-image-to-50kb"}, {"label": "Passport Photo Maker", "href": "/tools/passport-photo-maker"}, {"label": "Passport Photo Size in Pakistan — guide", "href": "/guides/passport-photo-size-pakistan"}],
+  },
+
   "compress-image-to-100kb": {
     title: "Compress Image to 100KB Online (Free)",
     description:

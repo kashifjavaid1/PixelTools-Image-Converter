@@ -71,6 +71,7 @@ export default async function ToolPage({ params }: { params: Params }) {
   // across every tool page (less boilerplate duplication for SEO).
   const freeAnswer: Record<string, string> = {
     "image-compressor": "Yes — compress as many images as you need, free, with no account, no sign-up and no watermark.",
+    "compress-image-to-20kb": "Yes — shrink as many photos as you need to 20KB or less, free, with no sign-up.",
     "compress-image-to-50kb": "Yes — shrink as many photos as you need to 50KB or less, free, with no sign-up.",
     "compress-image-to-100kb": "Yes — shrink as many photos as you need to 100KB or less, free, with no sign-up.",
     "compress-image-to-200kb": "Yes — shrink as many photos as you need to 200KB or less, free, with no sign-up.",
@@ -94,6 +95,7 @@ export default async function ToolPage({ params }: { params: Params }) {
   };
   const mobileAnswer: Record<string, string> = {
     "image-compressor": "Yes. It works in modern mobile browsers. On a phone, start with a photo under 25 MB — very large photos can be slow on older phones.",
+    "compress-image-to-20kb": "Yes. Open this page on your phone, pick a photo and download the under-20KB result. It is the fastest way to fix a strict form upload that keeps rejecting your photo.",
     "compress-image-to-50kb": "Yes. Open this page on your phone, pick a photo and download the under-50KB result. It is the fastest way to fix a form upload that keeps rejecting your photo.",
     "compress-image-to-100kb": "Yes. It works in modern mobile browsers and is commonly used for profile and ID photos that must stay under 100KB.",
     "compress-image-to-200kb": "Yes. It works in modern mobile browsers and is handy when a portal allows up to 200KB and you want to keep more detail.",

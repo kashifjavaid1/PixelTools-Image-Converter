@@ -46,6 +46,7 @@ export const TOOLS: Tool[] = [
     meta: "Reduce JPG, PNG and WebP image sizes directly in your browser without uploading your files.",
     category: "Compress", mode: "compress", icon: "⇣",
   },
+  toSize(20),
   toSize(50),
   toSize(100),
   toSize(200),

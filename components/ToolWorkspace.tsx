@@ -952,7 +952,10 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
         if (tool.targetKB && effKB) {
           // 1 KB = 1000 bytes here, so the file is under the limit by either definition.
           const targetBytes = effKB * 1000;
-          if (targetBytes > file.size) {
+          // Grow mode runs only for the KB-to-MB tool (targetKB >= 1000).
+          // Compress-to-NKB pages never enlarge a file that is already
+          // under the limit — those go to renderToTarget below instead.
+          if (targetBytes > file.size && tool.targetKB >= 1000) {
             // Grow mode: the file is smaller than the target, so enlarge it
             // step by step until it reaches at least the target size.
             const baseW =
@@ -1140,7 +1143,7 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
       ? `${effKB / 1000} MB`
       : `${effKB} KB`
     : "";
-  const isGrow = Boolean(tool.targetKB && effKB && effKB * 1000 > file.size);
+  const isGrow = Boolean(tool.targetKB && tool.targetKB >= 1000 && effKB && effKB * 1000 > file.size);
   const base = file.name.replace(/\.[^.]+$/, "");
 
   // Status banner under the previews.
