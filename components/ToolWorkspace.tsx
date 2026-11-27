@@ -97,7 +97,7 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
   const [drag, setDrag] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   // Result details for the "compress to X KB" tools.
-  const [info, setInfo] = useState<{ w: number; h: number; reached: boolean } | null>(null);
+  const [info, setInfo] = useState<{ w: number; h: number; reached: boolean; quality: number | null; unchanged: boolean } | null>(null);
   const [customKB, setCustomKB] = useState("");
   const customKBNum = parseInt(customKB, 10);
   const effKB = tool.targetKB
@@ -989,7 +989,7 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
               if (w >= 8000 || h >= 8000) break;
             }
             blob = b;
-            if (!dead) setInfo({ w, h, reached: reachedG });
+            if (!dead) setInfo({ w, h, reached: reachedG, quality: 0.95, unchanged: false });
           } else {
             let input = file;
             const customDims =
@@ -1005,7 +1005,7 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
             }
             const r = await renderToTarget(input, targetBytes);
             blob = r.blob;
-            if (!dead) setInfo({ w: r.width, h: r.height, reached: r.reached });
+            if (!dead) setInfo({ w: r.width, h: r.height, reached: r.reached, quality: r.quality, unchanged: Boolean(r.unchanged) });
           }
         } else {
           blob = await render(file, {
@@ -1137,13 +1137,37 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
   const origFmt = (file.type.split("/")[1] || file.name.split(".").pop() || "image")
     .toUpperCase()
     .replace("JPEG", "JPG");
-  const outFmt = type ? EXT[type].toUpperCase() : "—";
+  // Name and label the download by the bytes actually produced: an unchanged
+  // file keeps its original format (a PNG stays a PNG), everything else on a
+  // target-KB page is JPEG. The filename extension is the fallback for types
+  // outside the EXT map (e.g. GIF).
+  const nameExt = file.name.includes(".") ? file.name.split(".").pop()?.toLowerCase() : undefined;
+  const outExt =
+    (out && EXT[out.blob.type as OutType]) || nameExt || (type ? EXT[type] : "jpg");
+  const outFmt = out
+    ? (EXT[out.blob.type as OutType] ?? nameExt ?? "?").toUpperCase()
+    : type
+    ? EXT[type].toUpperCase()
+    : "—";
   const targetLabel = effKB
     ? effKB >= 1000
       ? `${effKB / 1000} MB`
       : `${effKB} KB`
     : "";
   const isGrow = Boolean(tool.targetKB && tool.targetKB >= 1000 && effKB && effKB * 1000 > file.size);
+  // Custom dimensions requested in this session (the effect resizes first,
+  // so an "unchanged" result after that still had its size changed).
+  const customDims =
+    size.w > 0 && size.h > 0 && (size.w !== dim.w || size.h !== dim.h);
+  // Over the limit: the file could not be squeezed under the target at all,
+  // so downloading it would hand the user a file their form will reject.
+  // Grow mode is excluded — its file is usable, just smaller than wanted.
+  const overLimit = Boolean(tool.targetKB && info && !info.reached && !isGrow);
+  // Warn early when the target is unrealistic for this photo: beyond a 100x
+  // shrink the tool must drop below its 60% quality floor or shrink the
+  // picture to a few hundred pixels, so visible detail loss is certain.
+  // Normal cases stay quiet (a 2 MB photo to 50 KB is ~40x; 2.5 MB to 5 KB is ~500x).
+  const tooBigForTarget = Boolean(tool.targetKB && effKB && file.size > 100 * effKB * 1000);
   const base = file.name.replace(/\.[^.]+$/, "");
 
   // Status banner under the previews.
@@ -1160,7 +1184,9 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
   const message =
     tool.targetKB && info && out
       ? info.reached
-        ? isGrow
+        ? info.unchanged && !customDims
+          ? `Already under ${targetLabel} — no changes needed. Your image is ${fmt(file.size)}.`
+          : isGrow
           ? `Done. Your image is now ${fmt(out.blob.size)} — grown to ${targetLabel}.${redNote}`
           : `Done. Your image is ${fmt(out.blob.size)}, under ${targetLabel}.${redNote}`
         : isGrow
@@ -1221,6 +1247,11 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
               ? `Your file is smaller than this target, so it will be enlarged to reach ${targetLabel}.`
               : `We pick the highest JPG quality that fits under ${targetLabel}. If the picture is very large, it is also made a little smaller.`}
           </p>
+          {tooBigForTarget && (
+            <p className="mt-3 rounded-xl bg-amber-50 px-3.5 py-2.5 text-xs font-semibold text-amber-900 ring-1 ring-inset ring-amber-500/30">
+              This photo is much bigger than {effKB} KB — it will lose visible detail. Try a bigger target for better quality.
+            </p>
+          )}
           <label className="mt-4 block text-xs font-bold uppercase tracking-wider text-slate-600">
             Or enter your own size (KB)
             <input
@@ -1519,6 +1550,23 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
                 {fmt(file.size)} → {fmt(out.blob.size)}
               </dd>
             </div>
+            {tool.targetKB && info && (
+              <div className="grid grid-cols-3 gap-3 px-5 py-3">
+                <dt className="font-semibold text-slate-500">Quality</dt>
+                <dd className="col-span-2 font-semibold text-slate-800">
+                  {info.quality === null ? (
+                    <>Original · {info.w} × {info.h} px</>
+                  ) : (
+                    <>
+                      {Math.round(info.quality * 100)}% · {info.w} × {info.h} px
+                      {info.quality < 0.6
+                        ? " — low, because the target is very small for this photo"
+                        : ""}
+                    </>
+                  )}
+                </dd>
+              </div>
+            )}
             <div className="grid grid-cols-3 gap-3 px-5 py-3">
               <dt className="font-semibold text-slate-500">Reduced</dt>
               <dd className="col-span-2 font-semibold text-slate-800">
@@ -1535,14 +1583,25 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
 
       <div className="mt-6 flex flex-wrap gap-3">
         {out && type && (
-          <a
+          overLimit ? (
+            <button
+              type="button"
+              disabled
+              aria-label="Download disabled — this image is over the size limit"
+              className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl bg-slate-300 px-7 py-3.5 font-bold text-slate-500 shadow-sm"
+            >
+              Download Image — over the limit
+            </button>
+          ) : (
+            <a
   href={out.url}
-  download={`${base}-pixeltools.${EXT[type]}`}
-  aria-label={`Download processed image as ${EXT[type].toUpperCase()}`}
+  download={`${base}-pixeltools.${outExt}`}
+  aria-label={`Download processed image as ${outExt.toUpperCase()}`}
   className="inline-flex items-center gap-2 rounded-xl bg-brand px-7 py-3.5 font-bold text-white shadow-lg shadow-brand/20 transition hover:bg-brand-dark active:scale-95"
 >
   Download Image
 </a>
+          )
         )}
         {out && (
           <button
@@ -1631,14 +1690,25 @@ export default function ToolWorkspace({ tool }: { tool: Tool }) {
               >
                 Close Preview
               </button>
-              <a
+              {overLimit ? (
+                <button
+                  type="button"
+                  disabled
+                  aria-label="Download disabled — this image is over the size limit"
+                  className="cursor-not-allowed rounded-xl bg-slate-300 px-6 py-2.5 font-semibold text-slate-500 shadow"
+                >
+                  Download Image — over the limit
+                </button>
+              ) : (
+                <a
   href={out.url}
-  download={`${base}-pixeltools.${EXT[type!]}`}
-  aria-label={`Download ${EXT[type!].toUpperCase()} image`}
+  download={`${base}-pixeltools.${outExt}`}
+  aria-label={`Download ${outExt.toUpperCase()} image`}
   className="rounded-xl bg-brand px-6 py-2.5 font-semibold text-white shadow hover:bg-brand-dark"
 >
   Download Image
 </a>
+              )}
             </div>
           </div>
         </div>
