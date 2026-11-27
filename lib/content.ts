@@ -1756,15 +1756,17 @@ export const CONTENT: Record<string, ToolContent> = {
       "In Pakistan, the 300 DPI rule most often comes from NADRA Pak-Identity, PPSC and FPSC job forms, university admissions and print shops. A 35x45 mm passport photo at 300 DPI is 413 x 531 pixels — if your file says 72 DPI, a portal can reject it. Last checked: 26 November 2026.",
     ],
     steps: [
-      "Drop your JPG, PNG or WebP image onto the upload area, or click to choose a file.",
+      "Drop your JPG, PNG or WebP images onto the upload area, click to choose files, or paste them with Ctrl+V — up to 20 files at once.",
       "Read the result: the tool shows the DPI stored in your file (or tells you when no DPI is stored), the pixel size, and the size it prints at.",
-      "Pick a DPI — 72, 150, 300 or 600 — or type your own value.",
-      "Click Set DPI & Download. For a WebP file, choose Convert to JPG or PNG at your DPI instead.",
-      "Check the downloaded file: the new DPI is shown in the result box, and the file name carries it, for example photo-300dpi.jpg.",
+      "Pick a DPI — 72, 96, 150, 200, 300 or 600 — or type your own value. If you want a different file type, pick it under Download as.",
+      "Click Show Preview to see the new file next to the original before you download. The two pictures look the same — only the DPI number in the file header changed.",
+      "Click Set DPI & Download. Several files download together as one ZIP file. For a WebP file, choose JPG or PNG under Download as instead.",
+      "Check the downloaded file: the new DPI is shown in the result box and verified by re-reading the file, and the file name carries it, for example photo-300dpi.jpg.",
     ],
     why: [
       "Fixes the most common DPI rejection: a 72 DPI file becomes a 300 DPI file in seconds.",
       "No quality loss — only the header changes, the pixels are never re-encoded.",
+      "Sets the DPI of up to 20 images at once — they download together as one ZIP file.",
       "Shows the real print size at 72, 150, 300 and 600 DPI, so you know what you are sending.",
       "Works on phone and computer, with no account, no watermark and no upload.",
     ],
@@ -1871,6 +1873,10 @@ export const CONTENT: Record<string, ToolContent> = {
       [
         "What DPI do PPSC and FPSC forms need?",
         "Both ask for the 413 x 531 pixel photo, which is the 35 x 45 mm size at 300 DPI. PPSC is safest under 25 KB and FPSC under 30 KB. Always read the size and file limit in the advertisement you are applying to, because they can change.",
+      ],
+      [
+        "Can I change the DPI of several images at once?",
+        "Yes. Drop up to 20 JPG, PNG or WebP files into the tool above — or paste them with Ctrl+V — pick the DPI once, and all of them are set to that DPI. They download together as one ZIP file, and each file is re-read afterwards to verify its new DPI. The pixels of every file stay exactly the same.",
       ],
     ],
     related: ["passport-photo-maker", "compress-image-to-50kb", "image-resizer"],
