@@ -177,6 +177,131 @@ export const CONTENT: Record<string, ToolContent> = {
     seeAlso: [{"label": "Compress Image to 100KB", "href": "/tools/compress-image-to-100kb"}, {"label": "Image Resizer", "href": "/tools/image-resizer"}, {"label": "Image Compressor", "href": "/tools/image-compressor"}],
   },
 
+  "compress-image-to-10kb": {
+    title: "Compress Image to 10KB Online (Free)",
+    description:
+      "Compress a photo or signature to 10KB or less online, free — for exam and job form signature boxes. JPG, PNG, WebP. No upload, no sign-up.",
+    h1: "Compress Image to 10KB Online",
+    intro: [
+      "Yes — drop your image here and download it at 10 KB or less. The tool finds the highest quality that still fits under the limit, so your signature or small photo stays clear and your upload is accepted.",
+      "You do not need to guess a quality setting or try again and again. Upload a JPG, PNG or WebP, and the tool does the work in your browser — your photo is never uploaded.",
+      "Ten KB is the most common signature limit on exam and job forms. In India, many exam portals cap a signature at 10 KB — but be careful: some Indian exams, like NEET UG, JEE Main and CUET UG, ask for a photo of at least 10 KB, so a file under 10 KB would be rejected there. Always read whether your form wants under 10 KB or at least 10 KB. Last checked: 27 November 2026.",
+    ],
+    steps: [
+      "Drop your JPG, PNG or WebP image onto the upload area, or click to choose a file.",
+      "Wait a moment while the tool finds the best quality that fits under 10 KB.",
+      "Check the file size and the preview. A green message means the file is under 10 KB, and the real size is shown.",
+      "Click Download Image to save your JPG, then upload it to your form.",
+    ],
+    why: [
+      "A result under 10 KB, without trial and error.",
+      "Highest possible quality for that size — the tool searches quality levels instead of guessing.",
+      "Works on phone and computer, with no account and no watermark.",
+      "Your photo never leaves your device.",
+    ],
+    guide: [
+      {
+        heading: "How the 10 KB target is reached",
+        paragraphs: [
+          "The tool saves your picture as a JPG and tests different quality levels until it finds the best one that is still under the limit. It starts at the highest quality and searches down in steps, so the result is the sharpest file that fits. For 10 KB we count 1 KB as 1,000 bytes, so the file is under 10 KB whether a website counts in 1,000 or 1,024 bytes.",
+          "Quality is lowered first, but never crushed. The tool tries to keep the quality at or above 60 percent, and if quality alone cannot reach 10 KB it makes the picture a little smaller in pixels — about 15 percent smaller each time — and tries again. A smaller photo at good quality looks far better than a big photo squeezed to the lowest quality, so shrinking comes before crushing.",
+          "If your image is already under 10 KB, the tool does not enlarge it. It keeps the image at the highest quality that fits and shows you the real size — a small file stays small, and no detail is invented by stretching it. The result panel shows the final pixel size and the real file size in KB.",
+        ],
+      },
+      {
+        heading: "Which forms ask for 10 KB",
+        paragraphs: [
+          "The 10 KB limit shows up where the image itself is small: the signature box on an exam or recruitment form, a thumb impression, or the photo field on an older registration system. A clean signature in black ink on white paper, cropped close and about 300 x 120 pixels, fits comfortably under 10 KB.",
+          "In India, exam portals commonly cap a signature at 10 KB — the SSC and UPSC signature rule is the best-known example. But the same number can mean the opposite: NEET UG, JEE Main and CUET UG ask for a photo of at least 10 KB, so a file just under 10 KB is rejected there. The words on your form decide everything — 'maximum 10 KB' means under, 'minimum 10 KB' means over.",
+          "In Pakistan, the photo limits we verified are higher than this: the Pak Navy asks for a photo under 20 KB, the DGIP online passport portal asks for a photo under 20 KB, PPSC is safest under 25 KB, and FPSC under 30 KB. NTS is different: its official rule is a passport-size photo on a blue or white background, with a maximum of 5 MB for all images — it sets no pixel size and no KB limit. So use this page when your form names 10 KB, and read your own slip first.",
+        ],
+      },
+      {
+        heading: "Photo and signature — the two files every form wants",
+        paragraphs: [
+          "Almost every Pakistani form asks for two files: your photo and your signature scan. Both have size limits, and both can be compressed here — upload each one separately and download the result.",
+          "For the signature, be careful with the numbers you see online. No Pakistani body — not NADRA, PPSC, FPSC or NTS — publishes an official signature size in pixels. The 140 x 60 pixel size you see on many websites is an Indian SSC and UPSC rule, not a Pakistani one. Do not treat it as a rule for a Pakistani form.",
+          "In practice, a common signature size is 300 x 80 pixels under 20 KB, and this is the size many Pakistani applicants use. It is a common practice, not an official rule. At 10 KB the same idea works with a smaller scan — sign in black ink on plain white paper, crop tightly around the ink, and check that the result is still clear and readable.",
+        ],
+      },
+      {
+        heading: "What 10 KB does to a photo",
+        paragraphs: [
+          "At 10 KB a photo is small, so some detail is lost — that is the price of the limit, and every tool faces it. A clean signature fits easily. A head-and-shoulders photo fits too, but only at roughly 200 x 250 pixels — about the size it is printed on an admit card, and not much more. Very detailed photos, group photos and busy backgrounds lose more, so check the preview before you download.",
+          "Plain backgrounds compress best. A photo taken against a plain white or light wall keeps more detail at 10 KB than the same photo against a busy background. If your photo looks rough after compression, retake it in good light against a plain background and try again.",
+          "File size and pixel size are two different things. This tool controls the file size in KB. If your form also asks for exact dimensions in pixels, resize the image first with the Image Resizer, then compress it here.",
+        ],
+      },
+      {
+        heading: "10 KB, 15 KB or 20 KB — which limit is yours",
+        paragraphs: [
+          "Use the limit your form gives you. A signature box is usually 10 KB. A form photo is usually 20 KB — Pak Navy and DGIP online passport both ask for under 20 KB. If your form gives a range like 10 KB to 20 KB, 15 KB is the safe middle value.",
+          "If your form allows 15 or 20 KB, you can keep more detail by using that limit instead. Compress Image to 15KB and Compress Image to 20KB are the pages for those limits, and the tool on this page also has a box where you can type your own size — 15, 20, 25 or any number from 5 to 5000 KB.",
+          "Other tools also make a 10 KB file. This tool searches for the best quality that fits, keeps the quality at or above 60 percent when it can, shows the real output size, and never enlarges a file that is already small enough.",
+        ],
+        table: {
+          headers: ["Limit", "Best for"],
+          rows: [
+            ["5 KB", "Signature, thumb impression, tiny thumbnail"],
+            ["10 KB", "Signature box, small ID photo"],
+            ["15 KB", "Safe middle of a 10 to 20 KB range"],
+            ["20 KB", "Pak Navy photo, DGIP online passport photo"],
+            ["25 KB", "PPSC photo (safest under 25 KB)"],
+            ["30 KB", "FPSC photo (under 30 KB)"],
+            ["5 MB cap", "NTS — no fixed KB limit, read your slip"],
+          ],
+        },
+      },
+    ],
+    tips: [
+      "If your file is already under 10 KB, you do not need to compress it — the tool will tell you it already fits.",
+      "Take the photo against a plain background. Plain photos keep more detail at a small size.",
+      "Scan or photograph documents in good light. Sharp, clean images stay readable at 10 KB.",
+      "Compress your photo and your signature separately, and keep the originals saved.",
+      "If the result looks rough, resize the photo to smaller pixels first with the Image Resizer, then compress it here.",
+    ],
+    faq: [
+      [
+        "Will the picture still look good at 10 KB?",
+        "For signatures, thumb impressions and simple documents, usually yes. A head-and-shoulders photo fits at roughly 200 x 250 pixels. Very detailed or very large photos lose more detail. Check the preview before you download.",
+      ],
+      [
+        "Does the tool change the width and height of my image?",
+        "Only if it has to. It first reduces the quality, and keeps it at or above 60 percent when it can. If that is not enough, it makes the picture a little smaller, about 15 percent at a time. The final size in pixels is shown under the result.",
+      ],
+      [
+        "What if the tool cannot reach 10 KB?",
+        "That is rare, but it can happen with extremely large or very detailed images. The tool then shows the smallest version it could make, with a warning that it could not reach the limit. Resize the image with the Image Resizer first and try again.",
+      ],
+      [
+        "What format is the result?",
+        "Always JPG, because JPG lets us choose the exact quality needed to reach the size. Transparent areas turn white.",
+      ],
+      [
+        "My image is already under 10 KB — what happens?",
+        "The tool does not enlarge it. It keeps the image at the highest quality that fits under the limit and shows you the real size. A file that is already small enough stays small.",
+      ],
+      [
+        "Can I compress a signature to 10KB here?",
+        "Yes. Upload your signature scan the same way as a photo. There is no official Pakistani signature size in pixels, so compress the scan to under 10 KB and check that it is still clear and readable. A common practice is 300 x 80 pixels under 20 KB, and a smaller scan fits 10 KB the same way.",
+      ],
+      [
+        "How do I compress an image to 10KB?",
+        "Upload your image here — JPG, PNG or WebP. The tool finds the best quality that fits under 10 KB. When the green message appears, click Download Image and upload the file to your form. No account is needed, and your image is never uploaded anywhere.",
+      ],
+      [
+        "My form says the photo must be at least 10 KB — should I use this page?",
+        "No. This page makes files under 10 KB, and a file under 10 KB would be rejected by a form that wants at least 10 KB — NEET UG, JEE Main and CUET UG are examples. Use the 15 KB or 20 KB page instead, and check the real size before you upload, so the file is above 10 KB and below your form's maximum.",
+      ],
+      [
+        "How do I compress a signature to 10KB?",
+        "Upload your signature scan here and the tool will bring it under 10 KB. There is no official pixel size for signatures in Pakistan — 140 x 60 pixels is India's rule, not Pakistan's. Sign in black ink on plain white paper, crop tightly around the ink, and always check your form's instructions.",
+      ],
+    ],
+    related: ["compress-image-to-20kb", "compress-image-to-50kb", "passport-photo-maker"],
+    seeAlso: [{"label": "Compress Image to 20KB", "href": "/tools/compress-image-to-20kb"}, {"label": "Compress Image to 50KB", "href": "/tools/compress-image-to-50kb"}, {"label": "Passport Photo Maker", "href": "/tools/passport-photo-maker"}],
+  },
+
   "compress-image-to-20kb": {
     title: "Compress Image to 20KB Online (Free)",
     description:
