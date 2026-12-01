@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/site";
 const PassportPhotoMaker = dynamic(() => import("@/components/PassportPhotoMaker"), { ssr: false });
 
 export const metadata: Metadata = {
-  title: "CNIC Card Size in Inches, CM & MM (Pakistan) | PixelTools",
+  title: "CNIC & NIC Card Size in Inches, CM & MM | PixelTools",
   description:
     "Find the Pakistan CNIC card size in inches, cm, mm and pixels. See the standard ID-1 dimensions, print-size calculations and NADRA PakID photo guidance.",
   alternates: { canonical: "/guides/cnic-photo-size-pakistan" },
@@ -17,6 +17,10 @@ const FAQ: [string, string][] = [
   [
     "What is the CNIC card size in inches in Pakistan?",
     "The standard ID-1 card dimensions are 3.370 inches wide by 2.125 inches high (85.60 × 53.98 mm). These are the physical dimensions of the card, not the size of a photo file.",
+  ],
+  [
+    "What is NIC size in inches?",
+    "If you mean the current plastic CNIC/NIC card, its nominal ID-1 size is 3.370 × 2.125 inches (85.60 × 53.98 mm). Older paper NIC formats may differ, so do not assume every historical identity document has the same dimensions.",
   ],
   [
     "What is the CNIC card size in cm?",
@@ -165,6 +169,16 @@ export default function GuidePage() {
         <p className="mt-4 text-sm leading-6 text-slate-600">
           Pixel figures are calculated for printing at the stated DPI. They are not a required upload
           resolution for NADRA or PakID.
+        </p>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="text-2xl font-bold text-slate-950">NIC size in inches: is it the same as CNIC?</h2>
+        <p className="mt-3 leading-7 text-slate-700">
+          If you are using “NIC” to mean the current plastic national identity card, the nominal
+          ID-1 dimensions are 3.370 × 2.125 inches (85.60 × 53.98 mm). Older paper NIC formats
+          may have different dimensions, so check the physical document rather than applying the
+          modern plastic-card measurement to every historical card.
         </p>
       </section>
 
