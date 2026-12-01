@@ -92,21 +92,21 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "cnic-photo-size-pakistan",
-    title: "CNIC Size in Inches & CNIC Photo Size in Pakistan: 35x45mm Guide",
+    title: "CNIC Card Size in Inches, CM & MM (Pakistan)",
     description:
-      "CNIC size in inches: card 3.370 x 2.125 in; CNIC photo size 35x45mm. All dimensions in inches, mm, cm and pixels — plus a free CNIC photo maker tool.",
-    h1: "CNIC Photo Size in Pakistan",
+      "Pakistan CNIC card size in inches, cm and mm, plus print pixel calculations and separate NADRA PakID photo guidance. Check official requirements.",
+    h1: "CNIC Card Size in Inches, CM and MM",
     intro:
-      "CNIC forms ask for a 35x45mm photo. This guide shows the exact CNIC photo size and how to make one online free without login.",
+      "The Pakistan CNIC card uses standard ID-1 dimensions. See its exact size and understand why card dimensions and applicant photo requirements are different.",
   },
   {
     slug: "how-to-take-a-cnic-photo",
-    title: "How to Take a CNIC Photo That NADRA Accepts",
+    title: "How to Take a Clear Photo for NADRA PakID",
     description:
-      "Take a CNIC photo at home that NADRA accepts first time: plain background, right light, correct 35x45mm size and the mistakes that cause online rejection.",
-    h1: "How to Take a CNIC Photo That NADRA Accepts",
+      "Prepare a clear NADRA PakID photo with a plain background, even light and a straight-on pose. Check the current app's crop and upload limits.",
+    h1: "How to Take a Clear Photo for NADRA PakID",
     intro:
-      "A CNIC photo taken at home can pass NADRA checks the first time — if the light, background and crop are right. This guide shows how, step by step.",
+      "Follow NADRA's published photo-capture advice and the current PakID instructions for your service. Learn how to prepare and review a clear image.",
   },
   {
     slug: "us-visa-photo-size",
