@@ -16,7 +16,14 @@ const SIZES = [
   { id: "emirates-id", label: "Emirates ID 35x40mm", w: 413, h: 472 },
   { id: "visa-43x55", label: "Visa 43x55mm", w: 508, h: 650 },
   { id: "custom", label: "Custom 35x45mm", w: 413, h: 531 },
-] as const;  x: number;
+] as const;
+
+// Quick-pick limits for the max-KB input. "No limit" keeps the old
+// behaviour: one JPEG at quality 0.92.
+const KB_PRESETS = ["20", "25", "50"];
+
+interface CropBox {
+  x: number;
   y: number;
   w: number;
   h: number;
