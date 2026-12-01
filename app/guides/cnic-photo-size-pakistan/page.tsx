@@ -7,68 +7,58 @@ import { SITE_URL } from "@/lib/site";
 const PassportPhotoMaker = dynamic(() => import("@/components/PassportPhotoMaker"), { ssr: false });
 
 export const metadata: Metadata = {
-  title: "CNIC Size in Inches, mm, cm and Pixels — Card & Photo Size | PixelTools",
+  title: "CNIC Card Size in Inches, CM & MM (Pakistan) | PixelTools",
   description:
-    "CNIC size in inches: card 3.370 × 2.125 in and photo 35×45 mm — all sizes in mm, cm and pixels, plus a free CNIC photo maker. No upload, no signup.",
+    "Find the Pakistan CNIC card size in inches, cm, mm and pixels. See the standard ID-1 dimensions, print-size calculations and NADRA PakID photo guidance.",
   alternates: { canonical: "/guides/cnic-photo-size-pakistan" },
 };
 
 const FAQ: [string, string][] = [
   [
-    "What is CNIC size in inches?",
-    "The CNIC card itself is 3.370 x 2.125 inches (85.60 x 53.98 mm) — the standard ID-1 size, the same size as a bank debit or credit card. This is the size of the plastic card. The photo printed on it and asked on CNIC forms is a separate size: 35 x 45mm.",
+    "What is the CNIC card size in inches in Pakistan?",
+    "The standard ID-1 card dimensions are 3.370 inches wide by 2.125 inches high (85.60 × 53.98 mm). These are the physical dimensions of the card, not the size of a photo file.",
   ],
   [
-    "What is CNIC photo size in Pakistan?",
-    "CNIC forms commonly ask for a 35mm x 45mm photo (about 1.38 x 1.77 inches, about 3.5 x 4.5 cm, about 413 x 531 pixels at 300 DPI). Always check the exact CNIC form instructions, because requirements can change.",
+    "What is the CNIC card size in cm?",
+    "The ID-1 card is 8.56 cm wide and 5.398 cm high (usually rounded to 5.40 cm).",
   ],
   [
-    "Is CNIC photo size the same as passport photo size?",
-    "In Pakistan both commonly use 35x45mm, but they are for different documents. Use the size the form asks for, and re-check official NADRA rules before you submit.",
+    "What is the CNIC card size in pixels?",
+    "A physical card does not have one fixed pixel size. For a print layout, 3.370 × 2.125 inches is approximately 1011 × 638 pixels at 300 DPI. The pixel dimensions change with the print resolution.",
   ],
   [
-    "What is CNIC photo size in pixels?",
-    "At 300 DPI, a 35x45mm CNIC photo is about 413 x 531 pixels. If the form asks for pixels, check what DPI it means, because pixel size depends on DPI.",
+    "Is the NADRA photo size always 35 × 45 mm?",
+    "Do not assume that 35 × 45 mm is a universal requirement for every CNIC or NICOP application. PakID guides show an in-app photograph capture or browse-and-crop flow, and the requirements can depend on the service and current instructions. Follow the dimensions and file limits shown in your own application.",
   ],
   [
-    "What background should a CNIC photo have?",
-    "Use a plain white background — a white wall in bright daylight works best. This tool does not remove a busy background, so start with a plain background.",
+    "What are the NADRA photo background requirements?",
+    "NADRA's published photograph-capturing guidance says to use a plain background, face the camera straight on, avoid shadows on the face, keep hair away from the eyes and avoid glasses, hats or anything that obscures the face. Follow the current on-screen instructions for your application.",
   ],
   [
-    "Can I make a CNIC photo online free?",
-    "Yes. Use the free tool on this page (or open the Passport Photo Maker), choose the Pakistan CNIC 35x45mm size, preview the crop, and download the JPG — no login, no watermark, and your photo never leaves your device.",
+    "What is the NADRA photo upload size in KB?",
+    "There is no single file-size limit that should be assumed for every NADRA service. Check the upload screen or the current PakID guidance for your specific application before compressing the image.",
   ],
   [
-    "What is CNIC size in cm and mm?",
-    "The CNIC card is 8.56 x 5.40 cm, which is 85.60 x 53.98 mm. At 300 DPI print quality that is 1011 x 638 pixels, and at 600 DPI it is 2022 x 1276 pixels.",
+    "Can I use this tool to make a NADRA photo?",
+    "You can use the browser-based tool to crop an image to a selected size and download a JPEG. The 35 × 45 mm option is a generic crop preset, not a statement that every NADRA application requires that size. The tool does not remove a background or guarantee NADRA acceptance.",
   ],
   [
-    "Is a Smart CNIC the same size as the old NIC card?",
-    "Yes. The old NIC, the Smart CNIC and the NICOP all use the same standard card size: 85.60 x 53.98 mm (3.370 x 2.125 inches). Only the chip and printed features differ, not the card dimensions.",
+    "What is the difference between CNIC card size and CNIC photo size?",
+    "The card is the physical plastic ID-1 card (85.60 × 53.98 mm). A photograph is a separate image used during an application. Do not confuse the card dimensions with a photo's crop, pixel dimensions or upload limit.",
   ],
-  [
-    "What file size should my CNIC photo be for an online form?",
-    "It depends on the form. Many online forms ask for a small file, often under 100KB or under 50KB, and a JPG file only. Make the 35x45mm photo first, then compress it to the size the form asks for — the free tools on this site can do both. Always read the form's own instructions before you upload.",
-  ],
-];
-
-const STEPS = [
-  "Open the Passport Photo Maker tool and drop your photo onto the upload area, or click to choose a file.",
-  "Choose 35x45mm size (Pakistan CNIC).",
-  "Preview the cropped photo and check that your face is centred, with head and shoulders visible and a plain white background.",
-  "Click Download Photo to save your JPG. If the form also asks for a small file size, compress it with Compress Image to 100KB or 50KB.",
 ];
 
 export default function GuidePage() {
-  const pageUrl = `${SITE_URL}/guides/cnic-photo-size-pakistan`;
+  const pageUrl = SITE_URL + "/guides/cnic-photo-size-pakistan";
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "HowTo",
-        name: "How to make a CNIC size photo in Pakistan",
-        description: "Make a 35x45mm CNIC photo for Pakistan, in your browser.",
-        step: STEPS.map((s, i) => ({ "@type": "HowToStep", position: i + 1, text: s })),
+        "@type": "WebPage",
+        name: "CNIC Card Size in Inches, CM and MM in Pakistan",
+        url: pageUrl,
+        dateModified: "2026-12-01",
+        about: ["Pakistan CNIC card dimensions", "NADRA PakID photograph guidance"],
       },
       {
         "@type": "FAQPage",
@@ -82,377 +72,219 @@ export default function GuidePage() {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE_URL}/guides` },
-          { "@type": "ListItem", position: 3, name: "CNIC Size in Inches", item: pageUrl },
+          { "@type": "ListItem", position: 2, name: "Guides", item: SITE_URL + "/guides" },
+          { "@type": "ListItem", position: 3, name: "CNIC Card Size in Pakistan", item: pageUrl },
         ],
       },
     ],
   };
+
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12">
+    <article className="mx-auto max-w-4xl px-4 py-10 sm:py-12">
       <JsonLd data={schema} />
+
       <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-slate-500">
-        <Link href="/" className="rounded-full bg-slate-100 px-3 py-1 hover:text-brand">Home</Link>
-        <span>/</span>
-        <Link href="/tools" className="rounded-full bg-slate-100 px-3 py-1 hover:text-brand">All Tools</Link>
-        <span>/</span>
-        <span className="rounded-full bg-slate-100 px-3 py-1">Guide</span>
+        <Link href="/" className="hover:text-brand">Home</Link>
+        <span aria-hidden="true">/</span>
+        <Link href="/guides" className="hover:text-brand">Guides</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">CNIC Card Size</span>
       </nav>
 
-      <header className="rounded-3xl bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 p-8 text-white shadow-xl sm:p-10">
-        <span className="inline-block rounded-full bg-white/20 px-4 py-1 text-sm font-semibold">
-          Free Guide
-        </span>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">
-          CNIC Size in Inches (Card and Photo)
+      <header>
+        <p className="text-sm font-semibold uppercase tracking-wide text-blue-700">Pakistan ID card dimensions</p>
+        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
+          CNIC Card Size in Inches, CM and MM
         </h1>
-        <p className="mt-4 max-w-2xl text-lg text-white/90">
-          Two numbers, that is all you need. The CNIC card is 3.370 x 2.125 inches, and the photo
-          that goes on CNIC forms is 35 x 45mm. This guide gives you both sizes in inches, mm, cm
-          and pixels, plus a free tool to make the photo yourself.
+        <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">
+          The Pakistan CNIC card uses the standard ID-1 format: <strong>3.370 × 2.125 inches</strong>,
+          or <strong>85.60 × 53.98 mm</strong>. This guide explains the physical card dimensions,
+          print-size pixel calculations and the separate photograph guidance used in NADRA's PakID process.
         </p>
+        <p className="mt-3 text-sm text-slate-500">Reviewed: 1 December 2026 · Measurements cross-checked against ISO/IEC 7810 and official NADRA guidance.</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link
-            href="#photo-tool"
-            className="inline-block rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50"
-          >
-            Make Your CNIC Photo Now →
+          <Link href="#card-size" className="rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800">
+            View CNIC card dimensions
           </Link>
-          <Link
-            href="/guides/passport-photo-size-pakistan"
-            className="inline-block rounded-xl border-2 border-white/60 px-6 py-3 font-semibold text-white hover:bg-white/10"
-          >
-            Passport Photo Size
+          <Link href="#photo-guidance" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-slate-800 hover:bg-slate-50">
+            NADRA photo guidance
           </Link>
         </div>
       </header>
 
-      <section aria-label="Quick answer" className="mt-8 rounded-3xl bg-blue-50 p-6 ring-1 ring-blue-200 sm:p-8">
-        <h2 className="text-xl font-bold text-slate-900">Quick answer</h2>
-        <p className="mt-3 leading-relaxed text-slate-700">
-          The CNIC <strong>card</strong> is <strong>3.370 x 2.125 inches</strong> (85.60 x 53.98 mm)
-          — the same size as a bank card. The CNIC <strong>photo</strong> is <strong>35 x 45mm</strong>{" "}
-          (about 1.38 x 1.77 inches, about 413 x 531 pixels at 300 DPI). If a form asks for a photo,
-          it means the 35x45mm photo. If it asks for the card size, it means the 3.370 x 2.125 inch
-          card.
+      <section id="card-size" className="mt-10 scroll-mt-24 rounded-3xl border border-blue-100 bg-blue-50 p-6 sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-950">Quick answer: Pakistan CNIC card size</h2>
+        <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="rounded-2xl bg-white p-4">
+            <p className="text-sm text-slate-500">Inches</p>
+            <p className="mt-1 text-xl font-bold text-slate-950">3.370 × 2.125</p>
+          </div>
+          <div className="rounded-2xl bg-white p-4">
+            <p className="text-sm text-slate-500">Millimetres</p>
+            <p className="mt-1 text-xl font-bold text-slate-950">85.60 × 53.98</p>
+          </div>
+          <div className="rounded-2xl bg-white p-4">
+            <p className="text-sm text-slate-500">Centimetres</p>
+            <p className="mt-1 text-xl font-bold text-slate-950">8.56 × 5.398</p>
+          </div>
+          <div className="rounded-2xl bg-white p-4">
+            <p className="text-sm text-slate-500">Thickness</p>
+            <p className="mt-1 text-xl font-bold text-slate-950">0.76 mm</p>
+          </div>
+        </div>
+        <p className="mt-5 leading-7 text-slate-700">
+          These are the nominal dimensions of an ISO/IEC 7810 ID-1 identification card. They describe
+          the plastic card itself, not a scanned CNIC image, photocopy layout or applicant photograph.
         </p>
       </section>
 
       <section className="mt-10">
-        <h2 className="text-2xl font-bold">Exact CNIC photo size</h2>
-        <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-            <p className="text-sm font-semibold text-slate-500">Millimetres</p>
-            <p className="mt-2 font-bold text-slate-900">35mm × 45mm</p>
-            <p className="mt-1 text-sm text-slate-600">35mm wide x 45mm high (35x45mm)</p>
-          </div>
-          <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-            <p className="text-sm font-semibold text-slate-500">Inches</p>
-            <p className="mt-2 font-bold text-slate-900">1.38 × 1.77</p>
-            <p className="mt-1 text-sm text-slate-600">about 1.38 x 1.77 inches</p>
-          </div>
-          <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-            <p className="text-sm font-semibold text-slate-500">Centimetres</p>
-            <p className="mt-2 font-bold text-slate-900">3.5 × 4.5 cm</p>
-            <p className="mt-1 text-sm text-slate-600">about 3.5 x 4.5 cm</p>
-          </div>
-          <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-            <p className="text-sm font-semibold text-slate-500">Pixels at 300 DPI</p>
-            <p className="mt-2 font-bold text-slate-900">413 × 531</p>
-            <p className="mt-1 text-sm text-slate-600">about 413 x 531 pixels</p>
-          </div>
+        <h2 className="text-2xl font-bold text-slate-950">CNIC card dimensions in inches, mm and cm</h2>
+        <p className="mt-3 leading-7 text-slate-700">
+          The ID-1 format is the familiar bank-card size. Use the table below when you need the
+          physical dimensions for a design, print layout or size comparison.
+        </p>
+        <div className="mt-5 overflow-x-auto rounded-2xl border border-slate-200">
+          <table className="w-full min-w-[420px] text-left text-sm sm:text-base">
+            <thead className="bg-slate-50">
+              <tr>
+                <th className="px-4 py-3 font-semibold">Measurement</th>
+                <th className="px-4 py-3 font-semibold">Width</th>
+                <th className="px-4 py-3 font-semibold">Height</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 text-slate-700">
+              <tr><td className="px-4 py-3 font-medium">Inches</td><td className="px-4 py-3">3.370 in</td><td className="px-4 py-3">2.125 in</td></tr>
+              <tr><td className="px-4 py-3 font-medium">Millimetres</td><td className="px-4 py-3">85.60 mm</td><td className="px-4 py-3">53.98 mm</td></tr>
+              <tr><td className="px-4 py-3 font-medium">Centimetres</td><td className="px-4 py-3">8.56 cm</td><td className="px-4 py-3">5.398 cm</td></tr>
+              <tr><td className="px-4 py-3 font-medium">Pixels at 300 DPI</td><td className="px-4 py-3">about 1011 px</td><td className="px-4 py-3">about 638 px</td></tr>
+              <tr><td className="px-4 py-3 font-medium">Pixels at 600 DPI</td><td className="px-4 py-3">about 2022 px</td><td className="px-4 py-3">about 1276 px</td></tr>
+            </tbody>
+          </table>
         </div>
-        <p className="mt-5 leading-relaxed text-slate-700">
-          Check the exact CNIC form or NADRA instructions before you submit — requirements can
-          change, and some forms also ask for a file size limit such as under 100KB or 50KB, or a
-          JPG file only.
+        <p className="mt-4 text-sm leading-6 text-slate-600">
+          Pixel figures are calculated for printing at the stated DPI. They are not a required upload
+          resolution for NADRA or PakID.
         </p>
       </section>
 
-      <section id="photo-tool" className="mt-10 scroll-mt-24">
-        <h2 className="text-2xl font-bold">Make your CNIC photo here — free tool</h2>
-        <p className="mt-3 leading-relaxed text-slate-700">
-          No need to go anywhere else: the free CNIC photo maker is right here on this page. Drop
-          your photo, choose the <strong>Pakistan CNIC 35x45mm</strong> size, adjust the crop so
-          your face is centred, and download the JPG. Everything runs in your browser — your photo
-          is never uploaded.
+      <section className="mt-10 rounded-3xl border border-slate-200 p-6 sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-950">How many pixels is a CNIC card?</h2>
+        <p className="mt-3 leading-7 text-slate-700">
+          A physical card does not have a fixed pixel count. Pixels depend on the resolution used
+          when a card is scanned or prepared for printing. For example, multiplying the card's
+          dimensions in inches by 300 gives approximately 1011 × 638 pixels at 300 DPI.
+        </p>
+        <p className="mt-3 leading-7 text-slate-700">
+          If you are making a CNIC photocopy, do not stretch the image to an arbitrary pixel size.
+          Keep the original proportions and print at 100% / Actual Size when an exact-size copy is required.
+          See our <Link href="/guides/cnic-photocopy-online" className="font-semibold text-blue-700 underline">CNIC photocopy guide</Link>.
+        </p>
+      </section>
+
+      <section id="photo-guidance" className="mt-12 scroll-mt-24">
+        <p className="text-sm font-semibold uppercase tracking-wide text-blue-700">Separate from card dimensions</p>
+        <h2 className="mt-2 text-2xl font-bold text-slate-950">NADRA photo requirements and PakID photo guidelines</h2>
+        <p className="mt-3 leading-7 text-slate-700">
+          A CNIC card's physical size is not the same thing as the applicant's photograph size.
+          NADRA's PakID process includes an applicant-photo step. Depending on the service and app
+          flow, the user may be guided to capture a new photo or select an existing image and adjust
+          its crop. Always follow the current instructions displayed in your own application.
+        </p>
+        <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+          <h3 className="font-bold text-slate-950">Important: is 35 × 45 mm a compulsory NADRA size?</h3>
+          <p className="mt-2 leading-7 text-slate-700">
+            Do not treat 35 × 45 mm, 413 × 531 pixels, 50 KB or 100 KB as universal NADRA rules.
+            A 35 × 45 mm crop is a common photo format, but the exact dimensions and file limit must
+            come from the current PakID screen or the specific application instructions.
+          </p>
+        </div>
+
+        <h3 className="mt-7 text-xl font-bold text-slate-950">Photo-capturing checklist</h3>
+        <p className="mt-3 leading-7 text-slate-700">
+          NADRA's published photograph-capturing guidance includes these practical points:
+        </p>
+        <ul className="mt-4 list-disc space-y-2 pl-6 leading-7 text-slate-700">
+          <li>Use a plain, uncluttered background.</li>
+          <li>Look straight into the camera rather than turning your face sideways.</li>
+          <li>Avoid shadows on your face and keep your eyes clearly visible.</li>
+          <li>Keep hair and other objects away from your eyes and face.</li>
+          <li>Remove glasses and hats where the application instructions require it.</li>
+          <li>Keep the phone steady and position your face inside the on-screen guide.</li>
+        </ul>
+        <p className="mt-4 leading-7 text-slate-700">
+          NADRA's current renewal guide also shows a photograph review step with options to
+          re-capture or browse for an image, followed by a crop/edit screen. The exact steps may
+          differ by application type and app version.
+        </p>
+        <div className="mt-5 flex flex-col gap-2 rounded-2xl bg-slate-50 p-5 text-sm">
+          <p><strong>Official reference:</strong> <a className="font-semibold text-blue-700 underline" href="https://www.nadra.gov.pk/assests/downloadsPdf/renewal-guidelines.pdf" target="_blank" rel="noopener noreferrer">NADRA PakID Renewal User Guide (version 5.8.2)</a></p>
+          <p><strong>Photo-capturing instructions:</strong> <a className="font-semibold text-blue-700 underline" href="https://visa.nadra.gov.pk/wp-content/uploads/2025/01/visa_photgraph_guidelines_v3.pdf" target="_blank" rel="noopener noreferrer">NADRA Photograph Capturing Guidelines</a></p>
+          <p><strong>Application process:</strong> <a className="font-semibold text-blue-700 underline" href="https://www.nadra.gov.pk/identityDocument/cnic" target="_blank" rel="noopener noreferrer">NADRA CNIC service page</a></p>
+        </div>
+      </section>
+
+      <section id="photo-tool" className="mt-12 scroll-mt-24 rounded-3xl border border-slate-200 p-6 sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-950">Crop a photo online</h2>
+        <p className="mt-3 leading-7 text-slate-700">
+          Use the free browser-based photo maker to crop an image and download a JPEG. Select
+          35 × 45 mm only when that exact crop is requested by your form. This preset does not
+          represent a universal NADRA requirement, does not remove a non-white background and
+          cannot guarantee that an application will accept the result.
         </p>
         <div className="mt-5">
           <PassportPhotoMaker defaultSize="pk-cnic" />
         </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="text-2xl font-bold">Step-by-step: make a CNIC photo online</h2>
-        <div className="mt-5 space-y-4">
-          {STEPS.map((s, i) => (
-            <div key={s} className="flex items-start gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-lg font-bold text-white">
-                {i + 1}
-              </span>
-              <p className="leading-relaxed text-slate-700">{s}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-5 leading-relaxed text-slate-700">
-          Take your photo in bright daylight in front of a plain white wall, face straight, camera at
-          eye level about 1 metre away. No filters or beauty mode. The tool crops and sizes your
-          photo, but it cannot fix a blurry photo or a busy background.
+        <p className="mt-4 text-sm leading-6 text-slate-600">
+          Image processing runs in your browser. Check the downloaded image and the upload
+          instructions in PakID before submitting it.
         </p>
       </section>
 
-      <section className="mt-10">
-        <h2 className="text-2xl font-bold">Why the CNIC size confuses everyone</h2>
-        <p className="mt-3 leading-relaxed text-slate-700">
-          People search for “CNIC size in inches” and get two different answers, and both are right.
-          One is the size of the plastic card. The other is the size of the photo. The rule is
-          simple: a form asking for a photo wants the 35x45mm picture of your face, and a bank
-          asking for a CNIC photocopy wants the card, full size, front and back, at 3.370 x 2.125
-          inches.
-        </p>
-      </section>
-
-      <section className="mt-10 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
-        <h2 className="text-2xl font-bold">Pakistani CNIC card size in inches</h2>
-        <p className="mt-3 leading-relaxed text-slate-700">
-          The CNIC card itself — the plastic card — is <strong>3.370 x 2.125 inches</strong>. That
-          is the standard ID-1 card size used all over the world, exactly the same size as a bank
-          debit or credit card. The old NIC, the Smart CNIC and the NICOP all share this same size.
-        </p>
-        <div className="mt-5 overflow-x-auto">
-          <table className="w-full min-w-[520px] border-collapse text-left text-sm sm:text-base">
-            <thead>
-              <tr className="border-b-2 border-slate-200">
-                <th className="py-3 pr-4 font-semibold text-slate-900">Unit</th>
-                <th className="py-3 pr-4 font-semibold text-slate-900">Width</th>
-                <th className="py-3 font-semibold text-slate-900">Height</th>
-              </tr>
+      <section className="mt-12">
+        <h2 className="text-2xl font-bold text-slate-950">CNIC card size vs CNIC photo size</h2>
+        <div className="mt-5 overflow-x-auto rounded-2xl border border-slate-200">
+          <table className="w-full min-w-[440px] text-left text-sm sm:text-base">
+            <thead className="bg-slate-50">
+              <tr><th className="px-4 py-3 font-semibold">Item</th><th className="px-4 py-3 font-semibold">What it describes</th><th className="px-4 py-3 font-semibold">Dimensions</th></tr>
             </thead>
-            <tbody className="text-slate-700">
-              <tr className="border-b border-slate-100">
-                <td className="py-3 pr-4 font-medium">Inches</td>
-                <td className="py-3 pr-4">3.370 in</td>
-                <td className="py-3">2.125 in</td>
-              </tr>
-              <tr className="border-b border-slate-100">
-                <td className="py-3 pr-4 font-medium">Millimetres</td>
-                <td className="py-3 pr-4">85.60 mm</td>
-                <td className="py-3">53.98 mm</td>
-              </tr>
-              <tr className="border-b border-slate-100">
-                <td className="py-3 pr-4 font-medium">Centimetres</td>
-                <td className="py-3 pr-4">8.56 cm</td>
-                <td className="py-3">5.40 cm</td>
-              </tr>
-              <tr className="border-b border-slate-100">
-                <td className="py-3 pr-4 font-medium">Pixels at 72 DPI (screen)</td>
-                <td className="py-3 pr-4">243 px</td>
-                <td className="py-3">153 px</td>
-              </tr>
-              <tr className="border-b border-slate-100">
-                <td className="py-3 pr-4 font-medium">Pixels at 300 DPI (print)</td>
-                <td className="py-3 pr-4">1011 px</td>
-                <td className="py-3">638 px</td>
-              </tr>
-              <tr>
-                <td className="py-3 pr-4 font-medium">Pixels at 600 DPI (sharp print)</td>
-                <td className="py-3 pr-4">2022 px</td>
-                <td className="py-3">1276 px</td>
-              </tr>
+            <tbody className="divide-y divide-slate-100 text-slate-700">
+              <tr><td className="px-4 py-3 font-medium">CNIC card</td><td className="px-4 py-3">Physical plastic card</td><td className="px-4 py-3">85.60 × 53.98 mm</td></tr>
+              <tr><td className="px-4 py-3 font-medium">Applicant photo</td><td className="px-4 py-3">Photo used in an application</td><td className="px-4 py-3">Follow the current PakID instructions</td></tr>
+              <tr><td className="px-4 py-3 font-medium">Digital upload</td><td className="px-4 py-3">Image file submitted online</td><td className="px-4 py-3">Follow the displayed pixel and KB limits</td></tr>
             </tbody>
           </table>
         </div>
-        <p className="mt-4 leading-relaxed text-slate-700">
-          The card corners are rounded, with a corner radius of about 3.18 mm. If you print a CNIC
-          copy or design at home, always print at <strong>100% (Actual Size)</strong> — if the
-          printer scales it even a little, the copy will not match the real card size and banks can
-          reject it. If you need both sides of the card on one page, use the{" "}
-          <Link href="/guides/cnic-photocopy-online" className="font-semibold text-brand">
-            CNIC photocopy guide
-          </Link>{" "}
-          — it shows how to put the front and back on one A4 page at the right size.
-        </p>
       </section>
 
-      <section className="mt-10">
-        <h2 className="text-2xl font-bold">NIC Size in Inches (Old NIC and Smart CNIC Are the Same Size)</h2>
-        <p className="mt-3 leading-relaxed text-slate-700">
-          If you still have the old paper-style NIC, or your parents do, you might wonder whether
-          its size is different from the new Smart CNIC. It is not. The old NIC, the Smart CNIC and
-          the NICOP for overseas Pakistanis are all the same card: 3.370 x 2.125 inches, or 85.60 x
-          53.98 mm. What changed is what is on the card, not how big it is — the Smart CNIC added a
-          chip and newer security features, and the NICOP is for Pakistanis living abroad. NADRA kept
-          the card to the same international ID-1 standard, so it still fits the same wallets, card
-          readers and bank machines.
-        </p>
-        <p className="mt-3 leading-relaxed text-slate-700">
-          So if a form says “NIC size” instead of “CNIC size”, do not worry. Same card, same
-          numbers: 3.370 x 2.125 inches for the card, 35x45mm for the photo.
-        </p>
-      </section>
-
-      <section className="mt-10 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
-        <h2 className="text-2xl font-bold">CNIC photo size in pixels — what DPI means</h2>
-        <p className="mt-3 leading-relaxed text-slate-700">
-          A photo that is 35x45mm on paper does not have one fixed pixel size. Pixels depend on DPI
-          — dots per inch. The millimetres never change. The pixels do. The maths is simple: inches
-          × DPI = pixels.
-        </p>
-        <div className="mt-5 overflow-x-auto">
-          <table className="w-full min-w-[520px] border-collapse text-left text-sm sm:text-base">
-            <thead>
-              <tr className="border-b-2 border-slate-200">
-                <th className="py-3 pr-4 font-semibold text-slate-900">DPI</th>
-                <th className="py-3 pr-4 font-semibold text-slate-900">Width</th>
-                <th className="py-3 font-semibold text-slate-900">Height</th>
-              </tr>
-            </thead>
-            <tbody className="text-slate-700">
-              <tr className="border-b border-slate-100">
-                <td className="py-3 pr-4 font-medium">150 DPI (screen / low print)</td>
-                <td className="py-3 pr-4">about 207 px</td>
-                <td className="py-3">about 266 px</td>
-              </tr>
-              <tr className="border-b border-slate-100">
-                <td className="py-3 pr-4 font-medium">300 DPI (standard print)</td>
-                <td className="py-3 pr-4">about 413 px</td>
-                <td className="py-3">about 531 px</td>
-              </tr>
-              <tr>
-                <td className="py-3 pr-4 font-medium">600 DPI (sharp print)</td>
-                <td className="py-3 pr-4">about 826 px</td>
-                <td className="py-3">about 1062 px</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-4 leading-relaxed text-slate-700">
-          Most forms that ask for pixels mean 300 DPI, so 413 x 531 is the number to remember.
-        </p>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="text-2xl font-bold">What file size do online CNIC forms ask for?</h2>
-        <p className="mt-3 leading-relaxed text-slate-700">
-          Size in millimetres is only half the story for an online form. The form also cares how big
-          the file is — and that limit changes from one form to another. Some ask for under 100KB,
-          some for under 50KB, so always read the upload instructions on the form itself.
-        </p>
-        <p className="mt-3 leading-relaxed text-slate-700">
-          The order of work matters. First make the photo the right size — 35x45mm, about 413 x 531
-          pixels. Then shrink the file to the size the form asks for, with{" "}
-          <Link href="/tools/compress-image-to-100kb" className="font-semibold text-brand">
-            Compress Image to 100KB
-          </Link>{" "}
-          or{" "}
-          <Link href="/tools/compress-image-to-50kb" className="font-semibold text-brand">
-            Compress Image to 50KB
-          </Link>
-          . Check the preview before you upload.
-        </p>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="text-2xl font-bold">Where you will need these sizes</h2>
-        <p className="mt-3 leading-relaxed text-slate-700">
-          The CNIC is the one document almost every Pakistani adult needs. NADRA asks for the photo
-          when you apply for or renew a card. Banks ask for a CNIC photocopy when you open an
-          account. Mobile companies ask for it for a SIM. Schools, colleges and employers ask for a
-          CNIC copy with admission and job forms, and job portals are the strictest about file size.
-        </p>
-      </section>
-
-      <section className="mt-10 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
-        <h2 className="text-2xl font-bold">CNIC vs passport photo — what is different?</h2>
-        <p className="mt-3 leading-relaxed text-slate-700">
-          The size is commonly the same (35x45mm), but the use is different. A passport photo is for
-          a passport application, a CNIC photo is for your national ID card. Use a fresh, clear photo
-          for each application, and do not reuse a very old photo if the form asks for a recent one.
-        </p>
-        <p className="mt-3 leading-relaxed text-slate-700">
-          If the CNIC form asks for a small file size, make the 35x45mm photo first, then compress it
-          with{" "}
-          <Link href="/tools/compress-image-to-100kb" className="font-semibold text-brand">
-            Compress Image to 100KB
-          </Link>{" "}
-          or{" "}
-          <Link href="/tools/compress-image-to-50kb" className="font-semibold text-brand">
-            Compress Image to 50KB
-          </Link>
-          . For passport rules, see the{" "}
-          <Link href="/guides/passport-photo-size-pakistan" className="font-semibold text-brand">
-            passport photo size in Pakistan
-          </Link>{" "}
-          guide — the size is the same, but the portal rules are worth checking separately.
-        </p>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="text-2xl font-bold">Official sources</h2>
-        <p className="mt-3 leading-relaxed text-slate-700">
-          Card rules and fees change from time to time, so the final word is always NADRA itself:
-        </p>
-        <ul className="mt-4 list-disc space-y-2 pl-6 leading-relaxed text-slate-700">
-          <li>
-            <a href="https://www.nadra.gov.pk/" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand">
-              NADRA — National Database &amp; Registration Authority (nadra.gov.pk)
-            </a>{" "}
-            — NADRA&apos;s official website: identity services, fees and announcements.
-          </li>
-          <li>
-            <a href="https://id.nadra.gov.pk/" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand">
-              Pak Identity — NADRA online applications (id.nadra.gov.pk)
-            </a>{" "}
-            — NADRA&apos;s official online portal for CNIC renewal, modification and NICOP.
-          </li>
-          <li>
-            <a href="https://www.nadra.gov.pk/feeStructure" target="_blank" rel="noopener noreferrer" className="font-semibold text-brand">
-              NADRA fee structure (nadra.gov.pk/feeStructure)
-            </a>{" "}
-            — the official processing fees and timelines for CNIC, Smart NIC and NICOP.
-          </li>
+      <section className="mt-12">
+        <h2 className="text-2xl font-bold text-slate-950">Related PixelTools guides</h2>
+        <ul className="mt-4 list-disc space-y-2 pl-6 leading-7">
+          <li><Link href="/guides/how-to-take-a-cnic-photo" className="font-semibold text-blue-700 underline">How to prepare a clear CNIC application photo</Link></li>
+          <li><Link href="/guides/passport-photo-size-pakistan" className="font-semibold text-blue-700 underline">Pakistan passport photo size guide</Link></li>
+          <li><Link href="/guides/cnic-photocopy-online" className="font-semibold text-blue-700 underline">How to make a CNIC photocopy online</Link></li>
+          <li><Link href="/tools/compress-image-to-100kb" className="font-semibold text-blue-700 underline">Compress an image to 100 KB</Link></li>
+          <li><Link href="/tools/compress-image-to-50kb" className="font-semibold text-blue-700 underline">Compress an image to 50 KB</Link></li>
         </ul>
       </section>
 
-      <section className="mt-10">
-        <h2 className="text-2xl font-bold">Frequently asked questions</h2>
-        <div className="mt-4 divide-y divide-slate-200 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+      <section className="mt-12">
+        <h2 className="text-2xl font-bold text-slate-950">Frequently asked questions</h2>
+        <div className="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200">
           {FAQ.map(([q, a]) => (
             <details key={q} className="group p-5">
-              <summary className="cursor-pointer font-medium">{q}</summary>
-              <p className="mt-2 text-slate-600">{a}</p>
+              <summary className="cursor-pointer font-semibold text-slate-900">{q}</summary>
+              <p className="mt-3 leading-7 text-slate-700">{a}</p>
             </details>
           ))}
         </div>
       </section>
 
-      <section className="mt-12 rounded-3xl bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 p-8 text-white shadow-xl sm:p-10">
-        <h2 className="text-2xl font-bold">Make your CNIC photo now</h2>
-        <p className="mt-2 text-white/90">
-          Free, in your browser, no login and no upload. Your photo never leaves your device.
-        </p>
-        <Link
-          href="#photo-tool"
-          className="mt-5 inline-block rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50"
-        >
-          Passport Photo Maker →
-        </Link>
-        <p className="mt-4 text-sm text-white/90">
-          Also see{" "}
-          <Link href="/guides/how-to-take-a-cnic-photo" className="font-semibold text-white">
-            How to Take a CNIC Photo That NADRA Accepts
-          </Link>
-          ,{" "}
-          <Link href="/guides/passport-photo-size-pakistan" className="font-semibold text-white">
-            Passport Photo Size in Pakistan
-          </Link>{" "}
-          and{" "}
-          <Link href="/guides/us-visa-photo-size" className="font-semibold text-white">
-            US Visa Photo Size (2x2 inch)
-          </Link>
-          .
-        </p>
-      </section>
-    </div>
+      <footer className="mt-12 border-t border-slate-200 pt-6 text-sm leading-6 text-slate-500">
+        This guide is informational and is not an official NADRA publication. NADRA's live app
+        instructions and the requirements shown for your specific application take priority.
+        Last reviewed: 1 December 2026.
+      </footer>
+    </article>
   );
 }
