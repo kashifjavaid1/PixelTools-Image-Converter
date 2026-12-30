@@ -9,26 +9,26 @@ const PassportPhotoMaker = dynamic(() => import("@/components/PassportPhotoMaker
 export const metadata: Metadata = {
   title: "Passport Photo Online Free: Make Passport Size Photo at Home",
   description:
-    "Make passport photo online free without login. Create passport size photo online — 35x45mm, 2x2 inch — on mobile, in seconds.",
+    "Prepare a document-photo crop in your browser. Choose dimensions that match your current application instructions, preview the result and download a JPG without uploading your photo.",
   alternates: { canonical: "/guides/passport-photo-online" },
 };
 
 const FAQ: [string, string][] = [
   [
     "Can I make a passport photo online free without login?",
-    "Yes. Open the Passport Photo Maker, upload your photo, choose 35x45mm or 2x2 inch, preview it, and download the JPG — no login, no sign-up, no watermark, and no app download.",
+    "Yes. Open the Passport Photo Maker, upload a genuine photo, select a crop preset that matches your document instructions, preview it and download the JPG. No login or app is needed.",
   ],
   [
     "How to create a passport photo in mobile?",
-    "Open this page on your phone, upload a clear photo taken in front of a plain white wall, choose Pakistan Passport 35x45mm or US Visa 2x2 inch, preview the crop, and download the JPG. No app install is needed.",
+    "Open this page on your phone, upload a clear photo and choose the pixel dimensions specified by your application. Preview the crop and download the JPG. The tool does not verify official photo acceptance.",
   ],
   [
     "Can I make a 2x2 picture online?",
-    "Yes. Choose US Visa (2x2 inch) size in the tool. 2x2 inch is 51x51mm, used for US visa and other documents that ask for a square photo.",
+    "Yes. The tool includes a square crop preset. A square crop is not by itself proof that a photo meets a particular visa or passport authority's digital or printed requirements.",
   ],
   [
     "Can AI create a passport photo?",
-    "AI-generated faces are not accepted for official passport, CNIC or visa documents. Use a real, clear photo of yourself. This tool crops and sizes your real photo — it does not create an AI face.",
+    "Use a genuine, current photograph and do not digitally alter your appearance. This tool only crops and resizes an image; it does not create a face or validate official acceptance.",
   ],
   [
     "Will this tool change my photo background to white?",
@@ -41,9 +41,9 @@ const FAQ: [string, string][] = [
 ];
 
 const STEPS = [
-  "Take a clear photo in bright daylight in front of a plain white wall, camera at eye level about 1 metre away.",
+  "Start with a genuine, clear photo taken in even light. Check the authority's required background and composition rules before using it.",
   "Open the Passport Photo Maker on your phone or computer and upload that photo.",
-  "Choose your size: Pakistan Passport 35x45mm, Pakistan CNIC 35x45mm, or US Visa 2x2 inch.",
+  "Choose the crop dimensions that match the current instructions for your document. The DGIP online-upload preset is 350 × 467 pixels for the categories listed in its e-Services guidance; other presets are generic crops.",
   "Preview the crop, check that your face is centred with head and shoulders visible, then click Download Photo to save your JPG.",
 ];
 
@@ -95,8 +95,8 @@ export default function GuidePage() {
           Passport Photo Online Free
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-white/90">
-          Make a passport photo online free at home — no studio, no app, no login. Upload your photo,
-          choose 35x45mm or 2x2 inch, and download the JPG in seconds.
+          Prepare a document-photo crop at home without installing an app. Upload a genuine photo, select
+          the dimensions required by your application, and download the JPG.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
@@ -121,7 +121,7 @@ export default function GuidePage() {
             <li>A phone or computer with a browser — no app install needed.</li>
             <li>A plain white wall and bright, even daylight.</li>
             <li>A clear, recent photo of yourself: face straight, eyes open, mouth closed.</li>
-            <li>Know your size: Pakistan passport / CNIC is 35x45mm, US visa is 2x2 inch.</li>
+            <li>Know the exact requirements: digital pixel dimensions, printed dimensions, file type, file size and background may differ.</li>
           </ul>
           <p className="mt-3 leading-relaxed text-slate-700">
             This is a passport photo maker online free without login tool. Your photo is processed in
@@ -134,13 +134,12 @@ export default function GuidePage() {
       <section id="photo-tool" className="mt-10 scroll-mt-24">
         <h2 className="text-2xl font-bold">Make your passport photo here — free tool</h2>
         <p className="mt-3 leading-relaxed text-slate-700">
-          No need to go anywhere else: the free photo maker is right here on this page. Drop
-          your photo, choose the <strong>35x45mm</strong> size for a passport photo or the <strong>US Visa (2x2 inch)</strong> size for a visa photo, adjust the crop so
-          your face is centred, and download the JPG. Everything runs in your browser — your photo
-          is never uploaded.
+          The photo maker is embedded below. Select a crop preset that matches your document's current
+          instructions, adjust the frame and download the JPG. The tool crops and resizes pixels; it
+          does not validate background, face position, recency or other official photo rules.
         </p>
         <div className="mt-5">
-          <PassportPhotoMaker defaultSize="pk-passport" />
+          <PassportPhotoMaker defaultSize="pk-online" />
         </div>
       </section>
 
@@ -173,9 +172,9 @@ export default function GuidePage() {
         <h2 className="text-2xl font-bold">Which size should you choose?</h2>
         <div className="mt-5 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
           <ul className="list-disc space-y-2 pl-5 text-slate-700">
-            <li><strong>Pakistan passport / CNIC:</strong> 35x45mm — about 1.38 x 1.77 inches, about 413 x 531 pixels at 300 DPI.</li>
-            <li><strong>US visa:</strong> 2x2 inch — 51 x 51mm, about 600 x 600 pixels at 300 DPI, square.</li>
-            <li><strong>Other forms:</strong> read what the form asks for. Do not guess — using the wrong size is the most common reason a photo is rejected.</li>
+            <li><strong>DGIP online passport categories:</strong> DGIP's e-Services page lists a 350 × 467 pixel JPEG/JPG photo on a white background, up to 3 MB, for the categories described there.</li>
+            <li><strong>US digital visa photo:</strong> square JPEG, 600 × 600 to 1200 × 1200 pixels, up to 240 KB for the digital-image categories described by the Department of State. Printed 2 × 2 inch rules are separate.</li>
+            <li><strong>Other documents:</strong> check the current authority instructions. A generic 35 × 45 mm crop is not a universal passport or ID-photo requirement.</li>
           </ul>
           <p className="mt-3 leading-relaxed text-slate-700">
             Always re-check the official rules of the office or embassy you are applying to, because
@@ -188,11 +187,11 @@ export default function GuidePage() {
         <h2 className="text-2xl font-bold">Tips for a photo that gets accepted</h2>
         <div className="mt-5 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
           <ul className="list-disc space-y-2 pl-5 text-slate-700">
-            <li>Use a plain white wall — the tool does not replace a coloured or busy background.</li>
-            <li>No filters, beauty mode or heavy editing. Keep the photo natural and sharp.</li>
-            <li>No sunglasses or hat, unless for religious reasons.</li>
-            <li>Keep your face in the centre, with head and shoulders visible.</li>
-            <li>For printing, use matte photo paper. For online forms, upload the JPG you downloaded.</li>
+            <li>Follow the issuing authority's required background and lighting rules.</li>
+            <li>Do not use filters or edits that change your appearance.</li>
+            <li>Check face position, expression, headwear and glasses rules for the specific document.</li>
+            <li>Keep the entire face visible and inspect the result at full size.</li>
+            <li>For digital uploads, match the required pixel dimensions, format and file-size limit.</li>
           </ul>
         </div>
       </section>
