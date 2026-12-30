@@ -1345,22 +1345,22 @@ export const CONTENT: Record<string, ToolContent> = {
   "passport-photo-maker": {
     title: "Passport Photo Maker Online Free (Pakistan)",
     description:
-      "Passport photo maker online free, no login: 35x45mm and 2x2 inch sizes, exact pixels, print sheet included. Crop and download — no upload, fully private.",
+      "Create a photo crop in your browser using selected pixel dimensions. Includes a DGIP online-upload preset and a square crop preset. Free, private and no sign-up.",
     h1: "Free Passport Photo Maker: Make Passport Size Photo Online",
     intro: [
-      "Need a passport photo online? This passport photo maker online free lets you create passport size photo online free — for Pakistan passport, CNIC, US visa and other documents. Upload your photo, choose your size, and download a print-ready JPG in seconds.",
-      "It works as a passport image maker, passport image resizer and passport image converter in one place: it sets the exact size in mm, inches, pixels and cm, and saves a JPG you can use for online forms and printing.",
+      "Need to prepare a digital document photo? Upload a real photo, choose a crop preset that matches the current instructions for your application, preview it and download a JPG. The tool includes a DGIP online-upload preset (350 × 467 pixels) and other common crop ratios; it does not decide whether an authority will accept your photo.",
+      "The tool crops and resizes an image to the selected pixel dimensions and saves a JPG. Print dimensions depend on the pixel count and the print resolution; online forms may specify different pixel dimensions, file types and size limits.",
       "Everything happens in your browser. Your photo is never uploaded to a server — no login, no sign-up, no watermark.",
     ],
     steps: [
       "Upload your photo by dropping it on the upload area or choosing a file.",
-      "Choose your document size: Pakistan Passport (35x45mm), Pakistan CNIC (35x45mm), or US Visa (2x2 inch).",
+      "Choose the crop preset that matches your document instructions. The DGIP online-upload preset is 350 × 467 pixels; the 35 × 45 mm option is a generic print crop, not a universal Pakistan passport or CNIC requirement.",
       "Crop your photo: drag the box to frame your face, drag the corner to resize it.",
       "Preview the cropped photo and check that your face is centred, with head and shoulders visible.",
       "Click Download Photo to save your JPG. For a white background, take your photo in front of a plain white wall.",
     ],
     why: [
-      "Common sizes: Pakistan Passport 35x45mm, Pakistan CNIC 35x45mm, US Visa 2x2 inch (51x51mm).",
+      "Includes a DGIP online-upload crop (350 × 467 pixels), a generic 35 × 45 mm print crop and a square 2 × 2 inch crop. Check your issuing authority's current rules before choosing.",
       "Works best with a plain background — take your photo in front of a plain white wall for a clean, official look.",
       "Passport photo maker online free without login — no account, no watermark, no upload, your photo stays on your device.",
       "Works on mobile and computer — create a passport photo in mobile without any app.",
@@ -1368,16 +1368,16 @@ export const CONTENT: Record<string, ToolContent> = {
     ],
     guide: [
       {
-        heading: "Pakistan passport photo size in Pakistan — mm, inches, pixels, cm",
+        heading: "DGIP online passport photo dimensions",
         paragraphs: [
-          "Pakistan passport photo size is 35mm wide x 45mm high (35x45mm). That is about 1.38 x 1.77 inches, about 3.5 x 4.5 cm, and about 413 x 531 pixels at 300 DPI. The ratio is about 7:9. The photo must show your full face, front view, with a plain white background.",
-          "If a form asks for passport photo size in pixels, use 413 x 531 pixels at 300 DPI. If it asks for passport photo size in inches in Pakistan, use 1.38 x 1.77 inches. Always re-check the official NADRA / passport office rules before you submit, because requirements can change.",
+          "DGIP's published e-Services instructions list a colour photo with a plain white background, 350 × 467 pixels, in JPEG/JPG format and no more than 3 MB for the passport-application categories described on that page. Use the DGIP online-upload preset when those are the requirements shown for your application.",
+          "Do not substitute a 35 × 45 mm print crop for the DGIP digital-upload dimensions. A digital upload is specified in pixels and file size; a printed photo is specified by physical dimensions. Follow the instructions for the exact service you are using.",
         ],
       },
       {
         heading: "US visa photo size — 2x2 inch",
         paragraphs: [
-          "US visa photo size is 2x2 inch (51 x 51mm, 5.1 x 5.1 cm, about 600 x 600 pixels at 300 DPI). It is square, with a plain white background, full face and front view. To make a 2x2 picture online, choose US Visa (2x2 inch) in this tool, preview the crop, and download the JPG.",
+          "For some US visa processes, a printed photo must be 2 × 2 inches (51 × 51 mm). Digital image requirements are different: the US Department of State specifies a square JPEG between 600 × 600 and 1200 × 1200 pixels, no more than 240 KB, for the digital image categories described in its guidance. This tool's square 600 × 600 preset only sets the crop; it does not validate head position, background or other photo rules.",
           "2x2 passport photo online free is also used for other documents that ask for a square 2x2 photo. Always check the exact rules of the office or embassy you are applying to.",
         ],
       },
@@ -1385,13 +1385,13 @@ export const CONTENT: Record<string, ToolContent> = {
         heading: "Passport image size — resizer and converter",
         paragraphs: [
           "Passport image size means the width and height your photo must be in pixels, inches or mm. This tool works as a passport image resizer: it crops and resizes your photo to the size you choose, such as 35x45mm or 2x2 inch, and as a passport image converter: it saves the result as a JPG you can upload to forms.",
-          "If a form asks for passport image size in pixels, use 413 x 531 pixels for Pakistan passport (35x45mm) and 600 x 600 pixels for US visa (2x2 inch) at 300 DPI. If the file is too large after making the photo, use Compress Image to 100KB or Compress Image to 50KB.",
+          "For DGIP online passport categories whose instructions specify 350 × 467 pixels, use that preset. For US digital visa images, the official guidance allows a square image from 600 × 600 to 1200 × 1200 pixels and a maximum file size of 240 KB. Check the current application instructions before uploading.",
         ],
       },
       {
         heading: "How to create a passport photo in mobile",
         paragraphs: [
-          "Open this page on your phone, upload a clear photo taken in bright daylight in front of a plain white wall, choose Pakistan Passport 35x45mm or US Visa 2x2 inch, preview the crop, and download the JPG. No app install and no login is needed.",
+          "Open this page on your phone, upload a clear, unaltered photo, choose the pixel dimensions required by your application, preview the crop and download the JPG. The tool does not check whether the image meets all official composition rules.",
           "Keep your phone at eye level, about 1 metre away, face straight, eyes open, mouth closed. Do not use filters, beauty mode or heavy editing, and do not wear sunglasses or a hat unless for religious reasons.",
         ],
       },
@@ -1405,8 +1405,8 @@ export const CONTENT: Record<string, ToolContent> = {
       {
         heading: "Passport photo size in pixels — full table (300 and 600 DPI)",
         paragraphs: [
-          "If a form or portal asks for passport photo size in pixels, use these numbers. Pakistan passport and CNIC photos are 35x45mm: that is 413 x 531 pixels at 300 DPI, or 827 x 1063 pixels at 600 DPI for extra-sharp printing. US visa photos are 2x2 inch: 600 x 600 pixels at 300 DPI, or 1200 x 1200 pixels at 600 DPI.",
-          "For online passport applications in Pakistan, the application portal commonly asks for a digital photo of 350 x 467 pixels. Portal requirements can change, so always check the exact size on the portal before you apply. And if your finished photo file is too large for an upload limit, compress it with Compress Image to 100KB or Compress Image to 50KB after making it here.",
+          "Pixel dimensions for an online upload must come from that application's current instructions. DGIP's published e-Services instructions list 350 × 467 pixels for the passport-application categories described there. US digital visa images use a square format between 600 × 600 and 1200 × 1200 pixels. Physical print dimensions are a separate requirement.",
+          "DGIP's e-Services page lists a 350 × 467 pixel JPEG/JPG photo on a white background, no more than 3 MB, for specified online passport application categories. Check the exact service instructions because requirements can vary. Do not compress the file to 50 KB or 100 KB unless your own upload screen specifies that limit.",
         ],
       },
     ],
@@ -1420,23 +1420,23 @@ export const CONTENT: Record<string, ToolContent> = {
     faq: [
       [
         "What is the passport photo size in Pakistan?",
-        "Pakistan passport photo size is 35mm x 45mm (about 1.38 x 1.77 inches, about 3.5 x 4.5 cm, about 413 x 531 pixels at 300 DPI). This tool crops to that size. Always re-check official NADRA / passport office rules before you submit.",
+        "For the DGIP online passport application categories listed in its e-Services guidance, the photo specification is 350 × 467 pixels, JPEG/JPG, white background and no more than 3 MB. This tool includes that crop preset. Always follow the current instructions shown for your specific service.",
       ],
       [
         "What is passport photo size in inches?",
-        "Pakistan passport photo size in inches is about 1.38 x 1.77 inches (35x45mm). US visa photo size in inches is 2 x 2 inches (51x51mm).",
+        "A 35 × 45 mm crop is a physical print size, not the DGIP online-upload pixel specification. A US printed visa photo may be 2 × 2 inches when the application instructions require a printed photo; digital requirements are separate.",
       ],
       [
         "What is passport photo size in pixels?",
-        "At 300 DPI, Pakistan passport photo size in pixels is about 413 x 531 pixels (35x45mm). US visa 2x2 inch photo size in pixels is about 600 x 600 pixels. Passport size pic size in pixels depends on DPI, so check what the form asks for.",
+        "DGIP's published online-upload dimensions for the specified passport categories are 350 × 467 pixels. US digital visa images must be square and between 600 × 600 and 1200 × 1200 pixels. Do not calculate an online upload size from DPI; use the pixel dimensions in the current official instructions.",
       ],
       [
         "What is passport photo size in cm?",
-        "Pakistan passport photo size in cm is about 3.5 x 4.5 cm (35x45mm). US visa photo size in cm is 5.1 x 5.1 cm (2x2 inch).",
+        "A 35 × 45 mm crop equals 3.5 × 4.5 cm, but this is a generic print crop in this tool, not the DGIP digital-upload specification. A 2 × 2 inch printed photo equals about 5.1 × 5.1 cm.",
       ],
       [
         "What is a passport size photo?",
-        "A passport size photo is a small head-and-shoulders photo in the size a passport, CNIC or visa form asks for — in Pakistan usually 35x45mm, in the US usually 2x2 inch. It must show your full face, front view, with a plain white background.",
+        "A passport-size photo is a portrait image prepared to the dimensions and composition rules of the issuing authority. Those rules differ by country, document type and whether the photo is printed or uploaded digitally.",
       ],
       [
         "Can I make a passport photo online free without login?",
@@ -1448,11 +1448,11 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "How to create a passport photo in mobile?",
-        "Open this page on your phone, upload a clear photo taken in front of a plain white wall, choose Pakistan Passport 35x45mm or US Visa 2x2 inch, preview the crop, and download the JPG. No app install is needed.",
+        "Open this page on your phone, upload a clear photo, select the pixel dimensions that match your current application instructions, preview the crop and download the JPG. No app install is needed.",
       ],
       [
         "Can AI create a passport photo?",
-        "AI-generated faces are not accepted for official passport, CNIC or visa documents. Use a real, clear photo of yourself taken in daylight. This tool crops and sizes your real photo — it does not create an AI face.",
+        "Use a genuine, current photograph and do not digitally alter your appearance. The tool only crops and resizes the image; it does not create a face or validate acceptance by an issuing authority.",
       ],
       [
         "Will this tool change my photo background to white?",
@@ -1460,7 +1460,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "What is passport image size?",
-        "Passport image size is the width and height your photo must be — for Pakistan 35x45mm (413 x 531 pixels at 300 DPI), for US visa 2x2 inch (600 x 600 pixels at 300 DPI). Passport image size in inches is 1.38 x 1.77 inches for Pakistan and 2 x 2 inches for US visa.",
+        "Image dimensions depend on the specific document and whether the image is for digital upload or printing. For the DGIP online categories listed in its e-Services guidance, use 350 × 467 pixels; for US digital visa images, use a square image between 600 × 600 and 1200 × 1200 pixels.",
       ],
       [
         "Can I use this as a passport image resizer or converter?",
@@ -1476,11 +1476,12 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "What is the passport photo size in pixels for printing?",
-        "For printing, use 300 DPI or higher: 35x45mm is 413 x 531 pixels at 300 DPI and 827 x 1063 pixels at 600 DPI. US visa 2x2 inch is 600 x 600 pixels at 300 DPI and 1200 x 1200 pixels at 600 DPI. This tool saves the standard 300 DPI sizes, which print sharply at the real photo size.",
+        "For print work, pixel dimensions and DPI together determine physical print size. For online uploads, do not rely on DPI calculations: use the exact pixel dimensions requested by the application. The tool crops to pixels and does not guarantee photo acceptance.",
       ],
     ],
     related: ["image-resizer", "image-compressor", "compress-image-to-100kb"],
     seeAlso: [{label: "Image Resizer", href: "/tools/image-resizer"}, {label: "Image Compressor", href: "/tools/image-compressor"}, {label: "Compress Image to 100KB", href: "/tools/compress-image-to-100kb"}],
+    sources: [{ label: "DGIP e-Services: online passport photo specifications", href: "https://dgip.gov.pk/eServices/online-passport.php" }, { label: "US Department of State: digital image requirements", href: "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html" }],
   },
 
   "cnic-photocopy-maker": {
