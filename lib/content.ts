@@ -91,12 +91,12 @@ export const CONTENT: Record<string, ToolContent> = {
   "compress-image-to-50kb": {
     title: "Compress Image to 50KB Online (Free)",
     description:
-      "Compress a photo to 50KB or less online, free — for NADRA Pak-Identity, PPSC, FBISE, NTS and FPSC application photos. JPG, PNG, WebP. No upload, no sign-up.",
+      "Compress a JPG, PNG or WebP image to 50KB or less in your browser. Preview the result before downloading. Free and private.",
     h1: "Compress Image to 50KB Online",
     intro: [
       "Many application forms, exam portals and upload pages only accept a photo or document scan under 50 KB. This tool shrinks your image to 50 KB or less, right in your browser.",
       "You do not need to guess a quality setting. The tool searches for the highest quality that still fits under the limit. Your image is never uploaded.",
-      "In Pakistan, this 50 KB limit most often comes from online application portals — NADRA Pak-Identity, PPSC, FBISE, NTS, FPSC, and board and university admission forms. If the form rejected your photo for being too large, this is the tool that brings it under the limit.",
+      "A 50 KB limit is only right when the form or upload screen specifically asks for 50 KB or less. Different organisations and applications use different file-size, format and pixel-dimension rules. Check the instructions for your exact application before using the downloaded image.",
     ],
     steps: [
       "Drop your JPG, PNG or WebP image onto the upload area, or click to choose a file.",
@@ -128,7 +128,7 @@ export const CONTENT: Record<string, ToolContent> = {
       {
         heading: "The 50 KB limit on Pakistan application portals",
         paragraphs: [
-          "Most Pakistan job and exam portals set a maximum photo size, and 50 KB is one of the most common limits. PPSC and FPSC job applications, NTS tests, FBISE and board forms, and NADRA Pak-Identity uploads all ask for a small JPG photo. The exact limit and dimensions can change with each advertisement, so always read the form instructions first, then compress your photo here to match.",
+          "There is no universal 50 KB rule for Pakistani job, exam, identity or passport applications. Each organisation and each application may specify a different maximum file size, image format and pixel dimensions. Use the limit shown on your current application page or official instructions; this tool only reduces the file size and does not verify whether the photo meets every other requirement.",
           "Portals usually ask for two files: your photo and your signature scan. Both have size limits. Compress each one separately with this tool, and keep the original scans saved — if a form asks for a different size later, you can make a new copy without scanning again.",
         ],
       },
@@ -165,8 +165,8 @@ export const CONTENT: Record<string, ToolContent> = {
         "Upload your photo here, wait while the tool finds the best quality under 50 KB, check the preview, and click Download Image. The downloaded JPG is the file you upload to the form.",
       ],
       [
-        "Can I use this for NADRA, PPSC, FBISE, NTS or FPSC photo upload?",
-        "Yes — this tool is made for exactly that. These portals commonly ask for a JPG photo under a set size such as 50 KB. Check the exact limit in your form or advertisement, compress your photo to that size here, and upload the result. Your photo is processed in your browser and never uploaded to us.",
+        "Will a 50 KB file be accepted by my application form?",
+        "Only if your current application instructions allow a file of 50 KB or less and accept the output format and dimensions. Requirements vary by organisation, post, service and application cycle. Check the official upload instructions first. This tool changes file size; it does not certify that an application will accept the photo.",
       ],
       [
         "Can I compress an image to a different size, like 20KB, 40KB, 150KB or 300KB?",
@@ -185,7 +185,7 @@ export const CONTENT: Record<string, ToolContent> = {
     intro: [
       "Yes — drop your image here and download it at 10 KB or less. The tool finds the highest quality that still fits under the limit, so your signature or small photo stays clear and your upload is accepted.",
       "You do not need to guess a quality setting or try again and again. Upload a JPG, PNG or WebP, and the tool does the work in your browser — your photo is never uploaded.",
-      "Ten KB is the most common signature limit on exam and job forms. In India, many exam portals cap a signature at 10 KB — but be careful: some Indian exams, like NEET UG, JEE Main and CUET UG, ask for a photo of at least 10 KB, so a file under 10 KB would be rejected there. Always read whether your form wants under 10 KB or at least 10 KB. Last checked: 27 November 2026.",
+      "Some forms set very small maximum or minimum file-size limits for signatures and photos. Do not assume that every form wants a file under 10 KB: an instruction may specify a minimum size, a maximum size, or a permitted range. Read the exact wording before downloading a compressed image.",
     ],
     steps: [
       "Drop your JPG, PNG or WebP image onto the upload area, or click to choose a file.",
@@ -212,8 +212,8 @@ export const CONTENT: Record<string, ToolContent> = {
         heading: "Which forms ask for 10 KB",
         paragraphs: [
           "The 10 KB limit shows up where the image itself is small: the signature box on an exam or recruitment form, a thumb impression, or the photo field on an older registration system. A clean signature in black ink on white paper, cropped close and about 300 x 120 pixels, fits comfortably under 10 KB.",
-          "In India, exam portals commonly cap a signature at 10 KB — the SSC and UPSC signature rule is the best-known example. But the same number can mean the opposite: NEET UG, JEE Main and CUET UG ask for a photo of at least 10 KB, so a file just under 10 KB is rejected there. The words on your form decide everything — 'maximum 10 KB' means under, 'minimum 10 KB' means over.",
-          "In Pakistan, the photo limits we verified are higher than this: the Pak Navy asks for a photo under 20 KB, the DGIP online passport portal asks for a photo under 20 KB, PPSC is safest under 25 KB, and FPSC under 30 KB. NTS is different: its official rule is a passport-size photo on a blue or white background, with a maximum of 5 MB for all images — it sets no pixel size and no KB limit. So use this page when your form names 10 KB, and read your own slip first.",
+          "A 10 KB tool is useful only when the application explicitly permits or requires a file at or below that limit. If the form says 'at least 10 KB', this tool may produce a file that is too small. Check whether the requirement is a maximum, minimum or range, and verify the downloaded file's actual size.",
+          "Do not use a generic 10 KB target for a government or exam application unless its current official instructions specify that limit. Some applications require much larger files, and others specify a minimum rather than a maximum. The upload instructions for your own application take priority.",
         ],
       },
       {
@@ -235,7 +235,7 @@ export const CONTENT: Record<string, ToolContent> = {
       {
         heading: "10 KB, 15 KB or 20 KB — which limit is yours",
         paragraphs: [
-          "Use the limit your form gives you. A signature box is usually 10 KB. A form photo is usually 20 KB — Pak Navy and DGIP online passport both ask for under 20 KB. If your form gives a range like 10 KB to 20 KB, 15 KB is the safe middle value.",
+          "Use the exact limit written on your own form. A 10 KB maximum, a 10 KB minimum and a 10–20 KB range are three different requirements. If a range is given, choose a value comfortably inside it and check the actual downloaded file size.",
           "If your form allows 15 or 20 KB, you can keep more detail by using that limit instead. Compress Image to 15KB and Compress Image to 20KB are the pages for those limits, and the tool on this page also has a box where you can type your own size — 15, 20, 25 or any number from 5 to 5000 KB.",
           "Other tools also make a 10 KB file. This tool searches for the best quality that fits, keeps the quality at or above 60 percent when it can, shows the real output size, and never enlarges a file that is already small enough.",
         ],
@@ -245,10 +245,10 @@ export const CONTENT: Record<string, ToolContent> = {
             ["5 KB", "Signature, thumb impression, tiny thumbnail"],
             ["10 KB", "Signature box, small ID photo"],
             ["15 KB", "Safe middle of a 10 to 20 KB range"],
-            ["20 KB", "Pak Navy photo, DGIP online passport photo"],
-            ["25 KB", "PPSC photo (safest under 25 KB)"],
-            ["30 KB", "FPSC photo (under 30 KB)"],
-            ["5 MB cap", "NTS — no fixed KB limit, read your slip"],
+            ["20 KB", "Only when the application specifies a 20 KB maximum"],
+            ["25 KB", "Only when the application specifies a 25 KB maximum"],
+            ["30 KB", "Only when the application specifies a 30 KB maximum"],
+            ["5 MB", "Example of a larger upload limit; check the current form"],
           ],
         },
       },
@@ -283,7 +283,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "Can I compress a signature to 10KB here?",
-        "Yes. Upload your signature scan the same way as a photo. There is no official Pakistani signature size in pixels, so compress the scan to under 10 KB and check that it is still clear and readable. A common practice is 300 x 80 pixels under 20 KB, and a smaller scan fits 10 KB the same way.",
+        "Yes. Upload your signature scan the same way as a photo. There is no single signature pixel size or file-size rule that applies to every Pakistani form. Follow the dimensions and file-size limit stated by the organisation. After compression, zoom in and confirm that the signature remains legible.",
       ],
       [
         "How do I compress an image to 10KB?",
@@ -291,7 +291,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "My form says the photo must be at least 10 KB — should I use this page?",
-        "No. This page makes files under 10 KB, and a file under 10 KB would be rejected by a form that wants at least 10 KB — NEET UG, JEE Main and CUET UG are examples. Use the 15 KB or 20 KB page instead, and check the real size before you upload, so the file is above 10 KB and below your form's maximum.",
+        "Not if your form requires at least 10 KB. This tool is designed to produce a file under 10 KB, so it may fail a minimum-size rule. Use a tool or setting that keeps the file inside the exact range specified by your application.",
       ],
       [
         "How do I compress a signature to 10KB?",
@@ -305,12 +305,12 @@ export const CONTENT: Record<string, ToolContent> = {
   "compress-image-to-20kb": {
     title: "Compress Image to 20KB Online (Free)",
     description:
-      "Compress a photo to 20KB or less online, free — for Pak Navy, DGIP online passport, NTS, PPSC and FPSC forms. JPG, PNG, WebP. No upload, no sign-up.",
+      "Compress a JPG, PNG or WebP image to 20KB or less in your browser. Preview the result before downloading. Free and private.",
     h1: "Compress Image to 20KB Online",
     intro: [
       "Yes — drop your photo here and download it at 20 KB or less. The tool finds the highest quality that still fits under the limit, so your form photo stays sharp and your upload is accepted.",
       "You do not need to guess a quality setting or try again and again. Upload a JPG, PNG or WebP, and the tool does the work in your browser — your photo is never uploaded.",
-      "In Pakistan, the 20 KB limit most often comes from strict government and exam forms: the Pak Navy asks for a photo under 20 KB, and the DGIP online passport portal asks for a photo under 20 KB. PPSC is safest under 25 KB, FPSC under 30 KB, and NTS sets a 5 MB cap with no fixed KB limit — so always read the limit on your own form or slip. Last checked: 27 November 2026.",
+      "A 20 KB target is appropriate only when the application explicitly sets a 20 KB maximum. File-size rules vary, and a form may also require a particular image format, pixel dimensions, background or aspect ratio. Check the current instructions for the exact application before using this tool.",
     ],
     steps: [
       "Drop your JPG, PNG or WebP image onto the upload area, or click to choose a file.",
@@ -336,9 +336,9 @@ export const CONTENT: Record<string, ToolContent> = {
       {
         heading: "Which Pakistani forms ask for 20 KB",
         paragraphs: [
-          "The Pak Navy asks for a photo under 20 KB, and the DGIP online passport portal asks for a photo under 20 KB. These are the strictest common limits in Pakistan, which is why a dedicated 20 KB tool exists — a 50 KB file would be rejected there.",
-          "Other portals are a little more generous. PPSC is safest under 25 KB, and FPSC under 30 KB. NTS is different: its official rule is a passport-size photo on a blue or white background, with a maximum of 5 MB for all images — it sets no pixel size and no KB limit. Many individual NTS forms still ask for 20 to 50 KB, so read your own slip or advertisement and compress to the number it gives.",
-          "When a form gives no number at all, 20 KB is the safe choice. A photo under 20 KB passes the strictest portals, so it also passes any portal that allows 25, 30 or 50 KB. Check the limit in your own advertisement first — PPSC publishes its rules at ppsc.gop.pk, FPSC at fpsc.gov.pk, and DGIP at onlinemrp.dgip.gov.pk/photo-requirements.",
+          "A 20 KB maximum is not a universal rule for Pakistani applications. Do not assume that a 50 KB image will be rejected, or that a 20 KB image will be accepted. Check the current application instructions and match the file size, format and pixel dimensions they specify.",
+          "Different organisations publish different limits, and the rules may change between services or application cycles. Do not transfer a requirement from one portal to another. Use the current official instructions displayed for the application you are submitting.",
+          "If the form does not state a file-size limit, do not invent one. Use a clear image in the required format and dimensions, and consult the organisation's official help channel if the upload screen does not explain its rules.",
         ],
       },
       {
@@ -360,7 +360,7 @@ export const CONTENT: Record<string, ToolContent> = {
       {
         heading: "20 KB, 25 KB or 50 KB — which limit is yours",
         paragraphs: [
-          "Use the limit your form gives you. Pak Navy and DGIP online passport: 20 KB. PPSC: 25 KB. FPSC: 30 KB. NTS: read your slip — the official cap is 5 MB, but your form may ask for 20 to 50 KB.",
+          "Use the maximum, minimum or permitted range written on the current application. A 20 KB target is not automatically safer than 50 KB: excessive compression can make a face, signature or document unreadable.",
           "If your form allows 25 or 50 KB, you can keep more detail by using that limit instead. Compress Image to 50KB is the page for the 50 KB limit, and the tool on this page also has a box where you can type your own size — 25, 30, 40 or any number from 5 to 5000 KB.",
           "Other tools also make a 20 KB file. This tool searches for the best quality that fits, shows the real output size, and never enlarges a file that is already small enough.",
         ],
@@ -421,7 +421,7 @@ export const CONTENT: Record<string, ToolContent> = {
       "Reduce any photo to 100 KB or less online. Supports JPG, PNG and WebP, runs in your browser, no upload and no sign-up. Free and private.",
     h1: "Compress Image to 100KB Online",
     intro: [
-      "A limit of 100 KB is common for profile pictures, ID photos and document uploads. This tool reduces your image to 100 KB or less, right in your browser.",
+      "When an upload form allows up to 100 KB, this tool can reduce your image to that limit or less. Always check the form's exact maximum, accepted format and pixel dimensions.",
       "It picks the best quality for you, so you do not have to try setting after setting. Nothing is uploaded.",
     ],
     steps: [
@@ -435,7 +435,7 @@ export const CONTENT: Record<string, ToolContent> = {
       "More detail kept than at 50 KB, so photos and documents stay clearer.",
       "No account, no watermark, no upload.",
       "Works in modern browsers on phone and computer.",
-      "Meets the classic 100 KB upload limit.",
+      "Useful when your form specifies a 100 KB maximum.",
       "Keeps faces and text as clear as the limit allows.",
     ],
     guide: [
@@ -455,7 +455,7 @@ export const CONTENT: Record<string, ToolContent> = {
       {
         heading: "The 100 KB limit shows up everywhere",
         paragraphs: [
-          "University admissions, scholarship forms, exam registrations and job portals commonly cap photo uploads around 100 KB. If your photo is only slightly over, this tool reaches the limit with barely any visible change. Aim a touch under — about 95 KB — so a strict portal never rejects you on a rounding difference.",
+          "Some forms set a 100 KB maximum, while others allow more or less. If your image is only slightly over the limit, this tool can reduce it; check the preview for visible quality loss and confirm the downloaded file is below the stated maximum.",
           "If the portal still refuses a file that is under the limit, the problem is usually the dimensions, not the size: many forms also require an exact pixel size. Resize the photo with the Image Resizer as well, and it will normally go through.",
         ],
       },
