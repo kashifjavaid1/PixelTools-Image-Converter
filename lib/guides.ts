@@ -121,10 +121,10 @@ export const GUIDES: Guide[] = [
     slug: "passport-photo-online",
     title: "Passport Photo Online Free: Make Passport Size Photo at Home",
     description:
-      "Make passport photo online free without login. Create passport size photo online — 35x45mm, 2x2 inch — on mobile, in seconds.",
+      "Prepare a document-photo crop in your browser. Choose dimensions that match your current application instructions, preview the result and download a JPG without uploading your photo.",
     h1: "Passport Photo Online Free",
     intro:
-      "Make a passport photo online free at home — no studio, no app. Upload your photo, choose 35x45mm or 2x2 inch, and download the JPG.",
+      "Prepare a document-photo crop at home without installing an app. Upload a genuine photo, select the dimensions required by your application, and download the JPG.",
   },
   {
     slug: "cnic-photocopy-online",
