@@ -8,7 +8,7 @@ import { fmt } from "@/lib/image";
 // guide on this site points to.
 const SIZES = [
   { id: "pk-online", label: "DGIP online portal 350x467 px", w: 350, h: 467 },
-  { id: "pk-passport", label: "Pakistan Passport 35x45mm", w: 413, h: 531 },
+  { id: "pk-passport", label: "35x45mm print crop (check your form)", w: 413, h: 531 },
   { id: "pk-cnic", label: "35x45mm crop (use only if your form asks)", w: 413, h: 531 },
   { id: "ppsc", label: "PPSC Photo 413x531 px (under 25 KB)", w: 413, h: 531 },
   { id: "us-visa", label: "US Visa 2x2 inch (51x51mm)", w: 600, h: 600 },
@@ -135,9 +135,8 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
   const [img, setImg] = useState<HTMLImageElement | null>(null);
   const [dim, setDim] = useState({ w: 0, h: 0 });
   const [sizeIdx, setSizeIdx] = useState(() => {
-    // No defaultSize given: keep the old default (Pakistan Passport),
-    // even though the DGIP size is now first in the list.
-    if (!defaultSize) return SIZES.findIndex((s) => s.id === "pk-passport");
+    // Default to the documented DGIP online-upload dimensions.
+    if (!defaultSize) return SIZES.findIndex((s) => s.id === "pk-online");
     const idx = SIZES.findIndex((s) => s.id === defaultSize);
     return idx >= 0 ? idx : 0;
   });
