@@ -83,12 +83,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "passport-photo-size-pakistan",
-    title: "Passport Photo Size in Pakistan: 35x45mm, Inches, Pixels & Cm",
+    title: "Pakistan Online Passport Photo Size: DGIP 350x467 Pixels",
     description:
-      "Passport photo size in Pakistan is 35x45mm (1.38x1.77 inches, 413x531 pixels, 3.5x4.5 cm). Learn exact size + how to make it online free.",
-    h1: "Passport Photo Size in Pakistan",
+      "DGIP e-Services lists a 350x467 pixel colour JPEG/JPG photo on a white background, up to 3MB, for specified online passport categories. Check your service instructions.",
+    h1: "Pakistan Online Passport Photo Size: 350x467 Pixels",
     intro:
-      "Pakistan passport photo size is 35x45mm. This guide shows the exact size in inches, pixels and cm, plus how to make it online free in seconds.",
+      "See the DGIP-published digital photo dimensions, file format, background and maximum file size for the passport-application categories listed in its e-Services guidance.",
   },
   {
     slug: "cnic-photo-size-pakistan",
@@ -110,12 +110,12 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "us-visa-photo-size",
-    title: "US Visa Photo Size: 2x2 Inch (51x51mm) Guide",
+    title: "US Visa Digital Photo Requirements: 600–1200 px and 240 KB",
     description:
-      "US visa photo size is 2x2 inch (51x51mm, 600x600 pixels). Learn exact size, background rules, and how to make a 2x2 photo online free.",
-    h1: "US Visa Photo Size: 2x2 Inch",
+      "Official digital photo rules: square JPEG from 600 to 1200 pixels, maximum 240 KB, plus appearance rules. Printed 2x2 inch requirements are separate.",
+    h1: "US Visa Digital Photo Requirements",
     intro:
-      "US visa needs a 2x2 inch square photo. This guide shows the exact size in mm, cm and pixels, plus how to make it online free.",
+      "Learn the Department of State's digital-image specifications and how they differ from printed 2x2 inch photos.",
   },
   {
     slug: "passport-photo-online",
