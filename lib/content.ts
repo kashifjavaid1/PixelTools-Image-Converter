@@ -2120,7 +2120,7 @@ export const CONTENT: Record<string, ToolContent> = {
     ],
     related: ["passport-photo-maker", "compress-image-to-50kb", "image-resizer"],
     seeAlso: [{"label": "Passport Photo Maker", "href": "/tools/passport-photo-maker"}, {"label": "Passport Photo Size in Pakistan — guide", "href": "/guides/passport-photo-size-pakistan"}, {"label": "Compress Image to 50KB", "href": "/tools/compress-image-to-50kb"}],
-    sources: [{"label": "DGIP photo requirements", "href": "https://onlinemrp.dgip.gov.pk/photo-requirements"}, {"label": "Pak Identity portal (NADRA)", "href": "https://id.nadra.gov.pk"}],
+    sources: [{"label": "DGIP e-Services: online passport photo specifications", "href": "https://dgip.gov.pk/eServices/online-passport.php"}, {"label": "Pak Identity portal (NADRA)", "href": "https://id.nadra.gov.pk"}],
   },
 };
 
