@@ -295,7 +295,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "How do I compress a signature to 10KB?",
-        "Upload your signature scan here and the tool will bring it under 10 KB. There is no official pixel size for signatures in Pakistan — 140 x 60 pixels is India's rule, not Pakistan's. Sign in black ink on plain white paper, crop tightly around the ink, and always check your form's instructions.",
+        "Upload a clear signature scan, then check the downloaded result at full size. Follow the pixel dimensions and file-size range specified by your application; do not rely on unofficial size recommendations.",
       ],
     ],
     related: ["compress-image-to-20kb", "compress-image-to-50kb", "passport-photo-maker"],
@@ -396,7 +396,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "Can I compress a signature to 20KB here?",
-        "Yes. Upload your signature scan the same way as a photo. There is no official Pakistani signature size in pixels, so compress the scan to under 20 KB and check that it is still clear and readable. A common practice is 300 x 80 pixels under 20 KB.",
+        "Yes. Upload the scan and check that the downloaded signature remains fully legible. Follow the pixel dimensions and file-size range specified by your application; there is no one-size-fits-all signature setting.",
       ],
       [
         "How do I compress a photo to 20KB?",
@@ -408,11 +408,12 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "How do I compress a signature to 20KB?",
-        "Upload your signature scan here and the tool will bring it under 20 KB. There is no official pixel size for signatures in Pakistan — 140 x 60 pixels is India's rule, not Pakistan's. A common practice is 300 x 80 pixels under 20 KB, but always check your form's instructions.",
+        "Upload a clear signature scan, then check the downloaded result at full size. Follow the pixel dimensions and file-size range specified by your application; do not rely on unofficial size recommendations.",
       ],
     ],
     related: ["compress-image-to-50kb", "passport-photo-maker", "image-resizer"],
     seeAlso: [{"label": "Compress Image to 50KB", "href": "/tools/compress-image-to-50kb"}, {"label": "Passport Photo Maker", "href": "/tools/passport-photo-maker"}, {"label": "Passport Photo Size in Pakistan — guide", "href": "/guides/passport-photo-size-pakistan"}],
+    sources: [{ label: "NTS Candidate Portal Manual", href: "https://portal.nts.org.pk/app-assets/user_manual/NTS-new-Portal%20candidate-manual.pdf" }],
   },
 
   "compress-image-to-100kb": {
