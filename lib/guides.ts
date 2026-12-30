@@ -11,12 +11,12 @@ export interface Guide {
 export const GUIDES: Guide[] = [
   {
     slug: "how-to-compress-image-to-50kb",
-    title: "How to Compress an Image to 50KB or Less for Online Forms",
+    title: "How to Compress an Image to 50KB or Less",
     description:
-      "Learn how to reduce an image to 50KB or less for online forms. Simple steps to resize and compress photos while keeping the detail readable.",
-    h1: "How to Compress an Image to 50KB or Less for Online Forms",
+      "Reduce a JPG, PNG or WebP image to 50KB or less. Learn when a 50KB maximum is appropriate and how to check dimensions, format and output quality.",
+    h1: "How to Compress an Image to 50KB or Less",
     intro:
-      "Many forms reject a photo that is over 50KB. This guide shows the order that works: crop first, resize second, compress last.",
+      "Use a 50KB target only when the upload form specifies that maximum. This guide explains file size, pixel dimensions, minimum-size rules and how to inspect the result.",
   },
   {
     slug: "how-to-convert-webp-to-jpg-on-mobile",
