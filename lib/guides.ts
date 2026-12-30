@@ -137,39 +137,39 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "passport-photo-size-india",
-    title: "Passport & Visa Photo Size in India: 35x45mm and 2x2 Inch Guide",
+    title: "India Passport Photo Requirements: PSK, Minors and Overseas Applications",
     description:
-      "India passport photo size is 35x45mm and India visa photo is 2x2 inch (51x51mm). Exact sizes in mm, inches, pixels, plus a free maker tool.",
-    h1: "Passport & Visa Photo Size in India",
+      "Passport Seva guidance: no photo at PSK/POPSK for most applicants; children under 4 bring a 4.5×3.5 cm print. Overseas photo guidance lists 630×810 px.",
+    h1: "India Passport Photo Requirements",
     intro:
-      "India asks for a 35x45mm passport photo and a 2x2 inch visa photo. This guide shows both sizes in mm, inches and pixels, plus how to make one free.",
+      "See the official photo process for domestic Passport Seva Kendra appointments, minors under four and applications through Indian missions abroad.",
   },
   {
     slug: "passport-photo-size-uk",
-    title: "UK Passport Photo Size: 35x45mm Rules, Background & Head Size",
+    title: "UK Passport Photo Rules: Digital and Printed Requirements",
     description:
-      "UK passport photo size is 35x45mm with a light grey or cream background and 29-34mm head height. Exact rules plus a free photo maker tool.",
-    h1: "UK Passport Photo Size: 35x45mm",
+      "Official UK rules: digital images at least 600×750 px and 50KB–10MB; printed photos 45×35mm with separate head-size rules.",
+    h1: "UK Passport Photo Rules",
     intro:
-      "UK passport photos must be 35x45mm with a plain light grey or cream background. This guide shows the exact rules and how to make one free.",
+      "Understand the different requirements for online digital photos and paper applications, with links to current HM Passport Office guidance.",
   },
   {
     slug: "passport-photo-size-saudi",
-    title: "Saudi Passport Photo Size: 40x60mm (4x6cm) Guide",
+    title: "Saudi Passport Photo Requirements: What Absher Publishes",
     description:
-      "Saudi passport photo size is 40x60mm (4x6cm, 472x709 pixels) with a plain white background. Exact size plus a free maker tool.",
-    h1: "Saudi Passport Photo Size: 40x60mm",
+      "Absher says the registered photo in Ministry of Interior systems is used for the passport; its public guide does not state universal pixel or mm dimensions.",
+    h1: "Saudi Passport Photo Requirements",
     intro:
-      "Saudi passport photos must be 40x60mm with a plain white background. This guide shows the exact size in inches, pixels and cm, plus how to make one free.",
+      "See what Absher actually publishes about the photo used for a Saudi passport and why you should not guess an unsupported crop size.",
   },
   {
     slug: "passport-photo-size-uae",
-    title: "UAE Passport, Emirates ID & Visa Photo Sizes Guide",
+    title: "UAE Passport Photo Requirements: 3.5 × 4.5 cm",
     description:
-      "UAE photo sizes by document: passport 40x60mm, Emirates ID 35x40mm, visa 43x55mm. Exact sizes in mm, pixels and cm, plus a free maker tool.",
-    h1: "UAE Passport, Emirates ID & Visa Photo Sizes",
+      "UAE ICP FAQ lists a 3.5 × 4.5 cm personal photo with a white background for passport issuance. Check service-specific requirements for other documents.",
+    h1: "UAE Passport Photo Requirements",
     intro:
-      "UAE photo size depends on the document: passport 40x60mm, Emirates ID 35x40mm, visa 43x55mm. This guide shows each size in mm, pixels and cm, plus how to make one free.",
+      "Learn the passport photo dimensions and quality rules published by the Federal Authority for Identity, Citizenship, Customs & Port Security (ICP).",
   },
 ];
 
