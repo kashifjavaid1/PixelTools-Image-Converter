@@ -453,10 +453,10 @@ export const CONTENT: Record<string, ToolContent> = {
         ],
       },
       {
-        heading: "The 100 KB limit shows up everywhere",
+        heading: "When a 100 KB maximum is required",
         paragraphs: [
           "Some forms set a 100 KB maximum, while others allow more or less. If your image is only slightly over the limit, this tool can reduce it; check the preview for visible quality loss and confirm the downloaded file is below the stated maximum.",
-          "If the portal still refuses a file that is under the limit, the problem is usually the dimensions, not the size: many forms also require an exact pixel size. Resize the photo with the Image Resizer as well, and it will normally go through.",
+          "If an upload still fails, check every requirement shown by the form: pixel dimensions, file format, maximum size and any other validation message. Resizing may help when dimensions are wrong, but a smaller file alone does not guarantee acceptance.",
         ],
       },
     ],
@@ -516,7 +516,7 @@ export const CONTENT: Record<string, ToolContent> = {
       "Good for document scans and detailed pictures.",
       "No account, no watermark, no upload.",
       "Works on phone and computer.",
-      "Matches the limit many portals actually set.",
+      "Useful when the upload form specifies a 200 KB maximum.",
       "Keeps the highest quality that still fits the limit.",
     ],
     guide: [
@@ -1985,9 +1985,9 @@ export const CONTENT: Record<string, ToolContent> = {
     seeAlso: [{ label: "Image Resizer", href: "/tools/image-resizer" }, { label: "Background Remover", href: "/tools/background-remover" }],
   },
   "dpi-changer": {
-    title: "Change Image DPI to 300 Online (Free)",
+    title: "Image DPI Changer: Check or Set Print Resolution",
     description:
-      "Change image DPI to 300 online free — check the DPI of a JPG or PNG and set it to 300 DPI for NADRA, PPSC and print shops. No upload, no sign-up.",
+      "Check or change the print-resolution metadata of a JPG or PNG in your browser. The tool does not add pixels or improve image detail. Free and private.",
     h1: "Change Image DPI to 300 Online",
     intro: [
       "DPI metadata describes the intended physical print size of an image; it does not add pixels or improve detail. Use this tool to inspect or change the print-resolution metadata when a print workflow specifically asks for it.",
@@ -2015,7 +2015,7 @@ export const CONTENT: Record<string, ToolContent> = {
         paragraphs: [
           "DPI means dots per inch. It is a small number stored inside the image file that tells a printer how large to print the pixels you already have. It is not part of the picture itself.",
           "Setting 300 DPI does not add detail, sharpness or pixels. A 413 x 531 pixel photo stays 413 x 531 pixels — at 300 DPI it simply prints at 35 x 45 mm instead of a larger, softer size. If your photo has too few pixels for the print size you need, no DPI setting can fix that; you need a larger original photo.",
-          "People also say PPI (pixels per inch) for the same idea. On a screen the two words are used almost interchangeably, but printers talk about DPI. This page uses DPI because that is the word forms and print shops use.",
+          "PPI describes pixel density in a digital image; DPI describes the dots a printer places on paper. Image files may store resolution metadata that software uses to calculate a print size, but online upload forms usually specify pixel dimensions separately.",
         ],
       },
       {
@@ -2031,7 +2031,7 @@ export const CONTENT: Record<string, ToolContent> = {
         heading: "How to Check Image DPI Online",
         paragraphs: [
           "This DPI checker needs no upload: drop the image into the tool above. It reads the DPI straight from the file header — the JFIF header or EXIF data for a JPG, the pHYs chunk for a PNG — and shows it with the pixel size and the print size. It takes a second, and nothing is uploaded.",
-          "Many images store no DPI at all. Screenshots, phone photos and pictures saved from the web often leave the field empty, and programs then guess 72 or 96 DPI. That is not an error in your photo — it only means no value was written. If a form needs a value, set one here.",
+          "Some image files have no resolution metadata. That does not automatically make them invalid. If you need a specific physical print size, use the appropriate print-resolution setting; for an online upload, match the pixel dimensions requested by the form.",
           "On Windows you can also check without any tool: right-click the image, choose Properties, open the Details tab, and look for Horizontal and Vertical resolution. On a Mac, open the image in Preview and choose Tools, then Show Inspector.",
         ],
       },
@@ -2040,20 +2040,20 @@ export const CONTENT: Record<string, ToolContent> = {
         paragraphs: [
           "To change DPI of an image, add your JPG or PNG, pick 300 DPI and download. The tool rewrites only the DPI number in the file header — for a JPG that is the JFIF density fields and the EXIF resolution tags when they exist, for a PNG it is the pHYs chunk. The image data passes through untouched, so the file stays the same picture at the same quality.",
           "There is a second way to change DPI: resampling. That means changing the actual pixel count so the photo keeps the same physical print size at the new DPI. This tool does not resample, because resampling cannot add detail the camera never captured — it only makes a bigger file. If your photo is too small in pixels for the print size you need, take a larger original photo or resize it first with the Image Resizer, then set the DPI here.",
-          "WebP files are the exception: WebP has no standard place to store a DPI value. This tool converts a WebP to JPG or PNG first, then writes the DPI into the new file. The pixels stay the same.",
+          "If you choose to convert an image before changing its print-resolution metadata, check the output format and preview. Conversion can change file size or image data depending on the selected format.",
         ],
       },
       {
         heading: "300 DPI print sizes — the numbers",
         paragraphs: [
-          "Print size in inches is pixels divided by DPI. At 300 DPI, a 413 x 531 pixel photo prints at 35 x 45 mm — the Pakistan passport and CNIC size. A 600 x 600 pixel photo prints at 2 x 2 inches, the US visa size. A 1200 x 1800 pixel photo prints at 4 x 6 inches, and a 2480 x 3508 pixel photo prints at A4.",
+          "Print size in inches is pixel width or height divided by the selected pixels-per-inch value. For example, a 1200 × 1800 pixel image printed at 300 pixels per inch is 4 × 6 inches. This is a print calculation, not a statement about any government's photo-upload requirements.",
           "Use the table in the tool above to see your own photo: it shows the print size at 72, 150, 300 and 600 DPI in inches and centimetres. If the size at 300 DPI is smaller than the print you need, your photo does not have enough pixels for that print — setting a lower DPI would only make the print larger and softer, not sharper.",
         ],
         table: {
           headers: ["Print size", "Pixels needed at 300 DPI"],
           rows: [
-            ["35×45 mm (Passport / CNIC)", "413×531 px"],
-            ["2×2 inch (US Visa)", "600×600 px"],
+            ["35×45 mm print crop (example)", "413×531 px at 300 PPI"],
+            ["2×2 inch print crop (example)", "600×600 px at 300 PPI"],
             ["4×6 inch (Print)", "1200×1800 px"],
             ["A4", "2480×3508 px"],
           ],
@@ -2063,7 +2063,7 @@ export const CONTENT: Record<string, ToolContent> = {
         heading: "Common Mistakes When Submitting DPI Photos",
         paragraphs: [
           "Confusing print size with upload size. A 300 DPI value does not guarantee that an image has enough pixels for an online form. Match the exact pixel dimensions and file-size rules shown by the application.",
-          "Submitting a WebP file. WebP has no standard place to store a DPI value, so a portal cannot read one from it. Convert the file to JPG or PNG first, then set the DPI here.",
+          "Changing an image's format without checking the upload instructions. Convert to JPG or PNG only when the destination form requires or accepts that format.",
           "Changing DPI when the application only specifies pixel dimensions. DPI metadata does not resize the image or satisfy a missing pixel requirement.",
           "Setting DPI without resizing pixels. DPI only changes the print-size label — it does not add pixels. If your photo has too few pixels for the print size you need, resize it first with the Image Resizer, then set the DPI.",
         ],
@@ -2072,9 +2072,9 @@ export const CONTENT: Record<string, ToolContent> = {
     tips: [
       "For an online form, check the required pixel dimensions and file-size limit first. Change DPI only when a print workflow specifically requires it.",
       "For an online form, set the exact pixel width and height requested by that form. This DPI tool does not change pixel dimensions.",
-      "If the form also limits file size, set the DPI first, then compress with Compress Image to 50KB — compressing first and setting DPI after also works.",
+      "If an online form limits file size, use the Image Compressor after matching the required pixel dimensions and file format. Changing DPI metadata alone does not reduce file size in a meaningful way.",
       "Keep the original file. The DPI change is easy to redo, but a re-saved JPG loses a little quality each time.",
-      "A screenshot has no DPI and usually too few pixels for print. Use a real camera photo for forms and printing.",
+      "A screenshot may have different pixel dimensions and compression from an original photo. Check whether it meets the required pixel dimensions and whether important details remain clear.",
     ],
     faq: [
       [
@@ -2095,7 +2095,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "What is the difference between DPI and PPI?",
-        "PPI (pixels per inch) describes the image itself, DPI (dots per inch) describes how a printer places those pixels on paper. In everyday use for photos the two words are used for the same thing, and forms and print shops ask for DPI — 300 DPI is the usual standard.",
+        "PPI describes pixel density in an image; DPI describes printer dots. People sometimes use the terms loosely, but the distinction matters when calculating physical print size. There is no single DPI value required for every image or print job.",
       ],
       [
         "My photo has no DPI stored — is that a problem?",
