@@ -3,9 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import NextImage from "next/image";
 import { fmt } from "@/lib/image";
 
-// The DGIP online-portal size is first: it is the size most visitors need
-// (online passport renewal / newborn application), and it is the size the
-// guide on this site points to.
+// The DGIP online-portal size is first: it is the digital dimension listed
+// on the DGIP e-Services page for the categories described there.
 const SIZES = [
   { id: "pk-online", label: "DGIP online portal 350x467 px", w: 350, h: 467 },
   { id: "pk-passport", label: "35x45mm print crop (check your form)", w: 413, h: 531 },
