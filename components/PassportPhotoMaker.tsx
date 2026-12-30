@@ -3,19 +3,18 @@ import { useEffect, useRef, useState } from "react";
 import NextImage from "next/image";
 import { fmt } from "@/lib/image";
 
-// The DGIP online-portal size is first: it is the size most visitors need
-// (online passport renewal / newborn application), and it is the size the
-// guide on this site points to.
+// The DGIP online-portal size is first: it is the digital dimension listed
+// on the DGIP e-Services page for the categories described there.
 const SIZES = [
   { id: "pk-online", label: "DGIP online portal 350x467 px", w: 350, h: 467 },
-  { id: "pk-passport", label: "Pakistan Passport 35x45mm", w: 413, h: 531 },
+  { id: "pk-passport", label: "35x45mm print crop (check your form)", w: 413, h: 531 },
   { id: "pk-cnic", label: "35x45mm crop (use only if your form asks)", w: 413, h: 531 },
-  { id: "ppsc", label: "PPSC Photo 413x531 px (under 25 KB)", w: 413, h: 531 },
-  { id: "us-visa", label: "US Visa 2x2 inch (51x51mm)", w: 600, h: 600 },
-  { id: "passport-40x60", label: "Passport 40x60mm", w: 472, h: 709 },
-  { id: "emirates-id", label: "Emirates ID 35x40mm", w: 413, h: 472 },
-  { id: "visa-43x55", label: "Visa 43x55mm", w: 508, h: 650 },
-  { id: "custom", label: "Custom 35x45mm", w: 413, h: 531 },
+  { id: "ppsc", label: "PPSC 3.5x4.5cm crop (approx. 413x531 px)", w: 413, h: 531 },
+  { id: "us-visa", label: "Square crop 600x600 px (check visa rules)", w: 600, h: 600 },
+  { id: "passport-40x60", label: "40x60mm print crop (check document)", w: 472, h: 709 },
+  { id: "emirates-id", label: "35x40mm print crop (check document)", w: 413, h: 472 },
+  { id: "visa-43x55", label: "43x55mm print crop (check document)", w: 508, h: 650 },
+  { id: "custom", label: "Generic 35x45mm crop", w: 413, h: 531 },
 ] as const;
 
 // Quick-pick limits for the max-KB input. "No limit" keeps the old
@@ -135,9 +134,8 @@ export default function PassportPhotoMaker({ defaultSize }: { defaultSize?: stri
   const [img, setImg] = useState<HTMLImageElement | null>(null);
   const [dim, setDim] = useState({ w: 0, h: 0 });
   const [sizeIdx, setSizeIdx] = useState(() => {
-    // No defaultSize given: keep the old default (Pakistan Passport),
-    // even though the DGIP size is now first in the list.
-    if (!defaultSize) return SIZES.findIndex((s) => s.id === "pk-passport");
+    // Default to the documented DGIP online-upload dimensions.
+    if (!defaultSize) return SIZES.findIndex((s) => s.id === "pk-online");
     const idx = SIZES.findIndex((s) => s.id === defaultSize);
     return idx >= 0 ? idx : 0;
   });

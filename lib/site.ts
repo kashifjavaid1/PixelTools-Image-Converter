@@ -14,7 +14,7 @@ export const SITE_TITLE =
   "PixelTools: Free Image Compressor, Resizer, Converter & Passport Photo Maker";
 
 export const SITE_DESCRIPTION =
-  "Compress images to 50KB, resize, convert JPG/PNG/WebP/PDF and make passport photo online free (35x45mm, 2x2). Free, private, no upload.";
+  "Compress and resize images, convert JPG/PNG/WebP/PDF, and prepare document-photo crops in your browser. Free, private, no upload.";
 
 // Support Email
 export const CONTACT_EMAIL =

@@ -11,12 +11,12 @@ export interface Guide {
 export const GUIDES: Guide[] = [
   {
     slug: "how-to-compress-image-to-50kb",
-    title: "How to Compress an Image to 50KB or Less for Online Forms",
+    title: "How to Compress an Image to 50KB or Less",
     description:
-      "Learn how to reduce an image to 50KB or less for online forms. Simple steps to resize and compress photos while keeping the detail readable.",
-    h1: "How to Compress an Image to 50KB or Less for Online Forms",
+      "Reduce a JPG, PNG or WebP image to 50KB or less. Learn when a 50KB maximum is appropriate and how to check dimensions, format and output quality.",
+    h1: "How to Compress an Image to 50KB or Less",
     intro:
-      "Many forms reject a photo that is over 50KB. This guide shows the order that works: crop first, resize second, compress last.",
+      "Use a 50KB target only when the upload form specifies that maximum. This guide explains file size, pixel dimensions, minimum-size rules and how to inspect the result.",
   },
   {
     slug: "how-to-convert-webp-to-jpg-on-mobile",
@@ -65,30 +65,30 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "how-to-compress-image-without-losing-quality",
-    title: "Compress Image to 50KB Without Losing Quality: Pakistan Guide",
+    title: "How to Compress an Image Without Noticeable Quality Loss",
     description:
-      "Compress any image to 50KB without losing visible quality. The right order, gentle settings for photos and documents, and the mistakes that ruin sharpness.",
-    h1: "Compress Image to 50KB Without Losing Quality: Pakistan Guide",
+      "Learn how image compression affects detail, when to resize first, which format to use and how to compare the result before downloading.",
+    h1: "How to Compress an Image Without Noticeable Quality Loss",
     intro:
-      "A form throws your photo back for being too large and the quick fix ruins its quality. This guide shows how to reach the limit and stay sharp.",
+      "Smaller files are useful, but compression makes trade-offs. Learn how to choose a format, resize only when needed and inspect the result.",
   },
   {
     slug: "webp-to-jxl-what-is-jxl-should-you-use-it",
-    title: "WebP to JXL in Pakistan: Should You Convert or Wait?",
+    title: "JPEG XL (JXL) Explained: Compatibility and Image Conversion",
     description:
-      "WebP to JXL explained: what JPEG XL is, why most apps do not support it yet, and why WebP to JPG is still the safe choice today.",
-    h1: "WebP to JXL in Pakistan: Should You Convert or Wait?",
+      "Learn what JPEG XL is, how it differs from WebP and why you should check the destination's supported file formats before converting.",
+    h1: "JPEG XL (JXL): What It Is and When to Use It",
     intro:
-      "People search for WebP to JXL — but JXL is not yet supported by most apps. This guide explains when JXL matters and what to use instead today.",
+      "JPEG XL is a modern image format, but compatibility depends on the browser, app and upload destination. This guide explains the trade-offs.",
   },
   {
     slug: "passport-photo-size-pakistan",
-    title: "Passport Photo Size in Pakistan: 35x45mm, Inches, Pixels & Cm",
+    title: "Pakistan Online Passport Photo Size: DGIP 350x467 Pixels",
     description:
-      "Passport photo size in Pakistan is 35x45mm (1.38x1.77 inches, 413x531 pixels, 3.5x4.5 cm). Learn exact size + how to make it online free.",
-    h1: "Passport Photo Size in Pakistan",
+      "DGIP e-Services lists a 350x467 pixel colour JPEG/JPG photo on a white background, up to 3MB, for specified online passport categories. Check your service instructions.",
+    h1: "Pakistan Online Passport Photo Size: 350x467 Pixels",
     intro:
-      "Pakistan passport photo size is 35x45mm. This guide shows the exact size in inches, pixels and cm, plus how to make it online free in seconds.",
+      "See the DGIP-published digital photo dimensions, file format, background and maximum file size for the passport-application categories listed in its e-Services guidance.",
   },
   {
     slug: "cnic-photo-size-pakistan",
@@ -110,21 +110,21 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "us-visa-photo-size",
-    title: "US Visa Photo Size: 2x2 Inch (51x51mm) Guide",
+    title: "US Visa Digital Photo Requirements: 600–1200 px and 240 KB",
     description:
-      "US visa photo size is 2x2 inch (51x51mm, 600x600 pixels). Learn exact size, background rules, and how to make a 2x2 photo online free.",
-    h1: "US Visa Photo Size: 2x2 Inch",
+      "Official digital photo rules: square JPEG from 600 to 1200 pixels, maximum 240 KB, plus appearance rules. Printed 2x2 inch requirements are separate.",
+    h1: "US Visa Digital Photo Requirements",
     intro:
-      "US visa needs a 2x2 inch square photo. This guide shows the exact size in mm, cm and pixels, plus how to make it online free.",
+      "Learn the Department of State's digital-image specifications and how they differ from printed 2x2 inch photos.",
   },
   {
     slug: "passport-photo-online",
     title: "Passport Photo Online Free: Make Passport Size Photo at Home",
     description:
-      "Make passport photo online free without login. Create passport size photo online — 35x45mm, 2x2 inch — on mobile, in seconds.",
+      "Prepare a document-photo crop in your browser. Choose dimensions that match your current application instructions, preview the result and download a JPG without uploading your photo.",
     h1: "Passport Photo Online Free",
     intro:
-      "Make a passport photo online free at home — no studio, no app. Upload your photo, choose 35x45mm or 2x2 inch, and download the JPG.",
+      "Prepare a document-photo crop at home without installing an app. Upload a genuine photo, select the dimensions required by your application, and download the JPG.",
   },
   {
     slug: "cnic-photocopy-online",
@@ -137,39 +137,39 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "passport-photo-size-india",
-    title: "Passport & Visa Photo Size in India: 35x45mm and 2x2 Inch Guide",
+    title: "India Passport Photo Requirements: PSK, Minors and Overseas Applications",
     description:
-      "India passport photo size is 35x45mm and India visa photo is 2x2 inch (51x51mm). Exact sizes in mm, inches, pixels, plus a free maker tool.",
-    h1: "Passport & Visa Photo Size in India",
+      "Passport Seva guidance: no photo at PSK/POPSK for most applicants; children under 4 bring a 4.5×3.5 cm print. Overseas photo guidance lists 630×810 px.",
+    h1: "India Passport Photo Requirements",
     intro:
-      "India asks for a 35x45mm passport photo and a 2x2 inch visa photo. This guide shows both sizes in mm, inches and pixels, plus how to make one free.",
+      "See the official photo process for domestic Passport Seva Kendra appointments, minors under four and applications through Indian missions abroad.",
   },
   {
     slug: "passport-photo-size-uk",
-    title: "UK Passport Photo Size: 35x45mm Rules, Background & Head Size",
+    title: "UK Passport Photo Rules: Digital and Printed Requirements",
     description:
-      "UK passport photo size is 35x45mm with a light grey or cream background and 29-34mm head height. Exact rules plus a free photo maker tool.",
-    h1: "UK Passport Photo Size: 35x45mm",
+      "Official UK rules: digital images at least 600×750 px and 50KB–10MB; printed photos 45×35mm with separate head-size rules.",
+    h1: "UK Passport Photo Rules",
     intro:
-      "UK passport photos must be 35x45mm with a plain light grey or cream background. This guide shows the exact rules and how to make one free.",
+      "Understand the different requirements for online digital photos and paper applications, with links to current HM Passport Office guidance.",
   },
   {
     slug: "passport-photo-size-saudi",
-    title: "Saudi Passport Photo Size: 40x60mm (4x6cm) Guide",
+    title: "Saudi Passport Photo Requirements: What Absher Publishes",
     description:
-      "Saudi passport photo size is 40x60mm (4x6cm, 472x709 pixels) with a plain white background. Exact size plus a free maker tool.",
-    h1: "Saudi Passport Photo Size: 40x60mm",
+      "Absher says the registered photo in Ministry of Interior systems is used for the passport; its public guide does not state universal pixel or mm dimensions.",
+    h1: "Saudi Passport Photo Requirements",
     intro:
-      "Saudi passport photos must be 40x60mm with a plain white background. This guide shows the exact size in inches, pixels and cm, plus how to make one free.",
+      "See what Absher actually publishes about the photo used for a Saudi passport and why you should not guess an unsupported crop size.",
   },
   {
     slug: "passport-photo-size-uae",
-    title: "UAE Passport, Emirates ID & Visa Photo Sizes Guide",
+    title: "UAE Passport Photo Requirements: 3.5 × 4.5 cm",
     description:
-      "UAE photo sizes by document: passport 40x60mm, Emirates ID 35x40mm, visa 43x55mm. Exact sizes in mm, pixels and cm, plus a free maker tool.",
-    h1: "UAE Passport, Emirates ID & Visa Photo Sizes",
+      "UAE ICP FAQ lists a 3.5 × 4.5 cm personal photo with a white background for passport issuance. Check service-specific requirements for other documents.",
+    h1: "UAE Passport Photo Requirements",
     intro:
-      "UAE photo size depends on the document: passport 40x60mm, Emirates ID 35x40mm, visa 43x55mm. This guide shows each size in mm, pixels and cm, plus how to make one free.",
+      "Learn the passport photo dimensions and quality rules published by the Federal Authority for Identity, Citizenship, Customs & Port Security (ICP).",
   },
 ];
 

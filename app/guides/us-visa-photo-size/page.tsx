@@ -7,229 +7,144 @@ import { SITE_URL } from "@/lib/site";
 const PassportPhotoMaker = dynamic(() => import("@/components/PassportPhotoMaker"), { ssr: false });
 
 export const metadata: Metadata = {
-  title: "US Visa Photo Size: 2x2 Inch (51x51mm) Guide",
+  title: "US Visa Digital Photo Requirements: 600–1200 px, 240 KB | PixelTools",
   description:
-    "US visa photo size is 2x2 inch (51x51mm, 600x600 pixels). Learn exact size, background rules, and how to make a 2x2 photo online free.",
+    "Official US Department of State digital photo rules: square JPEG, 600–1200 pixels, maximum 240 KB, colour sRGB. Printed 2×2 inch rules are separate.",
   alternates: { canonical: "/guides/us-visa-photo-size" },
 };
 
-const FAQ: [string, string][] = [
-  [
-    "What is US visa photo size?",
-    "US visa photo size is 2 x 2 inches (51 x 51mm, 5.1 x 5.1 cm, about 600 x 600 pixels at 300 DPI). It is square, with a plain white background, full face and front view. Always check the exact embassy / application instructions, because rules can change.",
+const pageUrl = `${SITE_URL}/guides/us-visa-photo-size`;
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: "US Visa Digital Photo Requirements",
+      description: "Officially sourced US visa digital image and printed photo requirements.",
+      inLanguage: "en",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE_URL}/guides` },
+        { "@type": "ListItem", position: 3, name: "US Visa Photo Requirements", item: pageUrl },
+      ],
+    },
   ],
-  [
-    "What is 2x2 photo size in mm and cm?",
-    "2x2 inch is 51 x 51mm, which is 5.1 x 5.1 cm.",
-  ],
-  [
-    "What is 2x2 photo size in pixels?",
-    "At 300 DPI, a 2x2 inch photo is about 600 x 600 pixels. If the form asks for pixels, check what DPI it means.",
-  ],
-  [
-    "Can I make a 2x2 picture online?",
-    "Yes. You can make a 2x2 picture online here — open the Passport Photo Maker, choose US Visa (2x2 inch), preview the crop, and download the JPG. No login and no app is needed.",
-  ],
-  [
-    "What background should a US visa photo have?",
-    "A plain white background. Take your photo in front of a plain white wall in bright daylight. This tool does not remove a busy background.",
-  ],
-];
-
-const STEPS = [
-  "Open the Passport Photo Maker tool and drop your photo onto the upload area, or click to choose a file.",
-  "Choose US Visa (2x2 inch) size.",
-  "Preview the square crop and check that your face is centred, with head and shoulders visible and a plain white background.",
-  "Click Download Photo to save your JPG, then upload that file to the visa application.",
-];
+};
 
 export default function GuidePage() {
-  const pageUrl = `${SITE_URL}/guides/us-visa-photo-size`;
-  const schema = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "HowTo",
-        name: "How to make a 2x2 US visa photo",
-        description: "Make a 2x2 inch US visa photo, in your browser.",
-        step: STEPS.map((s, i) => ({ "@type": "HowToStep", position: i + 1, text: s })),
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: FAQ.map(([q, a]) => ({
-          "@type": "Question",
-          name: q,
-          acceptedAnswer: { "@type": "Answer", text: a },
-        })),
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE_URL}/guides` },
-          { "@type": "ListItem", position: 3, name: "US Visa Photo Size", item: pageUrl },
-        ],
-      },
-    ],
-  };
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12">
+    <article className="mx-auto max-w-4xl px-4 py-10 sm:py-12">
       <JsonLd data={schema} />
       <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-slate-500">
-        <Link href="/" className="rounded-full bg-slate-100 px-3 py-1 hover:text-brand">Home</Link>
-        <span>/</span>
-        <Link href="/tools" className="rounded-full bg-slate-100 px-3 py-1 hover:text-brand">All Tools</Link>
-        <span>/</span>
-        <span className="rounded-full bg-slate-100 px-3 py-1">Guide</span>
+        <Link href="/" className="hover:text-brand">Home</Link>
+        <span aria-hidden="true">/</span>
+        <Link href="/guides" className="hover:text-brand">Guides</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">US Visa Photo Requirements</span>
       </nav>
 
-      <header className="rounded-3xl bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 p-8 text-white shadow-xl sm:p-10">
-        <span className="inline-block rounded-full bg-white/20 px-4 py-1 text-sm font-semibold">
-          Free Guide
-        </span>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">
-          US Visa Photo Size: 2x2 Inch
+      <header>
+        <p className="text-sm font-semibold uppercase tracking-wide text-blue-700">United States · Department of State</p>
+        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
+          US Visa Digital Photo Requirements
         </h1>
-        <p className="mt-4 max-w-2xl text-lg text-white/90">
-          US visa needs a 2x2 inch square photo. This guide shows the exact size in mm, cm and pixels,
-          plus how to make a 2x2 passport photo online free in seconds.
+        <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">
+          For visa categories that require a digital image, the US Department of State specifies a
+          square colour JPEG between <strong>600 × 600</strong> and <strong>1200 × 1200 pixels</strong>,
+          with a maximum file size of <strong>240 KB</strong>. The photo must also meet composition
+          and appearance rules. A correctly sized square crop alone does not guarantee acceptance.
         </p>
+        <p className="mt-3 text-sm text-slate-500">Official source checked: 30 December 2026. Always follow the instructions for your visa category and consular post.</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link
-            href="#photo-tool"
-            className="inline-block rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50"
-          >
-            Make 2x2 Photo Now →
-          </Link>
-          <Link
-            href="/guides/passport-photo-size-pakistan"
-            className="inline-block rounded-xl border-2 border-white/60 px-6 py-3 font-semibold text-white hover:bg-white/10"
-          >
-            Passport Photo Size
-          </Link>
+          <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html" target="_blank" rel="noopener noreferrer" className="rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800">
+            Official digital image requirements
+          </a>
+          <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-slate-300 px-5 py-3 font-semibold text-slate-800 hover:bg-slate-50">
+            Full photo requirements
+          </a>
         </div>
       </header>
 
-      <section className="mt-10">
-        <h2 className="text-2xl font-bold">Exact size — inches, mm, cm, pixels</h2>
-        <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-3">
-          <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-            <p className="text-sm font-semibold text-slate-500">Inches</p>
-            <p className="mt-2 font-bold text-slate-900">2 × 2</p>
-            <p className="mt-1 text-sm text-slate-600">2 x 2 inches</p>
-          </div>
-          <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-            <p className="text-sm font-semibold text-slate-500">Millimetres</p>
-            <p className="mt-2 font-bold text-slate-900">51 × 51mm</p>
-            <p className="mt-1 text-sm text-slate-600">51 x 51mm</p>
-          </div>
-          <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-            <p className="text-sm font-semibold text-slate-500">Centimetres</p>
-            <p className="mt-2 font-bold text-slate-900">5.1 × 5.1 cm</p>
-            <p className="mt-1 text-sm text-slate-600">5.1 x 5.1 cm</p>
-          </div>
-          <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-            <p className="text-sm font-semibold text-slate-500">Pixels at 300 DPI</p>
-            <p className="mt-2 font-bold text-slate-900">600 × 600</p>
-            <p className="mt-1 text-sm text-slate-600">about 600 x 600 pixels</p>
-          </div>
-          <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-            <p className="text-sm font-semibold text-slate-500">Shape</p>
-            <p className="mt-2 font-bold text-slate-900">Square</p>
-            <p className="mt-1 text-sm text-slate-600">square</p>
-          </div>
+      <section className="mt-10 rounded-3xl border border-blue-100 bg-blue-50 p-6 sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-950">Digital image specifications</h2>
+        <div className="mt-5 overflow-x-auto rounded-2xl bg-white">
+          <table className="w-full border-collapse text-left">
+            <tbody className="divide-y divide-slate-100">
+              <tr><th scope="row" className="px-4 py-3 font-semibold">Shape</th><td className="px-4 py-3">Square (equal width and height)</td></tr>
+              <tr><th scope="row" className="px-4 py-3 font-semibold">Dimensions</th><td className="px-4 py-3">Minimum 600 × 600 px; maximum 1200 × 1200 px</td></tr>
+              <tr><th scope="row" className="px-4 py-3 font-semibold">File format</th><td className="px-4 py-3">JPEG</td></tr>
+              <tr><th scope="row" className="px-4 py-3 font-semibold">File size</th><td className="px-4 py-3">240 KB or less</td></tr>
+              <tr><th scope="row" className="px-4 py-3 font-semibold">Colour</th><td className="px-4 py-3">24-bit colour in sRGB</td></tr>
+              <tr><th scope="row" className="px-4 py-3 font-semibold">Compression</th><td className="px-4 py-3">Compression ratio no greater than 20:1</td></tr>
+            </tbody>
+          </table>
         </div>
-        <p className="mt-5 leading-relaxed text-slate-700">
-          Do not confuse this with Pakistan passport size (35x45mm, about 1.38 x 1.77 inches), which is
-          taller than wide. US visa size is square. Using the wrong size is one of the most common
-          reasons a photo is rejected.
-        </p>
-        <p className="mt-3 leading-relaxed text-slate-700">
-          Always check the exact embassy / application instructions before you submit. This guide gives
-          the commonly used size, not a guarantee for every application.
+        <p className="mt-4 text-sm leading-6 text-slate-600">
+          These specifications apply to the digital-image categories described by the Department of State.
+          Your DS-160, DS-1648 or other application instructions determine which submission method applies.
         </p>
       </section>
 
-      <section id="photo-tool" className="mt-10 scroll-mt-24">
-        <h2 className="text-2xl font-bold">Make your US visa photo here — free tool</h2>
-        <p className="mt-3 leading-relaxed text-slate-700">
-          No need to go anywhere else: the free photo maker is right here on this page. Drop
-          your photo, choose the <strong>US Visa (2x2 inch)</strong> size, adjust the crop so
-          your face is centred, and download the JPG. Everything runs in your browser — your photo
-          is never uploaded.
+      <section className="mt-10">
+        <h2 className="text-2xl font-bold text-slate-950">Appearance and composition</h2>
+        <ul className="mt-4 list-disc space-y-2 pl-6 leading-7 text-slate-700">
+          <li>Use a colour photo taken within the last six months that reflects your current appearance.</li>
+          <li>Use a plain white or off-white background with even lighting.</li>
+          <li>Face the camera directly with a neutral expression and both eyes open.</li>
+          <li>The head should occupy 50% to 69% of the image height, measured from the top of the hair to the bottom of the chin.</li>
+          <li>Do not use filters or digitally alter your appearance. Glasses are generally not allowed except for limited medical circumstances described by the Department of State.</li>
+        </ul>
+        <p className="mt-4 text-sm leading-6 text-slate-600">
+          Review the official photo examples and the full rules before submitting. The embassy or consulate
+          makes the final decision about whether a photo is acceptable.
         </p>
-        <div className="mt-5">
+      </section>
+
+      <section className="mt-10">
+        <h2 className="text-2xl font-bold text-slate-950">Make a square crop</h2>
+        <p className="mt-3 leading-7 text-slate-700">
+          The tool below starts with a 600 × 600 pixel square crop, which is the minimum digital dimension
+          listed in the official guidance. It only crops and resizes; it does not check head height,
+          lighting, background, facial expression or the 240 KB limit.
+        </p>
+        <div className="mt-6">
           <PassportPhotoMaker defaultSize="us-visa" />
         </div>
+        <p className="mt-4 text-sm leading-6 text-slate-600">
+          After downloading, confirm that the file is JPEG, square, within the permitted pixel range and
+          no larger than 240 KB. If you need a larger square image within the allowed range, use the
+          Image Resizer after making the crop.
+        </p>
       </section>
 
-      <section className="mt-10">
-        <h2 className="text-2xl font-bold">Step-by-step: make a 2x2 photo online free</h2>
-        <div className="mt-5 space-y-4">
-          {STEPS.map((s, i) => (
-            <div key={s} className="flex items-start gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-lg font-bold text-white">
-                {i + 1}
-              </span>
-              <p className="leading-relaxed text-slate-700">{s}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-5 leading-relaxed text-slate-700">
-          Take your photo in bright, even daylight in front of a plain white wall. Keep your face
-          straight, eyes open, mouth closed, and the camera at eye level. Do not wear sunglasses or a
-          hat unless for religious reasons, and do not use filters or beauty mode.
+      <section className="mt-10 rounded-2xl border border-slate-200 p-6">
+        <h2 className="text-xl font-bold text-slate-950">Digital image vs printed photo</h2>
+        <p className="mt-3 leading-7 text-slate-700">
+          Do not confuse the digital upload with a printed photograph. The Department of State says that
+          an existing photo being scanned for a digital application must also be 2 × 2 inches and scanned
+          at 300 pixels per inch. Certain immigrant-visa interview processes require two printed
+          2 × 2 inch photos. These are not a replacement for the digital-image pixel and file-size rules.
         </p>
       </section>
 
       <section className="mt-10">
-        <h2 className="text-2xl font-bold">Common mistakes for US visa photos</h2>
-        <div className="mt-5 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
-          <ul className="list-disc space-y-2 pl-5 text-slate-700">
-            <li>Using a rectangular 35x45mm photo instead of square 2x2 inch.</li>
-            <li>Coloured or busy background. Use a plain white wall.</li>
-            <li>Head too small, too large, tilted, or cut off. Check the preview — face centred, head and shoulders visible.</li>
-            <li>Old photo: use a recent, clear photo that looks like you now.</li>
-            <li>AI-generated face: use a real photo of yourself. AI faces are not accepted for official documents.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="text-2xl font-bold">Frequently asked questions</h2>
-        <div className="mt-4 divide-y divide-slate-200 rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
-          {FAQ.map(([q, a]) => (
-            <details key={q} className="group p-5">
-              <summary className="cursor-pointer font-medium">{q}</summary>
-              <p className="mt-2 text-slate-600">{a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-12 rounded-3xl bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 p-8 text-white shadow-xl sm:p-10">
-        <h2 className="text-2xl font-bold">Make your 2x2 US visa photo now</h2>
-        <p className="mt-2 text-white/90">
-          Free, in your browser, no login and no upload. Your photo never leaves your device.
-        </p>
-        <Link
-          href="#photo-tool"
-          className="mt-5 inline-block rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 shadow hover:bg-blue-50"
-        >
-          Passport Photo Maker →
-        </Link>
-        <p className="mt-4 text-sm text-white/90">
-          Need Pakistan size? See{" "}
-          <Link href="/guides/passport-photo-size-pakistan" className="font-semibold text-white">
-            Passport Photo Size in Pakistan
-          </Link>{" "}
-          or{" "}
-          <Link href="/guides/passport-photo-online" className="font-semibold text-white">
-            Passport Photo Online Free
-          </Link>
-          .
+        <h2 className="text-xl font-bold text-slate-950">Official sources</h2>
+        <ul className="mt-3 list-disc space-y-2 pl-6 leading-7 text-blue-700">
+          <li><a className="underline" href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html" target="_blank" rel="noopener noreferrer">Digital Image Requirements</a></li>
+          <li><a className="underline" href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html" target="_blank" rel="noopener noreferrer">US Visa Photo Requirements</a></li>
+          <li><a className="underline" href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/photo-composition-template.html" target="_blank" rel="noopener noreferrer">Photo Composition Template</a></li>
+        </ul>
+        <p className="mt-4 text-sm leading-6 text-slate-600">
+          PixelTools is an independent image utility and is not affiliated with the US Department of State.
+          The tool does not certify visa-photo compliance or guarantee acceptance.
         </p>
       </section>
-    </div>
+    </article>
   );
 }

@@ -91,12 +91,12 @@ export const CONTENT: Record<string, ToolContent> = {
   "compress-image-to-50kb": {
     title: "Compress Image to 50KB Online (Free)",
     description:
-      "Compress a photo to 50KB or less online, free — for NADRA Pak-Identity, PPSC, FBISE, NTS and FPSC application photos. JPG, PNG, WebP. No upload, no sign-up.",
+      "Compress a JPG, PNG or WebP image to 50KB or less in your browser. Preview the result before downloading. Free and private.",
     h1: "Compress Image to 50KB Online",
     intro: [
       "Many application forms, exam portals and upload pages only accept a photo or document scan under 50 KB. This tool shrinks your image to 50 KB or less, right in your browser.",
       "You do not need to guess a quality setting. The tool searches for the highest quality that still fits under the limit. Your image is never uploaded.",
-      "In Pakistan, this 50 KB limit most often comes from online application portals — NADRA Pak-Identity, PPSC, FBISE, NTS, FPSC, and board and university admission forms. If the form rejected your photo for being too large, this is the tool that brings it under the limit.",
+      "A 50 KB limit is only right when the form or upload screen specifically asks for 50 KB or less. Different organisations and applications use different file-size, format and pixel-dimension rules. Check the instructions for your exact application before using the downloaded image.",
     ],
     steps: [
       "Drop your JPG, PNG or WebP image onto the upload area, or click to choose a file.",
@@ -128,7 +128,7 @@ export const CONTENT: Record<string, ToolContent> = {
       {
         heading: "The 50 KB limit on Pakistan application portals",
         paragraphs: [
-          "Most Pakistan job and exam portals set a maximum photo size, and 50 KB is one of the most common limits. PPSC and FPSC job applications, NTS tests, FBISE and board forms, and NADRA Pak-Identity uploads all ask for a small JPG photo. The exact limit and dimensions can change with each advertisement, so always read the form instructions first, then compress your photo here to match.",
+          "There is no universal 50 KB rule for Pakistani job, exam, identity or passport applications. Each organisation and each application may specify a different maximum file size, image format and pixel dimensions. Use the limit shown on your current application page or official instructions; this tool only reduces the file size and does not verify whether the photo meets every other requirement.",
           "Portals usually ask for two files: your photo and your signature scan. Both have size limits. Compress each one separately with this tool, and keep the original scans saved — if a form asks for a different size later, you can make a new copy without scanning again.",
         ],
       },
@@ -165,8 +165,8 @@ export const CONTENT: Record<string, ToolContent> = {
         "Upload your photo here, wait while the tool finds the best quality under 50 KB, check the preview, and click Download Image. The downloaded JPG is the file you upload to the form.",
       ],
       [
-        "Can I use this for NADRA, PPSC, FBISE, NTS or FPSC photo upload?",
-        "Yes — this tool is made for exactly that. These portals commonly ask for a JPG photo under a set size such as 50 KB. Check the exact limit in your form or advertisement, compress your photo to that size here, and upload the result. Your photo is processed in your browser and never uploaded to us.",
+        "Will a 50 KB file be accepted by my application form?",
+        "Only if your current application instructions allow a file of 50 KB or less and accept the output format and dimensions. Requirements vary by organisation, post, service and application cycle. Check the official upload instructions first. This tool changes file size; it does not certify that an application will accept the photo.",
       ],
       [
         "Can I compress an image to a different size, like 20KB, 40KB, 150KB or 300KB?",
@@ -185,7 +185,7 @@ export const CONTENT: Record<string, ToolContent> = {
     intro: [
       "Yes — drop your image here and download it at 10 KB or less. The tool finds the highest quality that still fits under the limit, so your signature or small photo stays clear and your upload is accepted.",
       "You do not need to guess a quality setting or try again and again. Upload a JPG, PNG or WebP, and the tool does the work in your browser — your photo is never uploaded.",
-      "Ten KB is the most common signature limit on exam and job forms. In India, many exam portals cap a signature at 10 KB — but be careful: some Indian exams, like NEET UG, JEE Main and CUET UG, ask for a photo of at least 10 KB, so a file under 10 KB would be rejected there. Always read whether your form wants under 10 KB or at least 10 KB. Last checked: 27 November 2026.",
+      "Some forms set very small maximum or minimum file-size limits for signatures and photos. Do not assume that every form wants a file under 10 KB: an instruction may specify a minimum size, a maximum size, or a permitted range. Read the exact wording before downloading a compressed image.",
     ],
     steps: [
       "Drop your JPG, PNG or WebP image onto the upload area, or click to choose a file.",
@@ -211,17 +211,17 @@ export const CONTENT: Record<string, ToolContent> = {
       {
         heading: "Which forms ask for 10 KB",
         paragraphs: [
-          "The 10 KB limit shows up where the image itself is small: the signature box on an exam or recruitment form, a thumb impression, or the photo field on an older registration system. A clean signature in black ink on white paper, cropped close and about 300 x 120 pixels, fits comfortably under 10 KB.",
-          "In India, exam portals commonly cap a signature at 10 KB — the SSC and UPSC signature rule is the best-known example. But the same number can mean the opposite: NEET UG, JEE Main and CUET UG ask for a photo of at least 10 KB, so a file just under 10 KB is rejected there. The words on your form decide everything — 'maximum 10 KB' means under, 'minimum 10 KB' means over.",
-          "In Pakistan, the photo limits we verified are higher than this: the Pak Navy asks for a photo under 20 KB, the DGIP online passport portal asks for a photo under 20 KB, PPSC is safest under 25 KB, and FPSC under 30 KB. NTS is different: its official rule is a passport-size photo on a blue or white background, with a maximum of 5 MB for all images — it sets no pixel size and no KB limit. So use this page when your form names 10 KB, and read your own slip first.",
+          "Very small targets can make fine details hard to read. For a signature or document scan, crop empty space first and inspect the downloaded result at full size. Do not rely on a generic pixel size: use the dimensions stated by your application, if any.",
+          "A 10 KB tool is useful only when the application explicitly permits or requires a file at or below that limit. If the form says 'at least 10 KB', this tool may produce a file that is too small. Check whether the requirement is a maximum, minimum or range, and verify the downloaded file's actual size.",
+          "Do not use a generic 10 KB target for a government or exam application unless its current official instructions specify that limit. Some applications require much larger files, and others specify a minimum rather than a maximum. The upload instructions for your own application take priority.",
         ],
       },
       {
         heading: "Photo and signature — the two files every form wants",
         paragraphs: [
           "Almost every Pakistani form asks for two files: your photo and your signature scan. Both have size limits, and both can be compressed here — upload each one separately and download the result.",
-          "For the signature, be careful with the numbers you see online. No Pakistani body — not NADRA, PPSC, FPSC or NTS — publishes an official signature size in pixels. The 140 x 60 pixel size you see on many websites is an Indian SSC and UPSC rule, not a Pakistani one. Do not treat it as a rule for a Pakistani form.",
-          "In practice, a common signature size is 300 x 80 pixels under 20 KB, and this is the size many Pakistani applicants use. It is a common practice, not an official rule. At 10 KB the same idea works with a smaller scan — sign in black ink on plain white paper, crop tightly around the ink, and check that the result is still clear and readable.",
+          "Signature dimensions are not interchangeable between forms. If the application gives a width, height or aspect ratio, follow those instructions. If it does not, crop closely enough to remove blank space while keeping the signature fully legible.",
+          "For a clear signature scan, use dark ink on plain white paper, even lighting and a tight crop that does not cut off any strokes. Then compare the result with the original before submitting it. Do not treat an unofficial pixel or KB suggestion as an application rule.",
         ],
       },
       {
@@ -235,7 +235,7 @@ export const CONTENT: Record<string, ToolContent> = {
       {
         heading: "10 KB, 15 KB or 20 KB — which limit is yours",
         paragraphs: [
-          "Use the limit your form gives you. A signature box is usually 10 KB. A form photo is usually 20 KB — Pak Navy and DGIP online passport both ask for under 20 KB. If your form gives a range like 10 KB to 20 KB, 15 KB is the safe middle value.",
+          "Use the exact limit written on your own form. A 10 KB maximum, a 10 KB minimum and a 10–20 KB range are three different requirements. If a range is given, choose a value comfortably inside it and check the actual downloaded file size.",
           "If your form allows 15 or 20 KB, you can keep more detail by using that limit instead. Compress Image to 15KB and Compress Image to 20KB are the pages for those limits, and the tool on this page also has a box where you can type your own size — 15, 20, 25 or any number from 5 to 5000 KB.",
           "Other tools also make a 10 KB file. This tool searches for the best quality that fits, keeps the quality at or above 60 percent when it can, shows the real output size, and never enlarges a file that is already small enough.",
         ],
@@ -245,10 +245,10 @@ export const CONTENT: Record<string, ToolContent> = {
             ["5 KB", "Signature, thumb impression, tiny thumbnail"],
             ["10 KB", "Signature box, small ID photo"],
             ["15 KB", "Safe middle of a 10 to 20 KB range"],
-            ["20 KB", "Pak Navy photo, DGIP online passport photo"],
-            ["25 KB", "PPSC photo (safest under 25 KB)"],
-            ["30 KB", "FPSC photo (under 30 KB)"],
-            ["5 MB cap", "NTS — no fixed KB limit, read your slip"],
+            ["20 KB", "Only when the application specifies a 20 KB maximum"],
+            ["25 KB", "Only when the application specifies a 25 KB maximum"],
+            ["30 KB", "Only when the application specifies a 30 KB maximum"],
+            ["5 MB", "Example of a larger upload limit; check the current form"],
           ],
         },
       },
@@ -283,7 +283,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "Can I compress a signature to 10KB here?",
-        "Yes. Upload your signature scan the same way as a photo. There is no official Pakistani signature size in pixels, so compress the scan to under 10 KB and check that it is still clear and readable. A common practice is 300 x 80 pixels under 20 KB, and a smaller scan fits 10 KB the same way.",
+        "Yes. Upload your signature scan the same way as a photo. There is no single signature pixel size or file-size rule that applies to every Pakistani form. Follow the dimensions and file-size limit stated by the organisation. After compression, zoom in and confirm that the signature remains legible.",
       ],
       [
         "How do I compress an image to 10KB?",
@@ -291,11 +291,11 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "My form says the photo must be at least 10 KB — should I use this page?",
-        "No. This page makes files under 10 KB, and a file under 10 KB would be rejected by a form that wants at least 10 KB — NEET UG, JEE Main and CUET UG are examples. Use the 15 KB or 20 KB page instead, and check the real size before you upload, so the file is above 10 KB and below your form's maximum.",
+        "Not if your form requires at least 10 KB. This tool is designed to produce a file under 10 KB, so it may fail a minimum-size rule. Use a tool or setting that keeps the file inside the exact range specified by your application.",
       ],
       [
         "How do I compress a signature to 10KB?",
-        "Upload your signature scan here and the tool will bring it under 10 KB. There is no official pixel size for signatures in Pakistan — 140 x 60 pixels is India's rule, not Pakistan's. Sign in black ink on plain white paper, crop tightly around the ink, and always check your form's instructions.",
+        "Upload a clear signature scan, then check the downloaded result at full size. Follow the pixel dimensions and file-size range specified by your application; do not rely on unofficial size recommendations.",
       ],
     ],
     related: ["compress-image-to-20kb", "compress-image-to-50kb", "passport-photo-maker"],
@@ -305,12 +305,12 @@ export const CONTENT: Record<string, ToolContent> = {
   "compress-image-to-20kb": {
     title: "Compress Image to 20KB Online (Free)",
     description:
-      "Compress a photo to 20KB or less online, free — for Pak Navy, DGIP online passport, NTS, PPSC and FPSC forms. JPG, PNG, WebP. No upload, no sign-up.",
+      "Compress a JPG, PNG or WebP image to 20KB or less in your browser. Preview the result before downloading. Free and private.",
     h1: "Compress Image to 20KB Online",
     intro: [
       "Yes — drop your photo here and download it at 20 KB or less. The tool finds the highest quality that still fits under the limit, so your form photo stays sharp and your upload is accepted.",
       "You do not need to guess a quality setting or try again and again. Upload a JPG, PNG or WebP, and the tool does the work in your browser — your photo is never uploaded.",
-      "In Pakistan, the 20 KB limit most often comes from strict government and exam forms: the Pak Navy asks for a photo under 20 KB, and the DGIP online passport portal asks for a photo under 20 KB. PPSC is safest under 25 KB, FPSC under 30 KB, and NTS sets a 5 MB cap with no fixed KB limit — so always read the limit on your own form or slip. Last checked: 27 November 2026.",
+      "A 20 KB target is appropriate only when the application explicitly sets a 20 KB maximum. File-size rules vary, and a form may also require a particular image format, pixel dimensions, background or aspect ratio. Check the current instructions for the exact application before using this tool.",
     ],
     steps: [
       "Drop your JPG, PNG or WebP image onto the upload area, or click to choose a file.",
@@ -336,17 +336,17 @@ export const CONTENT: Record<string, ToolContent> = {
       {
         heading: "Which Pakistani forms ask for 20 KB",
         paragraphs: [
-          "The Pak Navy asks for a photo under 20 KB, and the DGIP online passport portal asks for a photo under 20 KB. These are the strictest common limits in Pakistan, which is why a dedicated 20 KB tool exists — a 50 KB file would be rejected there.",
-          "Other portals are a little more generous. PPSC is safest under 25 KB, and FPSC under 30 KB. NTS is different: its official rule is a passport-size photo on a blue or white background, with a maximum of 5 MB for all images — it sets no pixel size and no KB limit. Many individual NTS forms still ask for 20 to 50 KB, so read your own slip or advertisement and compress to the number it gives.",
-          "When a form gives no number at all, 20 KB is the safe choice. A photo under 20 KB passes the strictest portals, so it also passes any portal that allows 25, 30 or 50 KB. Check the limit in your own advertisement first — PPSC publishes its rules at ppsc.gop.pk, FPSC at fpsc.gov.pk, and DGIP at onlinemrp.dgip.gov.pk/photo-requirements.",
+          "A 20 KB maximum is not a universal rule for Pakistani applications. Do not assume that a 50 KB image will be rejected, or that a 20 KB image will be accepted. Check the current application instructions and match the file size, format and pixel dimensions they specify.",
+          "Different organisations publish different limits, and the rules may change between services or application cycles. Do not transfer a requirement from one portal to another. Use the current official instructions displayed for the application you are submitting.",
+          "If the form does not state a file-size limit, do not invent one. Use a clear image in the required format and dimensions, and consult the organisation's official help channel if the upload screen does not explain its rules.",
         ],
       },
       {
         heading: "Photo and signature — the two files every form wants",
         paragraphs: [
           "Almost every Pakistani form asks for two files: your photo and your signature scan. Both have size limits, and both can be compressed here — upload each one separately and download the result.",
-          "For the signature, be careful with the numbers you see online. No Pakistani body — not NADRA, PPSC, FPSC or NTS — publishes an official signature size in pixels. The 140 x 60 pixel size you see on many websites is an Indian SSC and UPSC rule, not a Pakistani one. Do not treat it as a rule for a Pakistani form.",
-          "In practice, a common signature size is 300 x 80 pixels under 20 KB, and this is the size many Pakistani applicants use. It is a common practice, not an official rule — always check the size your own form asks for, and if it gives no size, a clear signature scan under 20 KB is the safe choice.",
+          "Signature dimensions are not interchangeable between forms. If the application gives a width, height or aspect ratio, follow those instructions. If it does not, crop closely enough to remove blank space while keeping the signature fully legible.",
+          "For a clear signature scan, use dark ink on plain white paper, even lighting and a tight crop that does not cut off any strokes. Then compare the result with the original before submitting it. Do not treat an unofficial pixel or KB suggestion as an application rule.",
         ],
       },
       {
@@ -360,7 +360,7 @@ export const CONTENT: Record<string, ToolContent> = {
       {
         heading: "20 KB, 25 KB or 50 KB — which limit is yours",
         paragraphs: [
-          "Use the limit your form gives you. Pak Navy and DGIP online passport: 20 KB. PPSC: 25 KB. FPSC: 30 KB. NTS: read your slip — the official cap is 5 MB, but your form may ask for 20 to 50 KB.",
+          "Use the maximum, minimum or permitted range written on the current application. A 20 KB target is not automatically safer than 50 KB: excessive compression can make a face, signature or document unreadable.",
           "If your form allows 25 or 50 KB, you can keep more detail by using that limit instead. Compress Image to 50KB is the page for the 50 KB limit, and the tool on this page also has a box where you can type your own size — 25, 30, 40 or any number from 5 to 5000 KB.",
           "Other tools also make a 20 KB file. This tool searches for the best quality that fits, shows the real output size, and never enlarges a file that is already small enough.",
         ],
@@ -396,7 +396,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "Can I compress a signature to 20KB here?",
-        "Yes. Upload your signature scan the same way as a photo. There is no official Pakistani signature size in pixels, so compress the scan to under 20 KB and check that it is still clear and readable. A common practice is 300 x 80 pixels under 20 KB.",
+        "Yes. Upload the scan and check that the downloaded signature remains fully legible. Follow the pixel dimensions and file-size range specified by your application; there is no one-size-fits-all signature setting.",
       ],
       [
         "How do I compress a photo to 20KB?",
@@ -404,15 +404,16 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "How many KB should my photo be for an NTS form?",
-        "NTS's official rule is only this: a passport-size photo, blue or white background, and a maximum of 5 MB for all images — NTS gives no fixed KB or pixel size. Many NTS forms still ask for 20 to 50 KB, so check the limit written on your slip or advertisement and compress your photo to that limit.",
+        "The NTS Candidate Portal manual says the profile photo should be passport size with a blue or white background, and that the maximum allowed size for all images is 5 MB. A specific recruitment notice or upload screen may add further requirements, so check the instructions for your application.",
       ],
       [
         "How do I compress a signature to 20KB?",
-        "Upload your signature scan here and the tool will bring it under 20 KB. There is no official pixel size for signatures in Pakistan — 140 x 60 pixels is India's rule, not Pakistan's. A common practice is 300 x 80 pixels under 20 KB, but always check your form's instructions.",
+        "Upload a clear signature scan, then check the downloaded result at full size. Follow the pixel dimensions and file-size range specified by your application; do not rely on unofficial size recommendations.",
       ],
     ],
     related: ["compress-image-to-50kb", "passport-photo-maker", "image-resizer"],
     seeAlso: [{"label": "Compress Image to 50KB", "href": "/tools/compress-image-to-50kb"}, {"label": "Passport Photo Maker", "href": "/tools/passport-photo-maker"}, {"label": "Passport Photo Size in Pakistan — guide", "href": "/guides/passport-photo-size-pakistan"}],
+    sources: [{ label: "NTS Candidate Portal Manual", href: "https://portal.nts.org.pk/app-assets/user_manual/NTS-new-Portal%20candidate-manual.pdf" }],
   },
 
   "compress-image-to-100kb": {
@@ -421,7 +422,7 @@ export const CONTENT: Record<string, ToolContent> = {
       "Reduce any photo to 100 KB or less online. Supports JPG, PNG and WebP, runs in your browser, no upload and no sign-up. Free and private.",
     h1: "Compress Image to 100KB Online",
     intro: [
-      "A limit of 100 KB is common for profile pictures, ID photos and document uploads. This tool reduces your image to 100 KB or less, right in your browser.",
+      "When an upload form allows up to 100 KB, this tool can reduce your image to that limit or less. Always check the form's exact maximum, accepted format and pixel dimensions.",
       "It picks the best quality for you, so you do not have to try setting after setting. Nothing is uploaded.",
     ],
     steps: [
@@ -435,7 +436,7 @@ export const CONTENT: Record<string, ToolContent> = {
       "More detail kept than at 50 KB, so photos and documents stay clearer.",
       "No account, no watermark, no upload.",
       "Works in modern browsers on phone and computer.",
-      "Meets the classic 100 KB upload limit.",
+      "Useful when your form specifies a 100 KB maximum.",
       "Keeps faces and text as clear as the limit allows.",
     ],
     guide: [
@@ -453,10 +454,10 @@ export const CONTENT: Record<string, ToolContent> = {
         ],
       },
       {
-        heading: "The 100 KB limit shows up everywhere",
+        heading: "When a 100 KB maximum is required",
         paragraphs: [
-          "University admissions, scholarship forms, exam registrations and job portals commonly cap photo uploads around 100 KB. If your photo is only slightly over, this tool reaches the limit with barely any visible change. Aim a touch under — about 95 KB — so a strict portal never rejects you on a rounding difference.",
-          "If the portal still refuses a file that is under the limit, the problem is usually the dimensions, not the size: many forms also require an exact pixel size. Resize the photo with the Image Resizer as well, and it will normally go through.",
+          "Some forms set a 100 KB maximum, while others allow more or less. If your image is only slightly over the limit, this tool can reduce it; check the preview for visible quality loss and confirm the downloaded file is below the stated maximum.",
+          "If an upload still fails, check every requirement shown by the form: pixel dimensions, file format, maximum size and any other validation message. Resizing may help when dimensions are wrong, but a smaller file alone does not guarantee acceptance.",
         ],
       },
     ],
@@ -516,7 +517,7 @@ export const CONTENT: Record<string, ToolContent> = {
       "Good for document scans and detailed pictures.",
       "No account, no watermark, no upload.",
       "Works on phone and computer.",
-      "Matches the limit many portals actually set.",
+      "Useful when the upload form specifies a 200 KB maximum.",
       "Keeps the highest quality that still fits the limit.",
     ],
     guide: [
@@ -536,7 +537,7 @@ export const CONTENT: Record<string, ToolContent> = {
       {
         heading: "When a portal asks for 200 KB",
         paragraphs: [
-          "Two hundred kilobytes is a common ceiling for photo and document uploads on job, admission and exam portals — large enough for a readable scan, small enough for their storage. If your file is close to the line, aim a little under, around 185–195 KB, because some systems count file size slightly differently and reject files that look exactly at the limit.",
+          "A 200 KB maximum is not universal. Use this target only when the upload form specifies 200 KB or less. If the form has a strict ceiling, leave a small margin and verify the downloaded file size before uploading.",
           "For scanned documents, the larger target is the better one: text stays readable. If even 200 KB makes your scan hard to read, the portal usually allows the document in parts — check its instructions before squeezing further.",
         ],
       },
@@ -1345,22 +1346,22 @@ export const CONTENT: Record<string, ToolContent> = {
   "passport-photo-maker": {
     title: "Passport Photo Maker Online Free (Pakistan)",
     description:
-      "Passport photo maker online free, no login: 35x45mm and 2x2 inch sizes, exact pixels, print sheet included. Crop and download — no upload, fully private.",
+      "Create a photo crop in your browser using selected pixel dimensions. Includes a DGIP online-upload preset and a square crop preset. Free, private and no sign-up.",
     h1: "Free Passport Photo Maker: Make Passport Size Photo Online",
     intro: [
-      "Need a passport photo online? This passport photo maker online free lets you create passport size photo online free — for Pakistan passport, CNIC, US visa and other documents. Upload your photo, choose your size, and download a print-ready JPG in seconds.",
-      "It works as a passport image maker, passport image resizer and passport image converter in one place: it sets the exact size in mm, inches, pixels and cm, and saves a JPG you can use for online forms and printing.",
+      "Need to prepare a digital document photo? Upload a real photo, choose a crop preset that matches the current instructions for your application, preview it and download a JPG. The tool includes a DGIP online-upload preset (350 × 467 pixels) and other common crop ratios; it does not decide whether an authority will accept your photo.",
+      "The tool crops and resizes an image to the selected pixel dimensions and saves a JPG. Print dimensions depend on the pixel count and the print resolution; online forms may specify different pixel dimensions, file types and size limits.",
       "Everything happens in your browser. Your photo is never uploaded to a server — no login, no sign-up, no watermark.",
     ],
     steps: [
       "Upload your photo by dropping it on the upload area or choosing a file.",
-      "Choose your document size: Pakistan Passport (35x45mm), Pakistan CNIC (35x45mm), or US Visa (2x2 inch).",
+      "Choose the crop preset that matches your document instructions. The DGIP online-upload preset is 350 × 467 pixels; the 35 × 45 mm option is a generic print crop, not a universal Pakistan passport or CNIC requirement.",
       "Crop your photo: drag the box to frame your face, drag the corner to resize it.",
       "Preview the cropped photo and check that your face is centred, with head and shoulders visible.",
       "Click Download Photo to save your JPG. For a white background, take your photo in front of a plain white wall.",
     ],
     why: [
-      "Common sizes: Pakistan Passport 35x45mm, Pakistan CNIC 35x45mm, US Visa 2x2 inch (51x51mm).",
+      "Includes a DGIP online-upload crop (350 × 467 pixels), a generic 35 × 45 mm print crop and a square 2 × 2 inch crop. Check your issuing authority's current rules before choosing.",
       "Works best with a plain background — take your photo in front of a plain white wall for a clean, official look.",
       "Passport photo maker online free without login — no account, no watermark, no upload, your photo stays on your device.",
       "Works on mobile and computer — create a passport photo in mobile without any app.",
@@ -1368,16 +1369,16 @@ export const CONTENT: Record<string, ToolContent> = {
     ],
     guide: [
       {
-        heading: "Pakistan passport photo size in Pakistan — mm, inches, pixels, cm",
+        heading: "DGIP online passport photo dimensions",
         paragraphs: [
-          "Pakistan passport photo size is 35mm wide x 45mm high (35x45mm). That is about 1.38 x 1.77 inches, about 3.5 x 4.5 cm, and about 413 x 531 pixels at 300 DPI. The ratio is about 7:9. The photo must show your full face, front view, with a plain white background.",
-          "If a form asks for passport photo size in pixels, use 413 x 531 pixels at 300 DPI. If it asks for passport photo size in inches in Pakistan, use 1.38 x 1.77 inches. Always re-check the official NADRA / passport office rules before you submit, because requirements can change.",
+          "DGIP's published e-Services instructions list a colour photo with a plain white background, 350 × 467 pixels, in JPEG/JPG format and no more than 3 MB for the passport-application categories described on that page. Use the DGIP online-upload preset when those are the requirements shown for your application.",
+          "Do not substitute a 35 × 45 mm print crop for the DGIP digital-upload dimensions. A digital upload is specified in pixels and file size; a printed photo is specified by physical dimensions. Follow the instructions for the exact service you are using.",
         ],
       },
       {
         heading: "US visa photo size — 2x2 inch",
         paragraphs: [
-          "US visa photo size is 2x2 inch (51 x 51mm, 5.1 x 5.1 cm, about 600 x 600 pixels at 300 DPI). It is square, with a plain white background, full face and front view. To make a 2x2 picture online, choose US Visa (2x2 inch) in this tool, preview the crop, and download the JPG.",
+          "For some US visa processes, a printed photo must be 2 × 2 inches (51 × 51 mm). Digital image requirements are different: the US Department of State specifies a square JPEG between 600 × 600 and 1200 × 1200 pixels, no more than 240 KB, for the digital image categories described in its guidance. This tool's square 600 × 600 preset only sets the crop; it does not validate head position, background or other photo rules.",
           "2x2 passport photo online free is also used for other documents that ask for a square 2x2 photo. Always check the exact rules of the office or embassy you are applying to.",
         ],
       },
@@ -1385,13 +1386,13 @@ export const CONTENT: Record<string, ToolContent> = {
         heading: "Passport image size — resizer and converter",
         paragraphs: [
           "Passport image size means the width and height your photo must be in pixels, inches or mm. This tool works as a passport image resizer: it crops and resizes your photo to the size you choose, such as 35x45mm or 2x2 inch, and as a passport image converter: it saves the result as a JPG you can upload to forms.",
-          "If a form asks for passport image size in pixels, use 413 x 531 pixels for Pakistan passport (35x45mm) and 600 x 600 pixels for US visa (2x2 inch) at 300 DPI. If the file is too large after making the photo, use Compress Image to 100KB or Compress Image to 50KB.",
+          "For DGIP online passport categories whose instructions specify 350 × 467 pixels, use that preset. For US digital visa images, the official guidance allows a square image from 600 × 600 to 1200 × 1200 pixels and a maximum file size of 240 KB. Check the current application instructions before uploading.",
         ],
       },
       {
         heading: "How to create a passport photo in mobile",
         paragraphs: [
-          "Open this page on your phone, upload a clear photo taken in bright daylight in front of a plain white wall, choose Pakistan Passport 35x45mm or US Visa 2x2 inch, preview the crop, and download the JPG. No app install and no login is needed.",
+          "Open this page on your phone, upload a clear, unaltered photo, choose the pixel dimensions required by your application, preview the crop and download the JPG. The tool does not check whether the image meets all official composition rules.",
           "Keep your phone at eye level, about 1 metre away, face straight, eyes open, mouth closed. Do not use filters, beauty mode or heavy editing, and do not wear sunglasses or a hat unless for religious reasons.",
         ],
       },
@@ -1405,8 +1406,8 @@ export const CONTENT: Record<string, ToolContent> = {
       {
         heading: "Passport photo size in pixels — full table (300 and 600 DPI)",
         paragraphs: [
-          "If a form or portal asks for passport photo size in pixels, use these numbers. Pakistan passport and CNIC photos are 35x45mm: that is 413 x 531 pixels at 300 DPI, or 827 x 1063 pixels at 600 DPI for extra-sharp printing. US visa photos are 2x2 inch: 600 x 600 pixels at 300 DPI, or 1200 x 1200 pixels at 600 DPI.",
-          "For online passport applications in Pakistan, the application portal commonly asks for a digital photo of 350 x 467 pixels. Portal requirements can change, so always check the exact size on the portal before you apply. And if your finished photo file is too large for an upload limit, compress it with Compress Image to 100KB or Compress Image to 50KB after making it here.",
+          "Pixel dimensions for an online upload must come from that application's current instructions. DGIP's published e-Services instructions list 350 × 467 pixels for the passport-application categories described there. US digital visa images use a square format between 600 × 600 and 1200 × 1200 pixels. Physical print dimensions are a separate requirement.",
+          "DGIP's e-Services page lists a 350 × 467 pixel JPEG/JPG photo on a white background, no more than 3 MB, for specified online passport application categories. Check the exact service instructions because requirements can vary. Do not compress the file to 50 KB or 100 KB unless your own upload screen specifies that limit.",
         ],
       },
     ],
@@ -1420,23 +1421,23 @@ export const CONTENT: Record<string, ToolContent> = {
     faq: [
       [
         "What is the passport photo size in Pakistan?",
-        "Pakistan passport photo size is 35mm x 45mm (about 1.38 x 1.77 inches, about 3.5 x 4.5 cm, about 413 x 531 pixels at 300 DPI). This tool crops to that size. Always re-check official NADRA / passport office rules before you submit.",
+        "For the DGIP online passport application categories listed in its e-Services guidance, the photo specification is 350 × 467 pixels, JPEG/JPG, white background and no more than 3 MB. This tool includes that crop preset. Always follow the current instructions shown for your specific service.",
       ],
       [
         "What is passport photo size in inches?",
-        "Pakistan passport photo size in inches is about 1.38 x 1.77 inches (35x45mm). US visa photo size in inches is 2 x 2 inches (51x51mm).",
+        "A 35 × 45 mm crop is a physical print size, not the DGIP online-upload pixel specification. A US printed visa photo may be 2 × 2 inches when the application instructions require a printed photo; digital requirements are separate.",
       ],
       [
         "What is passport photo size in pixels?",
-        "At 300 DPI, Pakistan passport photo size in pixels is about 413 x 531 pixels (35x45mm). US visa 2x2 inch photo size in pixels is about 600 x 600 pixels. Passport size pic size in pixels depends on DPI, so check what the form asks for.",
+        "DGIP's published online-upload dimensions for the specified passport categories are 350 × 467 pixels. US digital visa images must be square and between 600 × 600 and 1200 × 1200 pixels. Do not calculate an online upload size from DPI; use the pixel dimensions in the current official instructions.",
       ],
       [
         "What is passport photo size in cm?",
-        "Pakistan passport photo size in cm is about 3.5 x 4.5 cm (35x45mm). US visa photo size in cm is 5.1 x 5.1 cm (2x2 inch).",
+        "A 35 × 45 mm crop equals 3.5 × 4.5 cm, but this is a generic print crop in this tool, not the DGIP digital-upload specification. A 2 × 2 inch printed photo equals about 5.1 × 5.1 cm.",
       ],
       [
         "What is a passport size photo?",
-        "A passport size photo is a small head-and-shoulders photo in the size a passport, CNIC or visa form asks for — in Pakistan usually 35x45mm, in the US usually 2x2 inch. It must show your full face, front view, with a plain white background.",
+        "A passport-size photo is a portrait image prepared to the dimensions and composition rules of the issuing authority. Those rules differ by country, document type and whether the photo is printed or uploaded digitally.",
       ],
       [
         "Can I make a passport photo online free without login?",
@@ -1448,11 +1449,11 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "How to create a passport photo in mobile?",
-        "Open this page on your phone, upload a clear photo taken in front of a plain white wall, choose Pakistan Passport 35x45mm or US Visa 2x2 inch, preview the crop, and download the JPG. No app install is needed.",
+        "Open this page on your phone, upload a clear photo, select the pixel dimensions that match your current application instructions, preview the crop and download the JPG. No app install is needed.",
       ],
       [
         "Can AI create a passport photo?",
-        "AI-generated faces are not accepted for official passport, CNIC or visa documents. Use a real, clear photo of yourself taken in daylight. This tool crops and sizes your real photo — it does not create an AI face.",
+        "Use a genuine, current photograph and do not digitally alter your appearance. The tool only crops and resizes the image; it does not create a face or validate acceptance by an issuing authority.",
       ],
       [
         "Will this tool change my photo background to white?",
@@ -1460,7 +1461,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "What is passport image size?",
-        "Passport image size is the width and height your photo must be — for Pakistan 35x45mm (413 x 531 pixels at 300 DPI), for US visa 2x2 inch (600 x 600 pixels at 300 DPI). Passport image size in inches is 1.38 x 1.77 inches for Pakistan and 2 x 2 inches for US visa.",
+        "Image dimensions depend on the specific document and whether the image is for digital upload or printing. For the DGIP online categories listed in its e-Services guidance, use 350 × 467 pixels; for US digital visa images, use a square image between 600 × 600 and 1200 × 1200 pixels.",
       ],
       [
         "Can I use this as a passport image resizer or converter?",
@@ -1476,11 +1477,12 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "What is the passport photo size in pixels for printing?",
-        "For printing, use 300 DPI or higher: 35x45mm is 413 x 531 pixels at 300 DPI and 827 x 1063 pixels at 600 DPI. US visa 2x2 inch is 600 x 600 pixels at 300 DPI and 1200 x 1200 pixels at 600 DPI. This tool saves the standard 300 DPI sizes, which print sharply at the real photo size.",
+        "For print work, pixel dimensions and DPI together determine physical print size. For online uploads, do not rely on DPI calculations: use the exact pixel dimensions requested by the application. The tool crops to pixels and does not guarantee photo acceptance.",
       ],
     ],
     related: ["image-resizer", "image-compressor", "compress-image-to-100kb"],
     seeAlso: [{label: "Image Resizer", href: "/tools/image-resizer"}, {label: "Image Compressor", href: "/tools/image-compressor"}, {label: "Compress Image to 100KB", href: "/tools/compress-image-to-100kb"}],
+    sources: [{ label: "DGIP e-Services: online passport photo specifications", href: "https://dgip.gov.pk/eServices/online-passport.php" }, { label: "US Department of State: digital image requirements", href: "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html" }],
   },
 
   "cnic-photocopy-maker": {
@@ -1984,14 +1986,14 @@ export const CONTENT: Record<string, ToolContent> = {
     seeAlso: [{ label: "Image Resizer", href: "/tools/image-resizer" }, { label: "Background Remover", href: "/tools/background-remover" }],
   },
   "dpi-changer": {
-    title: "Change Image DPI to 300 Online (Free)",
+    title: "Image DPI Changer: Check or Set Print Resolution",
     description:
-      "Change image DPI to 300 online free — check the DPI of a JPG or PNG and set it to 300 DPI for NADRA, PPSC and print shops. No upload, no sign-up.",
+      "Check or change the print-resolution metadata of a JPG or PNG in your browser. The tool does not add pixels or improve image detail. Free and private.",
     h1: "Change Image DPI to 300 Online",
     intro: [
-      "Many forms and print shops ask for a 300 DPI photo — and reject a file that says 72 DPI, even when the picture itself is fine. Use this DPI changer online to check the DPI stored in your image and set it to 300 DPI (or any value you need), right in your browser.",
+      "DPI metadata describes the intended physical print size of an image; it does not add pixels or improve detail. Use this tool to inspect or change the print-resolution metadata when a print workflow specifically asks for it.",
       "Only the small DPI number in the file header changes. The pixels, the size and the quality stay exactly the same, and your image is never uploaded.",
-      "In Pakistan, the 300 DPI rule most often comes from NADRA Pak-Identity, PPSC and FPSC job forms, university admissions and print shops. A 35x45 mm passport photo at 300 DPI is 413 x 531 pixels — if your file says 72 DPI, a portal can reject it. Last checked: 26 November 2026.",
+      "For online uploads, check the authority's required pixel dimensions, file type and maximum file size. DPI metadata is a separate print setting and changing it does not change the pixel dimensions of the image.",
     ],
     steps: [
       "Drop your JPG, PNG or WebP images onto the upload area, click to choose files, or paste them with Ctrl+V — up to 20 files at once.",
@@ -2002,7 +2004,7 @@ export const CONTENT: Record<string, ToolContent> = {
       "Check the downloaded file: the new DPI is shown in the result box and verified by re-reading the file, and the file name carries it, for example photo-300dpi.jpg.",
     ],
     why: [
-      "Fixes the most common DPI rejection: a 72 DPI file becomes a 300 DPI file in seconds.",
+      "Changes print-resolution metadata without resampling or altering the image pixels.",
       "No quality loss — only the header changes, the pixels are never re-encoded.",
       "Sets the DPI of up to 20 images at once — they download together as one ZIP file.",
       "Shows the real print size at 72, 150, 300 and 600 DPI, so you know what you are sending.",
@@ -2014,14 +2016,14 @@ export const CONTENT: Record<string, ToolContent> = {
         paragraphs: [
           "DPI means dots per inch. It is a small number stored inside the image file that tells a printer how large to print the pixels you already have. It is not part of the picture itself.",
           "Setting 300 DPI does not add detail, sharpness or pixels. A 413 x 531 pixel photo stays 413 x 531 pixels — at 300 DPI it simply prints at 35 x 45 mm instead of a larger, softer size. If your photo has too few pixels for the print size you need, no DPI setting can fix that; you need a larger original photo.",
-          "People also say PPI (pixels per inch) for the same idea. On a screen the two words are used almost interchangeably, but printers talk about DPI. This page uses DPI because that is the word forms and print shops use.",
+          "PPI describes pixel density in a digital image; DPI describes the dots a printer places on paper. Image files may store resolution metadata that software uses to calculate a print size, but online upload forms usually specify pixel dimensions separately.",
         ],
       },
       {
-        heading: "300 DPI Photo for NADRA and Other Pakistani Forms",
+        heading: "Online upload requirements: pixels are not DPI",
         paragraphs: [
-          "NADRA Pak-Identity photos are 35 x 45 mm, which is 413 x 531 pixels at 300 DPI. The file size limit changes with the portal — some ask for under 60 KB, others accept up to 240 KB — so always read the limit on the page you are uploading to. The official Pak Identity portal is id.nadra.gov.pk.",
-          "PPSC and FPSC job forms ask for the same 413 x 531 pixel photo — so a PPSC photo at 300 DPI is 413 x 531 pixels, and the same size works for FPSC. PPSC is safest under 25 KB, FPSC under 30 KB. The DGIP online passport portal asks for a 350 x 467 pixel JPEG, and the DGIP photo rules are published at onlinemrp.dgip.gov.pk/photo-requirements.",
+          "Online application portals normally specify the image's pixel dimensions, file format and file-size limit separately. Those are the values to match before uploading. Do not assume that a 300 DPI metadata value is required unless the current official instructions explicitly say so.",
+          "For example, DGIP's published e-Services instructions list a colour JPEG/JPG photo of 350 x 467 pixels and no more than 3 MB for the passport-application categories described on that page. This is a pixel-and-file-size requirement; it does not establish a separate 300 DPI requirement.",
           "A fingerprint form is different: it asks for a 600 dpi grayscale scan of the fingerprint form, not a phone photo. A scan and a photo are not the same thing — a phone picture of a form will not pass as a scan.",
           "Print shops ask for 300 DPI for the same reason: at 300 DPI a photo prints sharp at the size you want. A 72 DPI file prints much larger than you expect, and looks soft. If a print shop asks for 300 DPI, set it here before you send the file.",
         ],
@@ -2030,7 +2032,7 @@ export const CONTENT: Record<string, ToolContent> = {
         heading: "How to Check Image DPI Online",
         paragraphs: [
           "This DPI checker needs no upload: drop the image into the tool above. It reads the DPI straight from the file header — the JFIF header or EXIF data for a JPG, the pHYs chunk for a PNG — and shows it with the pixel size and the print size. It takes a second, and nothing is uploaded.",
-          "Many images store no DPI at all. Screenshots, phone photos and pictures saved from the web often leave the field empty, and programs then guess 72 or 96 DPI. That is not an error in your photo — it only means no value was written. If a form needs a value, set one here.",
+          "Some image files have no resolution metadata. That does not automatically make them invalid. If you need a specific physical print size, use the appropriate print-resolution setting; for an online upload, match the pixel dimensions requested by the form.",
           "On Windows you can also check without any tool: right-click the image, choose Properties, open the Details tab, and look for Horizontal and Vertical resolution. On a Mac, open the image in Preview and choose Tools, then Show Inspector.",
         ],
       },
@@ -2039,20 +2041,20 @@ export const CONTENT: Record<string, ToolContent> = {
         paragraphs: [
           "To change DPI of an image, add your JPG or PNG, pick 300 DPI and download. The tool rewrites only the DPI number in the file header — for a JPG that is the JFIF density fields and the EXIF resolution tags when they exist, for a PNG it is the pHYs chunk. The image data passes through untouched, so the file stays the same picture at the same quality.",
           "There is a second way to change DPI: resampling. That means changing the actual pixel count so the photo keeps the same physical print size at the new DPI. This tool does not resample, because resampling cannot add detail the camera never captured — it only makes a bigger file. If your photo is too small in pixels for the print size you need, take a larger original photo or resize it first with the Image Resizer, then set the DPI here.",
-          "WebP files are the exception: WebP has no standard place to store a DPI value. This tool converts a WebP to JPG or PNG first, then writes the DPI into the new file. The pixels stay the same.",
+          "If you choose to convert an image before changing its print-resolution metadata, check the output format and preview. Conversion can change file size or image data depending on the selected format.",
         ],
       },
       {
         heading: "300 DPI print sizes — the numbers",
         paragraphs: [
-          "Print size in inches is pixels divided by DPI. At 300 DPI, a 413 x 531 pixel photo prints at 35 x 45 mm — the Pakistan passport and CNIC size. A 600 x 600 pixel photo prints at 2 x 2 inches, the US visa size. A 1200 x 1800 pixel photo prints at 4 x 6 inches, and a 2480 x 3508 pixel photo prints at A4.",
+          "Print size in inches is pixel width or height divided by the selected pixels-per-inch value. For example, a 1200 × 1800 pixel image printed at 300 pixels per inch is 4 × 6 inches. This is a print calculation, not a statement about any government's photo-upload requirements.",
           "Use the table in the tool above to see your own photo: it shows the print size at 72, 150, 300 and 600 DPI in inches and centimetres. If the size at 300 DPI is smaller than the print you need, your photo does not have enough pixels for that print — setting a lower DPI would only make the print larger and softer, not sharper.",
         ],
         table: {
           headers: ["Print size", "Pixels needed at 300 DPI"],
           rows: [
-            ["35×45 mm (Passport / CNIC)", "413×531 px"],
-            ["2×2 inch (US Visa)", "600×600 px"],
+            ["35×45 mm print crop (example)", "413×531 px at 300 PPI"],
+            ["2×2 inch print crop (example)", "600×600 px at 300 PPI"],
             ["4×6 inch (Print)", "1200×1800 px"],
             ["A4", "2480×3508 px"],
           ],
@@ -2061,19 +2063,19 @@ export const CONTENT: Record<string, ToolContent> = {
       {
         heading: "Common Mistakes When Submitting DPI Photos",
         paragraphs: [
-          "Uploading a screenshot. A screenshot stores no DPI value and usually has too few pixels for print, so a form can reject it even when it looks fine on your phone. Use a real camera photo for forms and printing.",
-          "Submitting a WebP file. WebP has no standard place to store a DPI value, so a portal cannot read one from it. Convert the file to JPG or PNG first, then set the DPI here.",
-          "Uploading a 72 DPI file. Many portals reject a file that says 72 DPI even when the pixels are exactly right. Check the DPI before you upload, and set 300 DPI here if the file says 72.",
+          "Confusing print size with upload size. A 300 DPI value does not guarantee that an image has enough pixels for an online form. Match the exact pixel dimensions and file-size rules shown by the application.",
+          "Changing an image's format without checking the upload instructions. Convert to JPG or PNG only when the destination form requires or accepts that format.",
+          "Changing DPI when the application only specifies pixel dimensions. DPI metadata does not resize the image or satisfy a missing pixel requirement.",
           "Setting DPI without resizing pixels. DPI only changes the print-size label — it does not add pixels. If your photo has too few pixels for the print size you need, resize it first with the Image Resizer, then set the DPI.",
         ],
       },
     ],
     tips: [
-      "Check the DPI before you upload to a form — a 72 DPI file is the most common silent rejection.",
-      "For NADRA, PPSC and FPSC forms, make the photo 413 x 531 pixels first, then set 300 DPI here.",
-      "If the form also limits file size, set the DPI first, then compress with Compress Image to 50KB — compressing first and setting DPI after also works.",
+      "For an online form, check the required pixel dimensions and file-size limit first. Change DPI only when a print workflow specifically requires it.",
+      "For an online form, set the exact pixel width and height requested by that form. This DPI tool does not change pixel dimensions.",
+      "If an online form limits file size, use the Image Compressor after matching the required pixel dimensions and file format. Changing DPI metadata alone does not reduce file size in a meaningful way.",
       "Keep the original file. The DPI change is easy to redo, but a re-saved JPG loses a little quality each time.",
-      "A screenshot has no DPI and usually too few pixels for print. Use a real camera photo for forms and printing.",
+      "A screenshot may have different pixel dimensions and compression from an original photo. Check whether it meets the required pixel dimensions and whether important details remain clear.",
     ],
     faq: [
       [
@@ -2090,15 +2092,15 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "What DPI does NADRA / Pak-ID need for a photo?",
-        "A NADRA Pak-Identity photo is 35 x 45 mm, which is 413 x 531 pixels at 300 DPI. The file size limit changes with the portal, so check the limit on the upload page. A file that says 72 DPI can be rejected even when the pixels are right.",
+        "Do not assume that a single DPI value or photo size applies to every PakID service. Follow the current instructions shown in the specific PakID application. Pixel dimensions, format and file-size limits are separate from print-resolution metadata.",
       ],
       [
         "What is the difference between DPI and PPI?",
-        "PPI (pixels per inch) describes the image itself, DPI (dots per inch) describes how a printer places those pixels on paper. In everyday use for photos the two words are used for the same thing, and forms and print shops ask for DPI — 300 DPI is the usual standard.",
+        "PPI describes pixel density in an image; DPI describes printer dots. People sometimes use the terms loosely, but the distinction matters when calculating physical print size. There is no single DPI value required for every image or print job.",
       ],
       [
         "My photo has no DPI stored — is that a problem?",
-        "Not for the photo itself. Screenshots, phone photos and web images often store no DPI, and programs then guess 72 or 96. It only becomes a problem when a form or print shop reads that guess and rejects the file. Set 300 DPI here and the file carries a real value.",
+        "Usually, missing DPI metadata does not affect how an image appears on screen. It matters when a print workflow needs a physical print size. For an online upload, follow the form's pixel and file-size requirements.",
       ],
       [
         "Can I change the DPI of a WebP image?",
@@ -2110,7 +2112,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "What DPI do PPSC and FPSC forms need?",
-        "Both ask for the 413 x 531 pixel photo, which is the 35 x 45 mm size at 300 DPI. PPSC is safest under 25 KB and FPSC under 30 KB. Always read the size and file limit in the advertisement you are applying to, because they can change.",
+        "PPSC and FPSC application instructions can specify their own image requirements. Check the current advertisement and online form for the exact pixel dimensions, format and maximum file size. Do not assume that DPI metadata is a substitute for those requirements.",
       ],
       [
         "Can I change the DPI of several images at once?",
@@ -2119,7 +2121,7 @@ export const CONTENT: Record<string, ToolContent> = {
     ],
     related: ["passport-photo-maker", "compress-image-to-50kb", "image-resizer"],
     seeAlso: [{"label": "Passport Photo Maker", "href": "/tools/passport-photo-maker"}, {"label": "Passport Photo Size in Pakistan — guide", "href": "/guides/passport-photo-size-pakistan"}, {"label": "Compress Image to 50KB", "href": "/tools/compress-image-to-50kb"}],
-    sources: [{"label": "DGIP photo requirements", "href": "https://onlinemrp.dgip.gov.pk/photo-requirements"}, {"label": "Pak Identity portal (NADRA)", "href": "https://id.nadra.gov.pk"}],
+    sources: [{"label": "DGIP e-Services: online passport photo specifications", "href": "https://dgip.gov.pk/eServices/online-passport.php"}, {"label": "Pak Identity portal (NADRA)", "href": "https://id.nadra.gov.pk"}],
   },
 };
 
@@ -2150,6 +2152,6 @@ export const HOME_FAQ: [string, string][] = [
   ],
   [
     "Can I make a passport photo online free?",
-    "Yes. Open Passport Photo Maker, upload your photo, choose Pakistan Passport 35x45mm or US Visa 2x2 inch, preview it and download the JPG — no login, no watermark, and your photo never leaves your device.",
+    "Yes. Open Passport Photo Maker, select the crop dimensions that match your document's current instructions, preview the result and download the JPG. The tool does not verify official photo acceptance.",
   ],
 ];

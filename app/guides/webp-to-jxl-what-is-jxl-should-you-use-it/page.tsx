@@ -155,9 +155,7 @@ export default function GuidePage() {
       <section className="mt-10 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
         <h2 className="text-2xl font-bold">The support problem: where JXL opens today and where it fails</h2>
         <p className="mt-3 leading-relaxed text-slate-700">
-          <strong>Quick Answer:</strong> JXL works on newer iPhones and Macs but Chrome removed it and
-          Windows often cannot open it and government portals reject it. For Pakistan forms at NTS and
-          PPSC and NADRA a JXL photo is a rejected photo.
+          <strong>Quick answer:</strong> JPEG XL support varies by browser, operating system, app and upload destination. Do not assume that a form, messaging app or website accepts JXL just because it can open the file on your own device. Check the accepted formats listed by the destination before converting or uploading.
         </p>
         <p className="mt-3 leading-relaxed text-slate-700">
           A photo format is only as good as the screens that can show it. This is where JXL still falls
@@ -171,13 +169,7 @@ export default function GuidePage() {
           laptop and shows as a broken icon on the next one.
         </p>
         <p className="mt-3 leading-relaxed text-slate-700">
-          Phones and computers are split the same way. Recent iPhones and Macs can open JXL files. Apple
-          even uses JPEG XL compression inside the ProRAW files its newest phones shoot. Windows photo
-          apps have historically not opened JXL without extra software. Chat apps and social platforms
-          generally reject it or convert it silently. And the place this site cares about most is the
-          strictest of all. Upload forms and government portals and job applications accept JPG and PNG
-          and sometimes WebP. A JXL photo for a portal is a rejected photo no matter how beautiful its
-          compression is.
+          Device and browser support changes over time, and individual upload services may support different formats. For a form or service, use the formats explicitly listed in its current instructions. If JXL is not listed, convert a copy to an accepted format such as JPG or PNG; keep the original JXL file so you do not lose the source image.
         </p>
         <p className="mt-3 leading-relaxed text-slate-700">
           Professional software is ahead of the consumer world. Several serious photo editors and archive
