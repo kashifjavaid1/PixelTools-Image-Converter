@@ -211,7 +211,7 @@ export const CONTENT: Record<string, ToolContent> = {
       {
         heading: "Which forms ask for 10 KB",
         paragraphs: [
-          "The 10 KB limit shows up where the image itself is small: the signature box on an exam or recruitment form, a thumb impression, or the photo field on an older registration system. A clean signature in black ink on white paper, cropped close and about 300 x 120 pixels, fits comfortably under 10 KB.",
+          "Very small targets can make fine details hard to read. For a signature or document scan, crop empty space first and inspect the downloaded result at full size. Do not rely on a generic pixel size: use the dimensions stated by your application, if any.",
           "A 10 KB tool is useful only when the application explicitly permits or requires a file at or below that limit. If the form says 'at least 10 KB', this tool may produce a file that is too small. Check whether the requirement is a maximum, minimum or range, and verify the downloaded file's actual size.",
           "Do not use a generic 10 KB target for a government or exam application unless its current official instructions specify that limit. Some applications require much larger files, and others specify a minimum rather than a maximum. The upload instructions for your own application take priority.",
         ],
@@ -220,8 +220,8 @@ export const CONTENT: Record<string, ToolContent> = {
         heading: "Photo and signature — the two files every form wants",
         paragraphs: [
           "Almost every Pakistani form asks for two files: your photo and your signature scan. Both have size limits, and both can be compressed here — upload each one separately and download the result.",
-          "For the signature, be careful with the numbers you see online. No Pakistani body — not NADRA, PPSC, FPSC or NTS — publishes an official signature size in pixels. The 140 x 60 pixel size you see on many websites is an Indian SSC and UPSC rule, not a Pakistani one. Do not treat it as a rule for a Pakistani form.",
-          "In practice, a common signature size is 300 x 80 pixels under 20 KB, and this is the size many Pakistani applicants use. It is a common practice, not an official rule. At 10 KB the same idea works with a smaller scan — sign in black ink on plain white paper, crop tightly around the ink, and check that the result is still clear and readable.",
+          "Signature dimensions are not interchangeable between forms. If the application gives a width, height or aspect ratio, follow those instructions. If it does not, crop closely enough to remove blank space while keeping the signature fully legible.",
+          "For a clear signature scan, use dark ink on plain white paper, even lighting and a tight crop that does not cut off any strokes. Then compare the result with the original before submitting it. Do not treat an unofficial pixel or KB suggestion as an application rule.",
         ],
       },
       {
@@ -345,8 +345,8 @@ export const CONTENT: Record<string, ToolContent> = {
         heading: "Photo and signature — the two files every form wants",
         paragraphs: [
           "Almost every Pakistani form asks for two files: your photo and your signature scan. Both have size limits, and both can be compressed here — upload each one separately and download the result.",
-          "For the signature, be careful with the numbers you see online. No Pakistani body — not NADRA, PPSC, FPSC or NTS — publishes an official signature size in pixels. The 140 x 60 pixel size you see on many websites is an Indian SSC and UPSC rule, not a Pakistani one. Do not treat it as a rule for a Pakistani form.",
-          "In practice, a common signature size is 300 x 80 pixels under 20 KB, and this is the size many Pakistani applicants use. It is a common practice, not an official rule — always check the size your own form asks for, and if it gives no size, a clear signature scan under 20 KB is the safe choice.",
+          "Signature dimensions are not interchangeable between forms. If the application gives a width, height or aspect ratio, follow those instructions. If it does not, crop closely enough to remove blank space while keeping the signature fully legible.",
+          "For a clear signature scan, use dark ink on plain white paper, even lighting and a tight crop that does not cut off any strokes. Then compare the result with the original before submitting it. Do not treat an unofficial pixel or KB suggestion as an application rule.",
         ],
       },
       {
@@ -404,7 +404,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "How many KB should my photo be for an NTS form?",
-        "NTS's official rule is only this: a passport-size photo, blue or white background, and a maximum of 5 MB for all images — NTS gives no fixed KB or pixel size. Many NTS forms still ask for 20 to 50 KB, so check the limit written on your slip or advertisement and compress your photo to that limit.",
+        "The NTS Candidate Portal manual says the profile photo should be passport size with a blue or white background, and that the maximum allowed size for all images is 5 MB. A specific recruitment notice or upload screen may add further requirements, so check the instructions for your application.",
       ],
       [
         "How do I compress a signature to 20KB?",
@@ -536,7 +536,7 @@ export const CONTENT: Record<string, ToolContent> = {
       {
         heading: "When a portal asks for 200 KB",
         paragraphs: [
-          "Two hundred kilobytes is a common ceiling for photo and document uploads on job, admission and exam portals — large enough for a readable scan, small enough for their storage. If your file is close to the line, aim a little under, around 185–195 KB, because some systems count file size slightly differently and reject files that look exactly at the limit.",
+          "A 200 KB maximum is not universal. Use this target only when the upload form specifies 200 KB or less. If the form has a strict ceiling, leave a small margin and verify the downloaded file size before uploading.",
           "For scanned documents, the larger target is the better one: text stays readable. If even 200 KB makes your scan hard to read, the portal usually allows the document in parts — check its instructions before squeezing further.",
         ],
       },
@@ -1989,9 +1989,9 @@ export const CONTENT: Record<string, ToolContent> = {
       "Change image DPI to 300 online free — check the DPI of a JPG or PNG and set it to 300 DPI for NADRA, PPSC and print shops. No upload, no sign-up.",
     h1: "Change Image DPI to 300 Online",
     intro: [
-      "Many forms and print shops ask for a 300 DPI photo — and reject a file that says 72 DPI, even when the picture itself is fine. Use this DPI changer online to check the DPI stored in your image and set it to 300 DPI (or any value you need), right in your browser.",
+      "DPI metadata describes the intended physical print size of an image; it does not add pixels or improve detail. Use this tool to inspect or change the print-resolution metadata when a print workflow specifically asks for it.",
       "Only the small DPI number in the file header changes. The pixels, the size and the quality stay exactly the same, and your image is never uploaded.",
-      "In Pakistan, the 300 DPI rule most often comes from NADRA Pak-Identity, PPSC and FPSC job forms, university admissions and print shops. A 35x45 mm passport photo at 300 DPI is 413 x 531 pixels — if your file says 72 DPI, a portal can reject it. Last checked: 26 November 2026.",
+      "For online uploads, check the authority's required pixel dimensions, file type and maximum file size. DPI metadata is a separate print setting and changing it does not change the pixel dimensions of the image.",
     ],
     steps: [
       "Drop your JPG, PNG or WebP images onto the upload area, click to choose files, or paste them with Ctrl+V — up to 20 files at once.",
@@ -2002,7 +2002,7 @@ export const CONTENT: Record<string, ToolContent> = {
       "Check the downloaded file: the new DPI is shown in the result box and verified by re-reading the file, and the file name carries it, for example photo-300dpi.jpg.",
     ],
     why: [
-      "Fixes the most common DPI rejection: a 72 DPI file becomes a 300 DPI file in seconds.",
+      "Changes print-resolution metadata without resampling or altering the image pixels.",
       "No quality loss — only the header changes, the pixels are never re-encoded.",
       "Sets the DPI of up to 20 images at once — they download together as one ZIP file.",
       "Shows the real print size at 72, 150, 300 and 600 DPI, so you know what you are sending.",
@@ -2018,10 +2018,10 @@ export const CONTENT: Record<string, ToolContent> = {
         ],
       },
       {
-        heading: "300 DPI Photo for NADRA and Other Pakistani Forms",
+        heading: "Online upload requirements: pixels are not DPI",
         paragraphs: [
-          "NADRA Pak-Identity photos are 35 x 45 mm, which is 413 x 531 pixels at 300 DPI. The file size limit changes with the portal — some ask for under 60 KB, others accept up to 240 KB — so always read the limit on the page you are uploading to. The official Pak Identity portal is id.nadra.gov.pk.",
-          "PPSC and FPSC job forms ask for the same 413 x 531 pixel photo — so a PPSC photo at 300 DPI is 413 x 531 pixels, and the same size works for FPSC. PPSC is safest under 25 KB, FPSC under 30 KB. The DGIP online passport portal asks for a 350 x 467 pixel JPEG, and the DGIP photo rules are published at onlinemrp.dgip.gov.pk/photo-requirements.",
+          "Online application portals normally specify the image's pixel dimensions, file format and file-size limit separately. Those are the values to match before uploading. Do not assume that a 300 DPI metadata value is required unless the current official instructions explicitly say so.",
+          "For example, DGIP's published e-Services instructions list a colour JPEG/JPG photo of 350 x 467 pixels and no more than 3 MB for the passport-application categories described on that page. This is a pixel-and-file-size requirement; it does not establish a separate 300 DPI requirement.",
           "A fingerprint form is different: it asks for a 600 dpi grayscale scan of the fingerprint form, not a phone photo. A scan and a photo are not the same thing — a phone picture of a form will not pass as a scan.",
           "Print shops ask for 300 DPI for the same reason: at 300 DPI a photo prints sharp at the size you want. A 72 DPI file prints much larger than you expect, and looks soft. If a print shop asks for 300 DPI, set it here before you send the file.",
         ],
@@ -2061,16 +2061,16 @@ export const CONTENT: Record<string, ToolContent> = {
       {
         heading: "Common Mistakes When Submitting DPI Photos",
         paragraphs: [
-          "Uploading a screenshot. A screenshot stores no DPI value and usually has too few pixels for print, so a form can reject it even when it looks fine on your phone. Use a real camera photo for forms and printing.",
+          "Confusing print size with upload size. A 300 DPI value does not guarantee that an image has enough pixels for an online form. Match the exact pixel dimensions and file-size rules shown by the application.",
           "Submitting a WebP file. WebP has no standard place to store a DPI value, so a portal cannot read one from it. Convert the file to JPG or PNG first, then set the DPI here.",
-          "Uploading a 72 DPI file. Many portals reject a file that says 72 DPI even when the pixels are exactly right. Check the DPI before you upload, and set 300 DPI here if the file says 72.",
+          "Changing DPI when the application only specifies pixel dimensions. DPI metadata does not resize the image or satisfy a missing pixel requirement.",
           "Setting DPI without resizing pixels. DPI only changes the print-size label — it does not add pixels. If your photo has too few pixels for the print size you need, resize it first with the Image Resizer, then set the DPI.",
         ],
       },
     ],
     tips: [
-      "Check the DPI before you upload to a form — a 72 DPI file is the most common silent rejection.",
-      "For NADRA, PPSC and FPSC forms, make the photo 413 x 531 pixels first, then set 300 DPI here.",
+      "For an online form, check the required pixel dimensions and file-size limit first. Change DPI only when a print workflow specifically requires it.",
+      "For an online form, set the exact pixel width and height requested by that form. This DPI tool does not change pixel dimensions.",
       "If the form also limits file size, set the DPI first, then compress with Compress Image to 50KB — compressing first and setting DPI after also works.",
       "Keep the original file. The DPI change is easy to redo, but a re-saved JPG loses a little quality each time.",
       "A screenshot has no DPI and usually too few pixels for print. Use a real camera photo for forms and printing.",
@@ -2090,7 +2090,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "What DPI does NADRA / Pak-ID need for a photo?",
-        "A NADRA Pak-Identity photo is 35 x 45 mm, which is 413 x 531 pixels at 300 DPI. The file size limit changes with the portal, so check the limit on the upload page. A file that says 72 DPI can be rejected even when the pixels are right.",
+        "Do not assume that a single DPI value or photo size applies to every PakID service. Follow the current instructions shown in the specific PakID application. Pixel dimensions, format and file-size limits are separate from print-resolution metadata.",
       ],
       [
         "What is the difference between DPI and PPI?",
@@ -2098,7 +2098,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "My photo has no DPI stored — is that a problem?",
-        "Not for the photo itself. Screenshots, phone photos and web images often store no DPI, and programs then guess 72 or 96. It only becomes a problem when a form or print shop reads that guess and rejects the file. Set 300 DPI here and the file carries a real value.",
+        "Usually, missing DPI metadata does not affect how an image appears on screen. It matters when a print workflow needs a physical print size. For an online upload, follow the form's pixel and file-size requirements.",
       ],
       [
         "Can I change the DPI of a WebP image?",
@@ -2110,7 +2110,7 @@ export const CONTENT: Record<string, ToolContent> = {
       ],
       [
         "What DPI do PPSC and FPSC forms need?",
-        "Both ask for the 413 x 531 pixel photo, which is the 35 x 45 mm size at 300 DPI. PPSC is safest under 25 KB and FPSC under 30 KB. Always read the size and file limit in the advertisement you are applying to, because they can change.",
+        "PPSC and FPSC application instructions can specify their own image requirements. Check the current advertisement and online form for the exact pixel dimensions, format and maximum file size. Do not assume that DPI metadata is a substitute for those requirements.",
       ],
       [
         "Can I change the DPI of several images at once?",
@@ -2150,6 +2150,6 @@ export const HOME_FAQ: [string, string][] = [
   ],
   [
     "Can I make a passport photo online free?",
-    "Yes. Open Passport Photo Maker, upload your photo, choose Pakistan Passport 35x45mm or US Visa 2x2 inch, preview it and download the JPG — no login, no watermark, and your photo never leaves your device.",
+    "Yes. Open Passport Photo Maker, select the crop dimensions that match your document's current instructions, preview the result and download the JPG. The tool does not verify official photo acceptance.",
   ],
 ];
