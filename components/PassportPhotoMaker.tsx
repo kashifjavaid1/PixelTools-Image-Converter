@@ -11,10 +11,10 @@ const SIZES = [
   { id: "pk-passport", label: "35x45mm print crop (check your form)", w: 413, h: 531 },
   { id: "pk-cnic", label: "35x45mm crop (use only if your form asks)", w: 413, h: 531 },
   { id: "ppsc", label: "PPSC Photo 413x531 px (under 25 KB)", w: 413, h: 531 },
-  { id: "us-visa", label: "US Visa 2x2 inch (51x51mm)", w: 600, h: 600 },
-  { id: "passport-40x60", label: "Passport 40x60mm", w: 472, h: 709 },
-  { id: "emirates-id", label: "Emirates ID 35x40mm", w: 413, h: 472 },
-  { id: "visa-43x55", label: "Visa 43x55mm", w: 508, h: 650 },
+  { id: "us-visa", label: "Square crop 600x600 px (check visa rules)", w: 600, h: 600 },
+  { id: "passport-40x60", label: "40x60mm print crop (check document)", w: 472, h: 709 },
+  { id: "emirates-id", label: "35x40mm print crop (check document)", w: 413, h: 472 },
+  { id: "visa-43x55", label: "43x55mm print crop (check document)", w: 508, h: 650 },
   { id: "custom", label: "Custom 35x45mm", w: 413, h: 531 },
 ] as const;
 
