@@ -65,21 +65,21 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "how-to-compress-image-without-losing-quality",
-    title: "Compress Image to 50KB Without Losing Quality: Pakistan Guide",
+    title: "How to Compress an Image Without Noticeable Quality Loss",
     description:
-      "Compress any image to 50KB without losing visible quality. The right order, gentle settings for photos and documents, and the mistakes that ruin sharpness.",
-    h1: "Compress Image to 50KB Without Losing Quality: Pakistan Guide",
+      "Learn how image compression affects detail, when to resize first, which format to use and how to compare the result before downloading.",
+    h1: "How to Compress an Image Without Noticeable Quality Loss",
     intro:
-      "A form throws your photo back for being too large and the quick fix ruins its quality. This guide shows how to reach the limit and stay sharp.",
+      "Smaller files are useful, but compression makes trade-offs. Learn how to choose a format, resize only when needed and inspect the result.",
   },
   {
     slug: "webp-to-jxl-what-is-jxl-should-you-use-it",
-    title: "WebP to JXL in Pakistan: Should You Convert or Wait?",
+    title: "JPEG XL (JXL) Explained: Compatibility and Image Conversion",
     description:
-      "WebP to JXL explained: what JPEG XL is, why most apps do not support it yet, and why WebP to JPG is still the safe choice today.",
-    h1: "WebP to JXL in Pakistan: Should You Convert or Wait?",
+      "Learn what JPEG XL is, how it differs from WebP and why you should check the destination's supported file formats before converting.",
+    h1: "JPEG XL (JXL): What It Is and When to Use It",
     intro:
-      "People search for WebP to JXL — but JXL is not yet supported by most apps. This guide explains when JXL matters and what to use instead today.",
+      "JPEG XL is a modern image format, but compatibility depends on the browser, app and upload destination. This guide explains the trade-offs.",
   },
   {
     slug: "passport-photo-size-pakistan",
